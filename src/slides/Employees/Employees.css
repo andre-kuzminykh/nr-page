@@ -518,17 +518,21 @@
 }
 
 /* ---------- narrower screens ---------- */
-@media (max-width: 1100px) {
+/* a landscape window keeps the two columns (a small laptop, a tablet held sideways); upright ones stack */
+@media (max-width: 1100px) and (orientation: portrait), (max-width: 860px) {
   .ae {
     grid-template-columns: 1fr;
     align-content: center;
     gap: 22px;
   }
   .ae-pt {
-    --cell: min(4.4vh, calc((100vw - 2 * var(--gutter) - var(--label) - 40px) / 10), 50px);
+    --cell: min(4vh, calc((100vw - 2 * var(--gutter) - var(--label) - 40px) / 10), 50px);
   }
   .ae__nav {
     align-items: center;
+  }
+  .ae__work.is-km .ae__km {
+    min-height: 0;
   }
   .ae__search {
     width: min(100%, 420px);
