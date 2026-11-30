@@ -1073,7 +1073,7 @@
         "Drafts the new zones on a dev/ branch, with a clear error for an unknown postcode instead of a silent zero price",
         "Runs the tests before and after, shows every sample order whose price changed and why, and waits for the head of IT to accept"
       ],
-      "outcome": "The team sees in advance which orders get a different price, and the new zones go live on the first without a week of complaints from clients.",
+      "outcome": "The team sees in advance which orders get a different price, and the new zones go live on the first without complaints from clients.",
       "ask": "Add the two new delivery zones to the tariff and show which prices change",
       "tags": [
         "delivery pricing",
@@ -1093,7 +1093,7 @@
         "Готовит новые зоны на ветке dev/ с понятной ошибкой на неизвестный индекс вместо тихой нулевой цены",
         "Прогоняет тесты до и после, показывает каждый заказ из выборки, у которого изменилась цена, с причиной и ждёт решения руководителя"
       ],
-      "outcome": "Команда заранее видит, у каких заказов поменяется цена, и новые зоны включаются первого числа без недели жалоб от клиентов.",
+      "outcome": "Команда заранее видит, у каких заказов поменяется цена, и новые зоны включаются первого числа без жалоб от клиентов.",
       "ask": "Добавь две новые зоны доставки в тариф и покажи, какие цены изменятся",
       "tags": [
         "стоимость доставки",
@@ -1533,7 +1533,7 @@
         "Writes a migration to exact amounts in cents with a rollback, and a check that every converted order still matches its payment",
         "Runs the store's tests on the migration up and down and lists any orders that don't match, for the lead to review before accepting"
       ],
-      "outcome": "Invoices match payments to the cent, and the accountant closes the month without a spreadsheet of one-cent differences.",
+      "outcome": "Invoices match payments to the cent, and the accountant closes the month without a spreadsheet of penny differences.",
       "ask": "Move prices and totals from floats to exact amounts without breaking old orders",
       "tags": [
         "rounding error",
@@ -1709,7 +1709,7 @@
     "industry": "logistics",
     "size": "large",
     "en": {
-      "title": "The parcel tracking table is so big that every status page is slow",
+      "title": "Parcel tracking pages crawl because one table holds every scan ever made",
       "who": "Backend lead at a 600-person parcel delivery company",
       "problem": "Every scan of every parcel for six years sits in one table. Customers wait for the tracking page, the support screen hangs at peak hours, and nobody dares delete anything because claims need the old history.",
       "steps": [
@@ -1809,7 +1809,7 @@
         "Writes the migration with a rollback and records the current state of every policy as the first entry of its history",
         "Runs the team's tests on the migration up and down and leaves it for the head of IT to accept before the next audit"
       ],
-      "outcome": "When an auditor asks about a policy, the manager opens its history and shows every change with the person and the date, instead of searching email for a week.",
+      "outcome": "When an auditor asks about a policy, the manager opens its history and shows every change with the person and the date, instead of digging through old email.",
       "ask": "Keep a history of every change to policies: what changed, who changed it and when",
       "tags": [
         "audit trail",
@@ -1829,7 +1829,7 @@
         "Пишет миграцию с откатом и записывает текущее состояние каждого полиса первой строкой его истории",
         "Прогоняет тесты команды на миграции вперёд и назад и оставляет её на приёмку руководителю IT до следующей проверки"
       ],
-      "outcome": "Когда проверка спрашивает про полис, менеджер открывает его историю и показывает каждое изменение с автором и датой, а не роется неделю в почте.",
+      "outcome": "Когда проверка спрашивает про полис, менеджер открывает его историю и показывает каждое изменение с автором и датой, а не роется в старой почте.",
       "ask": "Храни историю изменений полисов: что поменялось, кто и когда",
       "tags": [
         "журнал изменений",
@@ -2758,6 +2758,1846 @@
         "api банка",
         "открытые счета",
         "бухгалтерский аутсорсинг"
+      ]
+    }
+  },
+  {
+    "id": "at-friday-release-full-suite",
+    "n": 87,
+    "industry": "saas",
+    "size": "small",
+    "en": {
+      "title": "We release on Fridays without anyone running the full test suite",
+      "who": "Team lead at a 12-person SaaS for dental clinic scheduling",
+      "problem": "The full suite is slow on a laptop, so developers run only the tests near their change. Twice this quarter a release broke the reminders module, and the team learned about it from clinics on Saturday.",
+      "steps": [
+        "Takes the test and linter commands the lead set for the repository and runs them on the release branch in a separate copy of the code",
+        "Parses the pytest output into passed, failed and skipped tests, with the exit code, the run time and the log of each failure",
+        "Posts the result to the release thread in Slack, failures first, with a link to the full log"
+      ],
+      "outcome": "The lead decides on the release looking at the whole suite's result in Slack, and the reminders module gets checked every Friday, not only when someone remembers.",
+      "ask": "Run the full test suite and linter on the release branch and post the result to Slack",
+      "tags": [
+        "release check",
+        "full test suite",
+        "pytest",
+        "regression",
+        "friday release",
+        "slack"
+      ]
+    },
+    "ru": {
+      "title": "Выпускаем релиз по пятницам, и никто не прогоняет все тесты",
+      "who": "Тимлид SaaS для записи в стоматологии, 12 человек",
+      "problem": "Полный набор тестов долго идёт на ноутбуке, поэтому разработчики запускают только тесты рядом со своей правкой. Дважды за квартал релиз ломал модуль напоминаний, и команда узнавала об этом от клиник в субботу.",
+      "steps": [
+        "Берёт команды тестов и линтера, которые задал тимлид, и запускает их на ветке релиза в отдельной копии кода",
+        "Разбирает вывод pytest: прошедшие, упавшие и пропущенные тесты, код выхода, время прогона и лог каждого падения",
+        "Публикует результат в ветке релиза в Slack, упавшие тесты первыми, со ссылкой на полный лог"
+      ],
+      "outcome": "Тимлид решает про релиз, глядя на результат всего набора в Slack, и модуль напоминаний проверяется каждую пятницу, а не когда кто-то вспомнит.",
+      "ask": "Прогони все тесты и линтер на ветке релиза и выложи результат в Slack",
+      "tags": [
+        "проверка релиза",
+        "все тесты",
+        "pytest",
+        "регрессия",
+        "релиз в пятницу",
+        "slack"
+      ]
+    }
+  },
+  {
+    "id": "at-agency-client-projects-test-commands",
+    "n": 87,
+    "industry": "agency",
+    "size": "mid",
+    "en": {
+      "title": "Every client project runs its tests differently, and nobody remembers how",
+      "who": "Head of delivery at a 40-person development agency",
+      "problem": "The agency maintains more than twenty client projects in Python and JavaScript, each with its own way to run tests. Before a handover or a small fix, developers spend an hour recalling commands, and often skip the tests.",
+      "steps": [
+        "Keeps the test and linter commands for each client repository, set once by the developer who knows the project",
+        "Runs them on request or on every change, each in a separate copy with a timeout and a clean environment, so projects can't affect each other",
+        "Reads pytest, jest and node --test output the same way and shows one status per project: passed, failed, flaky or not set up"
+      ],
+      "outcome": "Any developer can check a client project before a fix or a handover without asking around, and the head of delivery sees at once which projects have no tests set up.",
+      "ask": "Run the tests for every client project and show which ones fail or have no tests set up",
+      "tags": [
+        "client projects",
+        "test commands",
+        "agency",
+        "maintenance",
+        "handover",
+        "jest"
+      ]
+    },
+    "ru": {
+      "title": "У каждого клиентского проекта свой запуск тестов, и никто его не помнит",
+      "who": "Руководитель производства в студии разработки на 40 человек",
+      "problem": "Студия сопровождает больше двадцати клиентских проектов на Python и JavaScript, и тесты в каждом запускаются по-своему. Перед передачей проекта или мелкой правкой разработчики час вспоминают команды, а часто просто пропускают тесты.",
+      "steps": [
+        "Хранит команды тестов и линтера для каждого клиентского репозитория, их один раз задаёт разработчик, который знает проект",
+        "Запускает их по запросу или на каждую правку, каждый в отдельной копии с таймаутом и чистым окружением, чтобы проекты не влияли друг на друга",
+        "Одинаково разбирает вывод pytest, jest и node --test и показывает по каждому проекту один статус: прошли, упали, нестабильны или не настроены"
+      ],
+      "outcome": "Любой разработчик проверяет клиентский проект перед правкой или передачей, не расспрашивая коллег, а руководитель сразу видит, где тесты не настроены вовсе.",
+      "ask": "Прогони тесты всех клиентских проектов и покажи, где они падают или не настроены",
+      "tags": [
+        "клиентские проекты",
+        "команды тестов",
+        "студия разработки",
+        "сопровождение",
+        "передача проекта",
+        "jest"
+      ]
+    }
+  },
+  {
+    "id": "at-grocery-delivery-flaky-ci",
+    "n": 87,
+    "industry": "ecommerce",
+    "size": "mid",
+    "en": {
+      "title": "Our CI fails at random, so everyone just presses re-run until it's green",
+      "who": "Engineering manager at a 60-person online grocery delivery service",
+      "problem": "A handful of tests fail now and then for no clear reason, so developers re-run the pipeline until it passes. Last month a real failure in the delivery slot logic was re-run away and reached customers.",
+      "steps": [
+        "Runs the suite on every change from GitHub Actions and keeps the history of each test across runs",
+        "Marks a test as flaky when it fails and then passes on a retry of the same code, and keeps it apart from tests that fail every time",
+        "Lists the flaky tests with how often each one failed and its last log, so the manager can turn them into tasks"
+      ],
+      "outcome": "A red run means something to the team again: flaky tests sit on their own list with an owner, and a real failure no longer gets re-run away.",
+      "ask": "Which of our tests are flaky, and how often did each fail this month?",
+      "tags": [
+        "flaky tests",
+        "ci",
+        "rerun",
+        "unstable tests",
+        "github actions",
+        "false failures"
+      ]
+    },
+    "ru": {
+      "title": "CI падает случайно, и все просто перезапускают, пока не позеленеет",
+      "who": "Руководитель разработки сервиса доставки продуктов на 60 человек",
+      "problem": "Несколько тестов время от времени падают без понятной причины, и разработчики перезапускают сборку, пока она не пройдёт. В прошлом месяце настоящую ошибку в логике слотов доставки так и перезапустили, и она дошла до покупателей.",
+      "steps": [
+        "Запускает тесты на каждую правку из GitHub Actions и хранит историю каждого теста по всем прогонам",
+        "Помечает тест нестабильным, если он упал и прошёл на повторе того же кода, и держит его отдельно от тестов, которые падают каждый раз",
+        "Выводит список нестабильных тестов с частотой падений и последним логом, чтобы руководитель превратил их в задачи"
+      ],
+      "outcome": "Красная сборка снова что-то значит: нестабильные тесты лежат отдельным списком с ответственными, а настоящую ошибку больше не перезапускают до зелёного.",
+      "ask": "Какие тесты у нас нестабильные и как часто каждый падал за месяц?",
+      "tags": [
+        "нестабильные тесты",
+        "ci",
+        "перезапуск",
+        "флаки",
+        "github actions",
+        "ложные падения"
+      ]
+    }
+  },
+  {
+    "id": "at-lender-red-test-for-weeks",
+    "n": 87,
+    "industry": "finance",
+    "size": "mid",
+    "en": {
+      "title": "One test has been red for weeks, and everyone has learned to ignore it",
+      "who": "CTO of a 70-person consumer lending company",
+      "problem": "A test around early repayment has been failing for weeks, and the team treats a red pipeline as normal. Nobody knows which change broke it, and new failures now hide behind the old one.",
+      "steps": [
+        "Opens the test's history across runs and finds the first run in which it failed, with that run's commit and change set",
+        "Shows the failure message then and now, to tell whether it is one break or several in a row",
+        "Hands the first failing run to Debugging and lists the other tests that started failing in the same period"
+      ],
+      "outcome": "The CTO sees which change broke early repayment and who made it, the old failure gets an owner, and a red pipeline goes back to meaning a new problem.",
+      "ask": "Since when has the early repayment test been failing, and which change started it?",
+      "tags": [
+        "test history",
+        "failing test",
+        "ignored failures",
+        "red build",
+        "regression",
+        "since when"
+      ]
+    },
+    "ru": {
+      "title": "Один тест красный уже несколько недель, и все привыкли его не замечать",
+      "who": "Технический директор кредитной компании на 70 человек",
+      "problem": "Тест на досрочное погашение падает уже несколько недель, и команда считает красную сборку нормой. Никто не знает, какая правка его сломала, а новые падения теперь прячутся за старым.",
+      "steps": [
+        "Открывает историю теста по прогонам и находит первый прогон, в котором он упал, с коммитом и правкой этого прогона",
+        "Показывает текст ошибки тогда и сейчас, чтобы понять, одна это поломка или несколько подряд",
+        "Передаёт первый упавший прогон Отладке и выписывает другие тесты, которые начали падать в тот же период"
+      ],
+      "outcome": "Технический директор видит, какая правка сломала досрочное погашение и кто её сделал, у старого падения появляется ответственный, а красная сборка снова значит новую проблему.",
+      "ask": "С какого момента падает тест досрочного погашения и какая правка это начала?",
+      "tags": [
+        "история тестов",
+        "падающий тест",
+        "привыкли к падениям",
+        "красная сборка",
+        "регрессия",
+        "с какого момента"
+      ]
+    }
+  },
+  {
+    "id": "at-rental-site-solo-tests-on-push",
+    "n": 87,
+    "industry": "realestate",
+    "size": "solo",
+    "en": {
+      "title": "I'm the only developer, and I skip the tests whenever I'm in a hurry",
+      "who": "Solo developer behind a rental listings site",
+      "problem": "Running the tests means remembering the command and waiting at the laptop, so on busy days changes go straight to the server. The last time, search by district stayed broken all weekend and landlords complained in Telegram.",
+      "steps": [
+        "Takes the test and linter commands once and runs them on every push to GitHub, in a separate copy of the code with a timeout",
+        "Reads the node --test output and keeps a short history, so a new failure is told apart from an old one",
+        "Sends a Telegram message only when something fails: which test, the error and a link to the log"
+      ],
+      "outcome": "Tests run on every push without the developer having to remember, and a broken search shows up in Telegram before a landlord notices it.",
+      "ask": "Run my tests on every push and message me in Telegram only when something fails",
+      "tags": [
+        "solo developer",
+        "no time for tests",
+        "telegram alerts",
+        "github",
+        "node test",
+        "push checks"
+      ]
+    },
+    "ru": {
+      "title": "Я единственный разработчик и пропускаю тесты, когда тороплюсь",
+      "who": "Разработчик-одиночка, который ведёт сайт аренды жилья",
+      "problem": "Чтобы запустить тесты, надо вспомнить команду и ждать у ноутбука, поэтому в загруженные дни правки уходят прямо на сервер. В последний раз поиск по району пролежал сломанным все выходные, и арендодатели жаловались в Telegram.",
+      "steps": [
+        "Один раз получает команды тестов и линтера и запускает их на каждый пуш в GitHub в отдельной копии кода с таймаутом",
+        "Разбирает вывод node --test и хранит короткую историю, чтобы отличить новое падение от старого",
+        "Пишет в Telegram, только когда что-то упало: какой тест, текст ошибки и ссылка на лог"
+      ],
+      "outcome": "Тесты идут на каждый пуш без напоминаний самому себе, и сломанный поиск всплывает в Telegram раньше, чем его заметит арендодатель.",
+      "ask": "Запускай мои тесты на каждый пуш и пиши в Telegram, только если что-то упало",
+      "tags": [
+        "разработчик-одиночка",
+        "некогда тестировать",
+        "уведомления в telegram",
+        "github",
+        "node test",
+        "проверка пуша"
+      ]
+    }
+  },
+  {
+    "id": "at-coding-school-contractor-tests-check",
+    "n": 87,
+    "industry": "education",
+    "size": "small",
+    "en": {
+      "title": "Our contractor says all tests pass, and we have no way to check",
+      "who": "Founder of a 15-person coding school for kids",
+      "problem": "An outside team builds the school's student app and reports 'all green' at each milestone, and each report triggers a payment. The founder can't run tests, pays on trust, and then finds bugs in the first week of use.",
+      "steps": [
+        "Runs the test command set up by the school's advisor on the contractor's milestone branch, in a separate copy with a clean environment",
+        "Records the run as a job with status, time, exit code and log, and counts what passed, failed and was skipped",
+        "Writes a plain summary for the founder: whether the run matches the report, and which skipped or failing tests need an answer"
+      ],
+      "outcome": "The founder approves the milestone payment after seeing an independent test run with its log, and asks the contractor about specific skipped tests.",
+      "ask": "Run the contractor's tests on the milestone branch and tell me if they really pass",
+      "tags": [
+        "contractor",
+        "milestone payment",
+        "independent check",
+        "test report",
+        "outsourcing",
+        "acceptance"
+      ]
+    },
+    "ru": {
+      "title": "Подрядчик говорит, что все тесты проходят, а проверить нам нечем",
+      "who": "Основатель детской школы программирования на 15 человек",
+      "problem": "Внешняя команда делает приложение для учеников и на каждом этапе отчитывается «всё зелёное», а за этим следует оплата. Основатель запустить тесты не может, платит на доверии и находит баги в первую же неделю работы.",
+      "steps": [
+        "Запускает команду тестов, которую настроил консультант школы, на ветке этапа подрядчика в отдельной копии с чистым окружением",
+        "Записывает прогон как задание со статусом, временем, кодом выхода и логом и считает прошедшие, упавшие и пропущенные тесты",
+        "Пишет основателю простую сводку: совпадает ли прогон с отчётом и по каким пропущенным или упавшим тестам нужен ответ"
+      ],
+      "outcome": "Основатель одобряет оплату этапа, увидев независимый прогон тестов с логом, и спрашивает подрядчика про конкретные пропущенные тесты.",
+      "ask": "Прогони тесты подрядчика на ветке этапа и скажи, правда ли они проходят",
+      "tags": [
+        "подрядчик",
+        "оплата этапа",
+        "независимая проверка",
+        "отчёт о тестах",
+        "аутсорс",
+        "приёмка работ"
+      ]
+    }
+  },
+  {
+    "id": "at-lab-network-hanging-test-run",
+    "n": 87,
+    "industry": "healthcare",
+    "size": "large",
+    "en": {
+      "title": "Test runs hang for an hour and block everyone's changes",
+      "who": "Head of development at a lab network with 350 staff",
+      "problem": "The suite of the internal results portal sometimes hangs until CI kills it after an hour. Nobody sees which test is stuck, everyone's changes wait in line, and people start merging without the tests.",
+      "steps": [
+        "Runs the suite with a timeout and an output limit set by the head of development, in a separate copy with a clean environment",
+        "When a run is cut off, keeps its log and shows the last test that started and never finished",
+        "Keeps the history of runs, so the team sees whether the same test hangs every time and since when"
+      ],
+      "outcome": "The team fixes the test that hangs instead of waiting for CI to kill the run, and changes stop being merged without a test run.",
+      "ask": "Which test keeps hanging the suite, and since when?",
+      "tags": [
+        "hanging tests",
+        "timeout",
+        "slow ci",
+        "blocked merges",
+        "test history",
+        "stuck build"
+      ]
+    },
+    "ru": {
+      "title": "Прогон тестов зависает на час и держит правки всей команды",
+      "who": "Руководитель разработки сети лабораторий, 350 сотрудников",
+      "problem": "Тесты внутреннего портала результатов иногда зависают, пока CI не убьёт прогон через час. Никто не видит, какой тест застрял, правки всех стоят в очереди, и люди начинают сливать без тестов.",
+      "steps": [
+        "Запускает тесты с таймаутом и пределом вывода, которые задал руководитель, в отдельной копии с чистым окружением",
+        "Когда прогон обрывается, сохраняет его лог и показывает последний тест, который начался и не закончился",
+        "Хранит историю прогонов, чтобы команда видела, зависает ли каждый раз один и тот же тест и с какого момента"
+      ],
+      "outcome": "Команда чинит зависающий тест, вместо того чтобы ждать, пока CI оборвёт прогон, и правки больше не сливают без прогона тестов.",
+      "ask": "Какой тест подвешивает прогон и с какого момента?",
+      "tags": [
+        "зависшие тесты",
+        "таймаут",
+        "медленный ci",
+        "заблокированные слияния",
+        "история тестов",
+        "зависла сборка"
+      ]
+    }
+  },
+  {
+    "id": "at-fleet-driver-app-jest-log",
+    "n": 87,
+    "industry": "logistics",
+    "size": "mid",
+    "en": {
+      "title": "Thousands of log lines, and nobody can find the failure in them",
+      "who": "Frontend lead at a 110-person truck fleet management company",
+      "problem": "The driver app's jest run prints warnings, console output and stack traces into one huge log. When the pipeline turns red, developers scroll for minutes, and juniors ask the lead to find the failure for them.",
+      "steps": [
+        "Runs the jest command for the driver app in a separate copy and parses its output instead of leaving one long log",
+        "Lists only the failed tests, each with its file, the assertion message and the lines of log that belong to it",
+        "Links each failure to its history, showing whether it is new in this change or has failed before"
+      ],
+      "outcome": "A developer opens a red run and sees the failing test, its message and whether it is new, and the lead stops reading logs for everyone.",
+      "ask": "Show only the failed tests from the last driver app run, with their messages",
+      "tags": [
+        "jest",
+        "test log",
+        "noisy output",
+        "failed tests",
+        "ci report",
+        "frontend tests"
+      ]
+    },
+    "ru": {
+      "title": "Лог тестов на тысячи строк, и найти в нём падение никто не может",
+      "who": "Тимлид фронтенда в компании по управлению автопарком, 110 человек",
+      "problem": "Прогон jest для приложения водителей выводит предупреждения, консольный вывод и стеки в один огромный лог. Когда сборка краснеет, разработчики минутами листают его, а младшие просят тимлида найти падение за них.",
+      "steps": [
+        "Запускает jest для приложения водителей в отдельной копии и разбирает вывод, а не оставляет один длинный лог",
+        "Выводит только упавшие тесты, у каждого файл, текст проверки и те строки лога, которые относятся именно к нему",
+        "Привязывает каждое падение к истории, показывая, новое ли оно в этой правке или падало и раньше"
+      ],
+      "outcome": "Разработчик открывает красный прогон и сразу видит упавший тест, его текст и новый ли он, а тимлид перестаёт читать логи за всех.",
+      "ask": "Покажи только упавшие тесты из последнего прогона приложения водителей, с текстами ошибок",
+      "tags": [
+        "jest",
+        "лог тестов",
+        "шумный вывод",
+        "упавшие тесты",
+        "отчёт ci",
+        "тесты фронтенда"
+      ]
+    }
+  },
+  {
+    "id": "at-news-outlet-rss-regression-test",
+    "n": 87,
+    "industry": "media",
+    "size": "small",
+    "en": {
+      "title": "The same bug in our RSS feed has come back three times",
+      "who": "Developer at a 20-person online news outlet",
+      "problem": "Every redesign of the article template breaks the dates in the RSS feed, and aggregators drop the outlet's news for a day. Each time it is fixed by hand, and nothing stops it from coming back.",
+      "steps": [
+        "Drafts a test from the last bug report: builds the feed from a sample article and checks the date format aggregators expect",
+        "Runs it with the existing suite on every change to the templates, so a broken date fails the run before release",
+        "Keeps the test's history and shows in the run report which template change made it fail"
+      ],
+      "outcome": "The next redesign that breaks feed dates fails the tests on the developer's branch, not at the aggregators, and gets fixed before anyone outside notices.",
+      "ask": "Write a test for the RSS date bug and run it on every template change",
+      "tags": [
+        "regression test",
+        "rss feed",
+        "recurring bug",
+        "templates",
+        "aggregators",
+        "test coverage"
+      ]
+    },
+    "ru": {
+      "title": "Одна и та же ошибка в RSS-ленте возвращалась уже трижды",
+      "who": "Разработчик онлайн-издания на 20 человек",
+      "problem": "Каждый редизайн шаблона статьи ломает даты в RSS-ленте, и агрегаторы на сутки перестают брать новости издания. Каждый раз ошибку чинят руками, и ничто не мешает ей вернуться.",
+      "steps": [
+        "Готовит тест по последнему отчёту об ошибке: собирает ленту из образца статьи и проверяет формат даты, который ждут агрегаторы",
+        "Запускает его вместе с остальными тестами на каждую правку шаблонов, чтобы сломанная дата валила прогон до релиза",
+        "Хранит историю теста и показывает в отчёте о прогоне, какая правка шаблона его уронила"
+      ],
+      "outcome": "Следующий редизайн, который сломает даты в ленте, упадёт в тестах на ветке разработчика, а не у агрегаторов, и его починят раньше, чем это заметят снаружи.",
+      "ask": "Напиши тест на ошибку с датами в RSS и запускай его на каждую правку шаблонов",
+      "tags": [
+        "регрессионный тест",
+        "rss-лента",
+        "повторяющийся баг",
+        "шаблоны",
+        "агрегаторы",
+        "покрытие тестами"
+      ]
+    }
+  },
+  {
+    "id": "at-food-plant-nightly-planning-tests",
+    "n": 87,
+    "industry": "manufacturing",
+    "size": "large",
+    "en": {
+      "title": "Nobody knows which day's change broke the production planning scripts",
+      "who": "IT manager at a 450-person food production plant",
+      "problem": "Three people change the planning scripts during the day, and the tests run only when someone remembers. When the morning plan comes out wrong, the shift waits while IT digs through the last few days of changes.",
+      "steps": [
+        "Runs the unittest suite of the planning scripts every night on the main branch, with the timeout and output limit the IT manager set",
+        "Records each night's run with its commit, status and log, and keeps every test's history from night to night",
+        "Posts a short morning summary to the IT chat in Telegram: what broke overnight, in which commit, and what was already broken"
+      ],
+      "outcome": "The IT manager starts the day knowing whether the planning scripts are healthy and which change to look at, before the shift asks why the plan is wrong.",
+      "ask": "Run the planning scripts' tests every night and send me a morning summary",
+      "tags": [
+        "nightly tests",
+        "unittest",
+        "planning scripts",
+        "morning report",
+        "telegram",
+        "regression"
+      ]
+    },
+    "ru": {
+      "title": "Никто не знает, какая дневная правка сломала скрипты планирования",
+      "who": "Руководитель IT пищевого производства на 450 человек",
+      "problem": "Скрипты планирования днём правят три человека, а тесты запускаются, только когда кто-то вспомнит. Если утренний план выходит неверным, смена ждёт, пока IT перебирает правки за последние дни.",
+      "steps": [
+        "Каждую ночь запускает тесты unittest скриптов планирования на основной ветке с таймаутом и пределом вывода, которые задал руководитель",
+        "Записывает каждый ночной прогон с коммитом, статусом и логом и хранит историю каждого теста от ночи к ночи",
+        "Утром пишет в IT-чат в Telegram короткую сводку: что сломалось за ночь, в каком коммите и что было сломано раньше"
+      ],
+      "outcome": "Руководитель IT начинает день, зная, здоровы ли скрипты планирования и на какую правку смотреть, ещё до того, как смена спросит, почему план неверный.",
+      "ask": "Запускай тесты скриптов планирования каждую ночь и присылай мне утреннюю сводку",
+      "tags": [
+        "ночные тесты",
+        "unittest",
+        "скрипты планирования",
+        "утренний отчёт",
+        "telegram",
+        "регрессия"
+      ]
+    }
+  },
+  {
+    "id": "dg-payroll-saas-overnight-failures",
+    "n": 88,
+    "industry": "saas",
+    "size": "mid",
+    "en": {
+      "title": "Dozens of tests failed overnight, and we can't tell if it's one bug or many",
+      "who": "Tech lead at a 50-person HR and payroll SaaS",
+      "problem": "The nightly run came back with dozens of red tests across payroll, leave and reports. The morning stand-up turns into guessing, and three developers start digging into the same failure from different ends.",
+      "steps": [
+        "Takes the failed nightly run and groups the failures by error signature: most share one error from the same date helper",
+        "Shows the stack frames with the code on each line, the function each test called and the commits that last changed those lines",
+        "Proposes a hypothesis marked as a guess: yesterday's change to the date helper broke month boundaries; the tech lead accepts or rejects it"
+      ],
+      "outcome": "The stand-up starts with a short list of distinct failures and one likely cause, and a single developer takes it instead of the whole team digging in parallel.",
+      "ask": "Group last night's test failures by cause and tell me which commit is behind the biggest group",
+      "tags": [
+        "failed run",
+        "many failures",
+        "root cause",
+        "error grouping",
+        "git blame",
+        "nightly tests"
+      ]
+    },
+    "ru": {
+      "title": "За ночь упали десятки тестов, и непонятно, одна это ошибка или много",
+      "who": "Техлид SaaS для кадров и расчёта зарплаты на 50 человек",
+      "problem": "Ночной прогон вернулся с десятками красных тестов в зарплате, отпусках и отчётах. Утренняя планёрка превращается в гадание, и трое разработчиков начинают копать одно и то же падение с разных концов.",
+      "steps": [
+        "Берёт упавший ночной прогон и группирует падения по подписи ошибки: большинство упирается в одну ошибку в одном помощнике для дат",
+        "Показывает кадры стека с текстом каждой строки, функцию, которую вызвал каждый тест, и коммиты, последними менявшие эти строки",
+        "Предлагает гипотезу с пометкой, что это догадка: вчерашняя правка помощника для дат сломала границы месяцев, а техлид её принимает или отклоняет"
+      ],
+      "outcome": "Планёрка начинается с короткого списка разных падений и одной вероятной причины, и её берёт один разработчик, а не вся команда параллельно.",
+      "ask": "Сгруппируй ночные падения тестов по причинам и скажи, какой коммит стоит за самой большой группой",
+      "tags": [
+        "упавший прогон",
+        "много падений",
+        "первопричина",
+        "группировка ошибок",
+        "git blame",
+        "ночные тесты"
+      ]
+    }
+  },
+  {
+    "id": "dg-bike-shop-checkout-error-after-update",
+    "n": 88,
+    "industry": "ecommerce",
+    "size": "small",
+    "en": {
+      "title": "Since yesterday's update, some customers get an error at checkout",
+      "who": "Owner and only developer of a 5-person online bike parts shop",
+      "problem": "A few customers wrote that checkout fails with a generic error, but the owner can't reproduce it. Orders are being lost on a weekday, and rolling back the whole update would also remove the new delivery option.",
+      "steps": [
+        "Takes the error text and stack trace from the server log and finds the test run where the same signature first appeared",
+        "Shows the frames down to the discount function, with the line that divides by the number of items, and yesterday's commit that changed it",
+        "Proposes a hypothesis marked as a guess: an empty bundle reaches the discount code; plus a fix plan with a test, for the owner to accept or reject"
+      ],
+      "outcome": "The owner fixes one line instead of rolling back the whole update, and the new delivery option stays live while the error goes away.",
+      "ask": "Why do some customers get an error at checkout since yesterday? Here is the log",
+      "tags": [
+        "checkout error",
+        "after deploy",
+        "stack trace",
+        "cant reproduce",
+        "rollback",
+        "bug fix"
+      ]
+    },
+    "ru": {
+      "title": "После вчерашнего обновления у части покупателей ошибка при оформлении",
+      "who": "Владелец и единственный разработчик магазина велозапчастей",
+      "problem": "Несколько покупателей написали, что оформление заказа падает с общей ошибкой, а у владельца она не воспроизводится. Заказы теряются посреди недели, а откат всего обновления уберёт и новый способ доставки.",
+      "steps": [
+        "Берёт текст ошибки и стек из лога сервера и находит прогон тестов, где эта подпись ошибки появилась впервые",
+        "Показывает кадры стека до функции скидки, строку, где сумма делится на число товаров, и вчерашний коммит, который её поменял",
+        "Предлагает гипотезу с пометкой, что это догадка: в код скидки попадает пустой комплект, и план исправления с тестом, а владелец их принимает или отклоняет"
+      ],
+      "outcome": "Владелец правит одну строку вместо отката всего обновления, и новый способ доставки остаётся на сайте, а ошибка уходит.",
+      "ask": "Почему со вчерашнего дня у части покупателей падает оформление заказа? Вот лог",
+      "tags": [
+        "ошибка оформления заказа",
+        "после выкладки",
+        "стек ошибки",
+        "не воспроизводится",
+        "откат",
+        "исправление бага"
+      ]
+    }
+  },
+  {
+    "id": "dg-agency-bug-in-untouched-project",
+    "n": 88,
+    "industry": "agency",
+    "size": "mid",
+    "en": {
+      "title": "A client reports a bug in a project nobody has touched for months",
+      "who": "Support lead at a 30-person web development agency",
+      "problem": "A client on a support contract says invoices in their portal show the wrong totals. The developers who built it have left, the junior on duty doesn't know the code, and the contract gives two days for a fix.",
+      "steps": [
+        "Runs the project's tests, takes the failed run or the error the client sent, and groups the failures by signature",
+        "Shows the frames with the code of each line and the commits that last changed them, with who made them and when",
+        "Proposes a hypothesis and a plan, marked as a guess, which the junior checks with the support lead before accepting"
+      ],
+      "outcome": "The junior starts from the right file and the commit that changed it, and the agency answers the client on time without pulling a senior off another project.",
+      "ask": "The client says invoice totals are wrong in their portal. Where should we look?",
+      "tags": [
+        "old project",
+        "support contract",
+        "legacy code",
+        "bug report",
+        "junior developer",
+        "sla"
+      ]
+    },
+    "ru": {
+      "title": "Клиент нашёл баг в проекте, который никто не трогал несколько месяцев",
+      "who": "Руководитель поддержки в веб-студии на 30 человек",
+      "problem": "Клиент на сопровождении пишет, что в его кабинете счета показывают неверные суммы. Разработчики, которые делали проект, ушли, дежурный джуниор кода не знает, а по договору исправить нужно за два дня.",
+      "steps": [
+        "Прогоняет тесты проекта, берёт упавший прогон или ошибку, которую прислал клиент, и группирует падения по подписи",
+        "Показывает кадры стека с текстом каждой строки и коммиты, последними менявшие эти строки, с автором и датой",
+        "Предлагает гипотезу и план с пометкой, что это догадка, и джуниор сверяет их с руководителем поддержки, прежде чем принять"
+      ],
+      "outcome": "Джуниор начинает с нужного файла и коммита, который его поменял, и студия отвечает клиенту в срок, не снимая старшего разработчика с другого проекта.",
+      "ask": "Клиент пишет, что в кабинете неверные суммы счетов. Где искать?",
+      "tags": [
+        "старый проект",
+        "сопровождение",
+        "легаси",
+        "отчёт об ошибке",
+        "джуниор",
+        "срок по договору"
+      ]
+    }
+  },
+  {
+    "id": "dg-advisory-month-end-script-crash",
+    "n": 88,
+    "industry": "finance",
+    "size": "small",
+    "en": {
+      "title": "The month-end report script crashed, and its author is on leave",
+      "who": "Finance manager at a 14-person investment advisory firm",
+      "problem": "A Python script builds monthly client reports from the portfolio data. Today it stopped with a long error, the reports are due to clients this week, and the analyst who wrote the script is away.",
+      "steps": [
+        "Takes the error and stack trace from the failed run and shows the frames with the text of each line in the report code",
+        "Points to the line that fails on a currency missing from the rates table, and the commit that added that currency to a client's portfolio",
+        "Proposes a hypothesis and a fix plan, marked as a guess, for the firm's developer to accept or reject before anyone changes the script"
+      ],
+      "outcome": "The finance manager knows by lunch what broke and why, and the developer completes the rates table instead of rewriting the script under a deadline.",
+      "ask": "The monthly report script crashed with this error. What broke?",
+      "tags": [
+        "python error",
+        "script crash",
+        "keyerror",
+        "month end",
+        "client reports",
+        "stack trace"
+      ]
+    },
+    "ru": {
+      "title": "Скрипт месячных отчётов упал, а его автор в отпуске",
+      "who": "Финансовый менеджер фирмы инвестиционных консультантов, 14 человек",
+      "problem": "Скрипт на Python собирает ежемесячные отчёты для клиентов из данных портфелей. Сегодня он остановился с длинной ошибкой, отчёты клиентам нужно отправить на этой неделе, а аналитик, который его писал, в отпуске.",
+      "steps": [
+        "Берёт ошибку и стек из упавшего запуска и показывает кадры с текстом каждой строки в коде отчёта",
+        "Указывает строку, которая падает на валюте, которой нет в таблице курсов, и коммит, добавивший эту валюту в портфель клиента",
+        "Предлагает гипотезу и план исправления с пометкой, что это догадка, и разработчик фирмы принимает или отклоняет их, прежде чем трогать скрипт"
+      ],
+      "outcome": "Финансовый менеджер ещё до обеда знает, что сломалось и почему, а разработчик дополняет таблицу курсов, а не переписывает скрипт в спешке.",
+      "ask": "Скрипт месячных отчётов упал с этой ошибкой. Что сломалось?",
+      "tags": [
+        "ошибка python",
+        "упал скрипт",
+        "keyerror",
+        "конец месяца",
+        "отчёты клиентам",
+        "стек ошибки"
+      ]
+    }
+  },
+  {
+    "id": "dg-carrier-route-test-fails-at-night",
+    "n": 88,
+    "industry": "logistics",
+    "size": "large",
+    "en": {
+      "title": "A route planning test fails only at night, and nobody can reproduce it",
+      "who": "Backend developer at a 400-person freight carrier",
+      "problem": "One route planning test fails on some night runs and passes every time a developer runs it during the day. It was marked flaky and forgotten, while dispatchers sometimes get routes dated yesterday.",
+      "steps": [
+        "Collects every failed run of the test from its history and groups them by error signature: all fail on the same date comparison",
+        "Shows the frames with the line text and the function the test calls, and notes that every failure ran after midnight UTC",
+        "Proposes a hypothesis marked as a guess: the code mixes local and UTC dates; plus a fix plan, for the developer to accept or reject"
+      ],
+      "outcome": "The developer stops treating the test as flaky and fixes the date logic, and dispatchers stop getting night routes dated yesterday.",
+      "ask": "Why does the route planning test fail only on some night runs?",
+      "tags": [
+        "flaky test",
+        "time zone bug",
+        "utc",
+        "cant reproduce",
+        "intermittent failure",
+        "night runs"
+      ]
+    },
+    "ru": {
+      "title": "Тест маршрутов падает только ночью, и днём это не повторить",
+      "who": "Бэкенд-разработчик транспортной компании на 400 человек",
+      "problem": "Один тест планирования маршрутов падает в части ночных прогонов и всегда проходит, когда разработчик запускает его днём. Его пометили нестабильным и забыли, а диспетчеры иногда получают маршруты со вчерашней датой.",
+      "steps": [
+        "Собирает из истории все упавшие прогоны теста и группирует по подписи ошибки: все падают на одном сравнении дат",
+        "Показывает кадры с текстом строк и функцию, которую вызывает тест, и отмечает, что каждое падение было после полуночи по UTC",
+        "Предлагает гипотезу с пометкой, что это догадка: код смешивает местную дату и UTC, и план исправления, который разработчик принимает или отклоняет"
+      ],
+      "outcome": "Разработчик перестаёт считать тест нестабильным и чинит работу с датами, а диспетчеры больше не получают ночные маршруты со вчерашней датой.",
+      "ask": "Почему тест планирования маршрутов падает только в части ночных прогонов?",
+      "tags": [
+        "нестабильный тест",
+        "часовой пояс",
+        "utc",
+        "не воспроизводится",
+        "плавающая ошибка",
+        "ночные прогоны"
+      ]
+    }
+  },
+  {
+    "id": "dg-physio-clinics-reminders-stopped",
+    "n": 88,
+    "industry": "healthcare",
+    "size": "mid",
+    "en": {
+      "title": "Appointment reminders stopped going out, and the log has one cryptic error",
+      "who": "IT specialist at a 100-person physiotherapy clinic network",
+      "problem": "Patients stopped getting reminders the day before their visit, and within a week there were more no-shows. The reminder job's log repeats one JavaScript error that means nothing to the IT specialist.",
+      "steps": [
+        "Takes the failed test run of the reminder job and groups the errors: one signature, thrown inside the date formatting library",
+        "Shows the JavaScript frames from the reminder code into the library, and the commit that raised the library's version in package.json",
+        "Proposes a hypothesis marked as a guess: the new version changed a function's arguments; plus a plan the IT specialist accepts or rejects"
+      ],
+      "outcome": "The IT specialist sees that a library update broke the reminders, rolls the version back or fixes one call, and patients get reminders again the same day.",
+      "ask": "Why did appointment reminders stop going out? The job log shows this error",
+      "tags": [
+        "reminders not sent",
+        "javascript error",
+        "library update",
+        "package.json",
+        "background job",
+        "no-shows"
+      ]
+    },
+    "ru": {
+      "title": "Напоминания о приёме перестали уходить, а в логе одна непонятная ошибка",
+      "who": "IT-специалист сети клиник физиотерапии на 100 человек",
+      "problem": "Пациенты перестали получать напоминания накануне визита, и за неделю стало больше неявок. В логе задачи напоминаний повторяется одна ошибка JavaScript, которая IT-специалисту ничего не говорит.",
+      "steps": [
+        "Берёт упавший прогон тестов задачи напоминаний и группирует ошибки: одна подпись, выброшенная внутри библиотеки форматирования дат",
+        "Показывает кадры JavaScript от кода напоминаний до библиотеки и коммит, который поднял её версию в package.json",
+        "Предлагает гипотезу с пометкой, что это догадка: в новой версии поменялись аргументы функции, и план, который IT-специалист принимает или отклоняет"
+      ],
+      "outcome": "IT-специалист видит, что напоминания сломало обновление библиотеки, откатывает версию или правит один вызов, и пациенты в тот же день снова получают напоминания.",
+      "ask": "Почему перестали уходить напоминания о приёме? В логе задачи вот такая ошибка",
+      "tags": [
+        "не уходят напоминания",
+        "ошибка javascript",
+        "обновление библиотеки",
+        "package.json",
+        "фоновая задача",
+        "неявки"
+      ]
+    }
+  },
+  {
+    "id": "dg-marketing-school-certificates-fail",
+    "n": 88,
+    "industry": "education",
+    "size": "small",
+    "en": {
+      "title": "Course certificates fail to generate for some students' names",
+      "who": "Developer at a 12-person online marketing school",
+      "problem": "At the end of each cohort, a few students write that their certificate never arrived. The developer reissues them by hand but can't see a pattern, and the complaints come right when the school asks for reviews.",
+      "steps": [
+        "Groups the failed certificate jobs by error signature: all of them stop at the PDF step with an encoding error",
+        "Shows the Python frames with the line that writes the name, and the failing names side by side: each has a letter the font doesn't have",
+        "Proposes a hypothesis marked as a guess and a plan: a font with the missing letters and a test with such names, for the developer to accept"
+      ],
+      "outcome": "Every student gets a certificate at the end of the cohort, and the developer stops reissuing them by hand while the school collects reviews.",
+      "ask": "Why do certificates fail for some students? Here are the names that failed",
+      "tags": [
+        "pdf generation",
+        "encoding error",
+        "unicode",
+        "certificates",
+        "fonts",
+        "students"
+      ]
+    },
+    "ru": {
+      "title": "Сертификаты курса не создаются для части учеников",
+      "who": "Разработчик онлайн-школы маркетинга на 12 человек",
+      "problem": "В конце каждого потока несколько учеников пишут, что сертификат так и не пришёл. Разработчик перевыпускает их вручную, но закономерности не видит, а жалобы приходят ровно тогда, когда школа собирает отзывы.",
+      "steps": [
+        "Группирует упавшие задания выпуска сертификатов по подписи ошибки: все останавливаются на шаге PDF с ошибкой кодировки",
+        "Показывает кадры Python со строкой, которая пишет имя, и упавшие имена рядом: в каждом есть буква, которой нет в шрифте",
+        "Предлагает гипотезу с пометкой, что это догадка, и план: шрифт с недостающими буквами и тест на такие имена, на приёмку разработчику"
+      ],
+      "outcome": "Каждый ученик получает сертификат в конце потока, а разработчик перестаёт перевыпускать их вручную, пока школа собирает отзывы.",
+      "ask": "Почему сертификаты не создаются для части учеников? Вот имена, на которых упало",
+      "tags": [
+        "генерация pdf",
+        "ошибка кодировки",
+        "unicode",
+        "сертификаты",
+        "шрифты",
+        "ученики"
+      ]
+    }
+  },
+  {
+    "id": "dg-pharmacy-chain-monday-price-sync",
+    "n": 88,
+    "industry": "retail",
+    "size": "mid",
+    "en": {
+      "title": "Every Monday morning the price sync with our pharmacies fails",
+      "who": "Developer at a pharmacy chain with 200 staff",
+      "problem": "Every Monday the job that sends new prices to the pharmacies' tills stops halfway, and some pharmacies open with last week's prices. A manual restart goes through, so the cause has stayed a mystery for months.",
+      "steps": [
+        "Collects the Monday failures from the job's history and groups them by error signature: all are the same timeout in one function",
+        "Shows the frames with the code of each line and the commit after which the whole weekly price list goes out in one request",
+        "Proposes a hypothesis marked as a guess: Monday's list is the week's largest and outgrows the timeout; plus a plan for the developer to accept"
+      ],
+      "outcome": "Pharmacies open on Monday with the new prices, and the developer no longer starts each week by restarting the sync by hand.",
+      "ask": "Why does the price sync to the pharmacies fail only on Mondays?",
+      "tags": [
+        "sync job fails",
+        "timeout",
+        "weekly failure",
+        "store prices",
+        "pos",
+        "recurring error"
+      ]
+    },
+    "ru": {
+      "title": "Синхронизация цен с аптеками падает каждый понедельник утром",
+      "who": "Разработчик сети аптек на 200 человек",
+      "problem": "Каждый понедельник задача, которая отправляет новые цены на кассы аптек, останавливается на полпути, и часть аптек открывается с ценами прошлой недели. После ручного перезапуска она проходит, и причина месяцами остаётся загадкой.",
+      "steps": [
+        "Собирает из истории задачи понедельничные падения и группирует их по подписи ошибки: везде один и тот же таймаут в одной функции",
+        "Показывает кадры с текстом каждой строки и коммит, после которого весь недельный прайс уходит одним запросом",
+        "Предлагает гипотезу с пометкой, что это догадка: понедельничный прайс самый большой и не влезает в таймаут, и план на приёмку разработчику"
+      ],
+      "outcome": "Аптеки открываются в понедельник с новыми ценами, а разработчик больше не начинает неделю с ручного перезапуска синхронизации.",
+      "ask": "Почему синхронизация цен с аптеками падает только по понедельникам?",
+      "tags": [
+        "падает синхронизация",
+        "таймаут",
+        "ошибка по понедельникам",
+        "цены в аптеках",
+        "кассы",
+        "повторяющаяся ошибка"
+      ]
+    }
+  },
+  {
+    "id": "dg-hotel-booking-button-safari-error",
+    "n": 88,
+    "industry": "hospitality",
+    "size": "small",
+    "en": {
+      "title": "The booking button does nothing for some guests, and we can't see why",
+      "who": "Marketing manager who also runs the website of a 30-room hotel",
+      "problem": "A few guests wrote that 'Book now' does nothing on their iPhone, while it works on the staff's phones. Direct bookings drop, and the manager can only guess whether the website or the booking system is at fault.",
+      "steps": [
+        "Takes the failed end-to-end test run on the Safari engine and groups the failures by signature: one JavaScript error on the booking page",
+        "Shows the frames with the line text in the booking script and the commit that started using a newer date function there",
+        "Proposes a hypothesis marked as a guess: older Safari versions lack that function; plus a plan the hotel's web developer accepts or rejects"
+      ],
+      "outcome": "The manager knows it is one line on the website, not the booking system, and guests on older iPhones can book directly again after a small fix.",
+      "ask": "Why does the booking button do nothing for some guests on iPhone?",
+      "tags": [
+        "javascript error",
+        "safari",
+        "iphone",
+        "booking button",
+        "browser compatibility",
+        "direct bookings"
+      ]
+    },
+    "ru": {
+      "title": "У части гостей кнопка бронирования не работает, и мы не понимаем почему",
+      "who": "Маркетолог, который заодно ведёт сайт отеля на 30 номеров",
+      "problem": "Несколько гостей написали, что кнопка «Забронировать» на iPhone ничего не делает, а на телефонах сотрудников всё работает. Прямых бронирований меньше, и маркетолог может только гадать, виноват сайт или система бронирования.",
+      "steps": [
+        "Берёт упавший сквозной тест на движке Safari и группирует падения по подписи: одна ошибка JavaScript на странице бронирования",
+        "Показывает кадры с текстом строк в скрипте бронирования и коммит, после которого там появилась более новая функция для дат",
+        "Предлагает гипотезу с пометкой, что это догадка: в старых версиях Safari такой функции нет, и план, который веб-разработчик отеля принимает или отклоняет"
+      ],
+      "outcome": "Маркетолог знает, что дело в одной строке на сайте, а не в системе бронирования, и гости со старыми iPhone после небольшой правки снова бронируют напрямую.",
+      "ask": "Почему у части гостей на iPhone кнопка бронирования ничего не делает?",
+      "tags": [
+        "ошибка javascript",
+        "safari",
+        "iphone",
+        "кнопка бронирования",
+        "совместимость браузеров",
+        "прямые бронирования"
+      ]
+    }
+  },
+  {
+    "id": "dg-solo-lawyer-contract-templates-broke",
+    "n": 88,
+    "industry": "legal",
+    "size": "solo",
+    "en": {
+      "title": "After a library update, many of my contract templates stopped building",
+      "who": "Solo lawyer who keeps a small Python tool for contract templates",
+      "problem": "A small Python tool fills contract templates from a client questionnaire. After its libraries were updated, many templates fail with errors, and the lawyer has client meetings tomorrow that need exactly those contracts.",
+      "steps": [
+        "Runs the tool's tests and groups the failures by error signature: two distinct errors, not a separate one for each template",
+        "Shows the frames with the line text for each group and the commit that updated requirements.txt",
+        "Proposes a hypothesis per group, marked as a guess, and a plan: pin one library back and fix one renamed call, for the lawyer to accept"
+      ],
+      "outcome": "The lawyer sees a short list of causes instead of a wall of errors, accepts a small fix the same evening and goes into tomorrow's meetings with the contracts ready.",
+      "ask": "After updating libraries, my contract templates fail. What exactly broke?",
+      "tags": [
+        "library update",
+        "requirements.txt",
+        "broken templates",
+        "python",
+        "dependency",
+        "solo lawyer"
+      ]
+    },
+    "ru": {
+      "title": "После обновления библиотек перестали собираться шаблоны договоров",
+      "who": "Частнопрактикующий юрист со своим скриптом для договоров",
+      "problem": "Небольшой инструмент на Python заполняет шаблоны договоров по анкете клиента. После обновления библиотек многие шаблоны падают с ошибками, а завтра у юриста встречи с клиентами, для которых нужны именно эти договоры.",
+      "steps": [
+        "Прогоняет тесты инструмента и группирует падения по подписи ошибки: две разные ошибки, а не своя у каждого шаблона",
+        "Показывает кадры с текстом строк для каждой группы и коммит, который обновил requirements.txt",
+        "Предлагает по каждой группе гипотезу с пометкой, что это догадка, и план: вернуть версию одной библиотеки и поправить один переименованный вызов"
+      ],
+      "outcome": "Юрист видит короткий список причин вместо стены ошибок, в тот же вечер принимает небольшую правку и идёт на завтрашние встречи с готовыми договорами.",
+      "ask": "После обновления библиотек падают шаблоны договоров. Что именно сломалось?",
+      "tags": [
+        "обновление библиотек",
+        "requirements.txt",
+        "сломались шаблоны",
+        "python",
+        "зависимости",
+        "частная практика"
+      ]
+    }
+  },
+  {
+    "id": "rf-appliance-store-order-pricing-split",
+    "n": 89,
+    "industry": "ecommerce",
+    "size": "mid",
+    "en": {
+      "title": "Nobody dares touch the giant function that prices every order",
+      "who": "Head of development at a 55-person online home appliance store",
+      "problem": "One function calculates prices, promos, delivery and bonuses for every order, and each new promo adds another branch to it. Before the holiday sale every change takes days of manual checking, and the last one broke bonus points.",
+      "steps": [
+        "Takes the long-function finding from Codebase Analysis and opens a refactoring task: behaviour stays the same, tests run before and after",
+        "Records today's prices for a set of real orders as tests, then drafts the split on a dev/ branch: promos, delivery and bonuses in separate functions",
+        "Runs the tests before and after, shows that every recorded order is priced the same and leaves the diff for the head of development to accept"
+      ],
+      "outcome": "The next holiday promo goes into its own small function, and the team checks it with tests instead of days of clicking through orders.",
+      "ask": "Split the order pricing function into promos, delivery and bonuses without changing any price",
+      "tags": [
+        "long function",
+        "refactoring",
+        "pricing logic",
+        "promo rules",
+        "technical debt",
+        "split function"
+      ]
+    },
+    "ru": {
+      "title": "Никто не решается трогать огромную функцию, которая считает цену заказа",
+      "who": "Руководитель разработки магазина бытовой техники на 55 человек",
+      "problem": "Одна функция считает цены, акции, доставку и бонусы для каждого заказа, и каждая новая акция — ещё одна ветка в ней. Перед праздничной распродажей любая правка требует дней ручной проверки, а последняя сломала начисление бонусов.",
+      "steps": [
+        "Берёт находку Анализа кодовой базы про длинную функцию и заводит задачу рефакторинга: поведение не меняется, тесты до и после",
+        "Записывает цены набора реальных заказов в тесты, затем готовит на ветке dev/ разбиение: акции, доставка и бонусы в отдельных функциях",
+        "Прогоняет тесты до и после, показывает, что каждый записанный заказ стоит столько же, и оставляет дифф на приёмку руководителю"
+      ],
+      "outcome": "Следующая праздничная акция ложится в свою небольшую функцию, и команда проверяет её тестами, а не днями прокликивания заказов.",
+      "ask": "Разбей функцию расчёта цены заказа на акции, доставку и бонусы, не изменив ни одной цены",
+      "tags": [
+        "длинная функция",
+        "рефакторинг",
+        "расчёт цены",
+        "правила акций",
+        "технический долг",
+        "разбить функцию"
+      ]
+    }
+  },
+  {
+    "id": "rf-garden-store-cart-invoice-discount",
+    "n": 89,
+    "industry": "retail",
+    "size": "small",
+    "en": {
+      "title": "The cart and the invoice calculate discounts separately and disagree",
+      "who": "Developer at a 15-person garden supply store with online orders",
+      "problem": "The discount logic was copied into the invoice code years ago, and the two copies have drifted apart. A customer sees one total in the cart and another on the invoice, and the shop manager explains the difference on the phone.",
+      "steps": [
+        "Takes the duplicate finding that links the cart and invoice code and opens a refactoring task with the checklist",
+        "Drafts one shared discount function on a dev/ branch and lists every order from last month where the two copies gave different totals",
+        "Runs the tests before and after and leaves the change for the developer, with the list of differing orders for the manager to decide on"
+      ],
+      "outcome": "The cart and the invoice show the same total, and the manager decides once which rule is right instead of explaining differences to customers.",
+      "ask": "Merge the duplicate discount code in the cart and the invoice into one function",
+      "tags": [
+        "duplicate code",
+        "copy paste",
+        "discount logic",
+        "inconsistent totals",
+        "refactoring",
+        "invoices"
+      ]
+    },
+    "ru": {
+      "title": "Корзина и счёт считают скидку по-разному, и суммы не сходятся",
+      "who": "Разработчик садового магазина с онлайн-заказами, 15 человек",
+      "problem": "Код скидок когда-то скопировали в модуль счетов, и за годы две копии разошлись. Покупатель видит одну сумму в корзине и другую в счёте, а управляющий объясняет разницу по телефону.",
+      "steps": [
+        "Берёт находку о дубле, связывающую код корзины и счетов, и заводит задачу рефакторинга с чек-листом",
+        "Готовит на ветке dev/ одну общую функцию скидки и выводит все заказы прошлого месяца, где две копии давали разные суммы",
+        "Прогоняет тесты до и после и оставляет правку разработчику, а список расходящихся заказов — управляющему для решения"
+      ],
+      "outcome": "Корзина и счёт показывают одну и ту же сумму, а управляющий один раз решает, какое правило верное, вместо того чтобы объяснять покупателям разницу.",
+      "ask": "Объедини дублирующийся код скидок в корзине и счёте в одну функцию",
+      "tags": [
+        "дублирование кода",
+        "копипаст",
+        "логика скидок",
+        "суммы не сходятся",
+        "рефакторинг",
+        "счета"
+      ]
+    }
+  },
+  {
+    "id": "rf-cleaning-payroll-tests-before-change",
+    "n": 89,
+    "industry": "services",
+    "size": "mid",
+    "en": {
+      "title": "We must change overtime rules in payroll code that has no tests",
+      "who": "Operations director at a 120-person cleaning company",
+      "problem": "New overtime and night-shift rules start next month, and they have to go into a payroll module a contractor wrote without tests. A mistake means wrong pay for over a hundred cleaners and a queue of complaints on payday.",
+      "steps": [
+        "Takes the module-without-tests finding and opens a refactoring task: first pin down today's behaviour, change nothing else",
+        "Drafts tests on a dev/ branch from last month's real timesheets and payslips, so today's results are fixed before anyone touches the code",
+        "Runs them on the current code to show they pass, then hands the new overtime rule to Backend Development as a separate change"
+      ],
+      "outcome": "The new overtime rule goes in with last month's payslips as a safety net, and payday passes without a queue of cleaners at the office.",
+      "ask": "Cover the payroll module with tests from last month's payslips before we change overtime rules",
+      "tags": [
+        "no tests",
+        "payroll",
+        "characterization tests",
+        "safe change",
+        "overtime",
+        "legacy module"
+      ]
+    },
+    "ru": {
+      "title": "Нужно менять правила сверхурочных в коде зарплаты, где нет ни одного теста",
+      "who": "Операционный директор клининговой компании на 120 человек",
+      "problem": "Со следующего месяца действуют новые правила сверхурочных и ночных смен, и их надо внести в модуль зарплаты, который подрядчик писал без тестов. Ошибка — это неверная зарплата у сотни уборщиков и очередь с жалобами в день выплаты.",
+      "steps": [
+        "Берёт находку о модуле без тестов и заводит задачу рефакторинга: сначала закрепить нынешнее поведение, больше ничего не менять",
+        "Готовит на ветке dev/ тесты по реальным табелям и расчётным листкам прошлого месяца, чтобы зафиксировать сегодняшние результаты",
+        "Прогоняет их на текущем коде, показывает, что они проходят, и передаёт новое правило сверхурочных Бэкенд-разработке отдельной правкой"
+      ],
+      "outcome": "Новое правило сверхурочных входит в код с расчётными листками прошлого месяца как страховкой, и день выплаты проходит без очереди в офисе.",
+      "ask": "Покрой модуль зарплаты тестами по расчётным листкам прошлого месяца, прежде чем менять сверхурочные",
+      "tags": [
+        "нет тестов",
+        "зарплата",
+        "фиксирующие тесты",
+        "безопасная правка",
+        "сверхурочные",
+        "старый модуль"
+      ]
+    }
+  },
+  {
+    "id": "rf-studio-cleanup-before-handover",
+    "n": 89,
+    "industry": "agency",
+    "size": "small",
+    "en": {
+      "title": "Next month the client's own team takes over our code, and it's a mess",
+      "who": "Co-founder of an 8-person development studio",
+      "problem": "Two years of rushed features left the client's project full of unused imports, copied blocks and functions that run for pages. The client's new in-house team will judge the studio by this code, and the last payment depends on the handover.",
+      "steps": [
+        "Takes the findings from Codebase Analysis and sends the unused imports, duplicates and longest functions to refactoring tasks",
+        "Drafts each change on its own dev/ branch, small enough to review in one sitting, with the behaviour left as it is",
+        "Runs the project's tests before and after every change and leaves each one for the studio's lead to accept or return"
+      ],
+      "outcome": "The studio hands over code its developers aren't ashamed of, cleaned up in small reviewed steps, and the handover call is about the product, not the mess.",
+      "ask": "Turn the unused imports, duplicates and longest functions into small refactoring tasks",
+      "tags": [
+        "code cleanup",
+        "project handover",
+        "unused imports",
+        "duplicates",
+        "agency",
+        "code quality"
+      ]
+    },
+    "ru": {
+      "title": "Через месяц проект забирает команда клиента, а код стыдно показать",
+      "who": "Сооснователь студии разработки на 8 человек",
+      "problem": "За два года фич в спешке проект клиента оброс лишними импортами, скопированными блоками и функциями на несколько экранов. Новая команда клиента будет судить о студии по этому коду, а последний платёж по договору зависит от передачи.",
+      "steps": [
+        "Берёт находки Анализа кодовой базы и отправляет лишние импорты, дубли и самые длинные функции в задачи рефакторинга",
+        "Готовит каждую правку на своей ветке dev/ такой величины, чтобы её можно было проверить за один присест, поведение не меняется",
+        "Прогоняет тесты проекта до и после каждой правки и оставляет каждую на приёмку ведущему разработчику студии"
+      ],
+      "outcome": "Студия передаёт код, за который её разработчикам не стыдно, расчищенный небольшими проверенными шагами, и созвон о передаче идёт о продукте, а не о бардаке.",
+      "ask": "Преврати лишние импорты, дубли и самые длинные функции в небольшие задачи рефакторинга",
+      "tags": [
+        "расчистка кода",
+        "передача проекта",
+        "лишние импорты",
+        "дубли",
+        "студия",
+        "качество кода"
+      ]
+    }
+  },
+  {
+    "id": "rf-delivery-service-carrier-code-copies",
+    "n": 89,
+    "industry": "logistics",
+    "size": "mid",
+    "en": {
+      "title": "We fixed a bug in one carrier's code, and it lives on in four copies",
+      "who": "Lead developer at a 90-person delivery service for online stores",
+      "problem": "Each carrier integration started as a copy of the previous one. A bug in weight rounding was fixed for one carrier last month, and the same bug still overcharges clients through all the others.",
+      "steps": [
+        "Takes the duplicate findings across the carrier modules and opens a refactoring task listing the shared parts",
+        "Drafts a shared module for weight, address and label code on a dev/ branch, with each carrier keeping only what is truly its own",
+        "Runs every carrier's tests before and after, shows where the copies behaved differently and leaves the change for the lead to accept"
+      ],
+      "outcome": "A fix to weight rounding now reaches every carrier at once, and the lead sees in one list where the carriers really differ.",
+      "ask": "Pull the copied weight and label code out of the carrier modules into one shared module",
+      "tags": [
+        "duplicated code",
+        "carrier integrations",
+        "copy paste",
+        "shared module",
+        "fix once",
+        "refactoring"
+      ]
+    },
+    "ru": {
+      "title": "Починили баг в коде одного перевозчика, а он живёт ещё в четырёх копиях",
+      "who": "Ведущий разработчик службы доставки для интернет-магазинов",
+      "problem": "Интеграция с каждым перевозчиком начиналась как копия предыдущей. Ошибку в округлении веса в прошлом месяце исправили у одного перевозчика, а у остальных та же ошибка по-прежнему завышает цену клиентам.",
+      "steps": [
+        "Берёт находки о дублях между модулями перевозчиков и заводит задачу рефакторинга со списком общих частей",
+        "Готовит на ветке dev/ общий модуль для веса, адресов и этикеток, а у каждого перевозчика остаётся только то, что действительно его",
+        "Прогоняет тесты всех перевозчиков до и после, показывает, где копии вели себя по-разному, и оставляет правку на приёмку ведущему"
+      ],
+      "outcome": "Исправление округления веса теперь сразу доходит до всех перевозчиков, а ведущий видит одним списком, где перевозчики действительно отличаются.",
+      "ask": "Вынеси скопированный код веса и этикеток из модулей перевозчиков в один общий модуль",
+      "tags": [
+        "дублирование кода",
+        "интеграции с перевозчиками",
+        "копипаст",
+        "общий модуль",
+        "исправить один раз",
+        "рефакторинг"
+      ]
+    }
+  },
+  {
+    "id": "rf-exam-prep-scoring-rules-split",
+    "n": 89,
+    "industry": "education",
+    "size": "solo",
+    "en": {
+      "title": "Every new exam type means another branch in a function nobody understands",
+      "who": "Solo founder of an online exam preparation platform",
+      "problem": "Scoring for mock exams lives in one function with a branch for every exam type, each with its own rounding and pass mark. The founder wants to add a new exam, and the last change quietly altered the scores of an old one.",
+      "steps": [
+        "Takes the long-function finding and opens a refactoring task: scores for every exam type must stay exactly as they are",
+        "Saves the scores of past attempts for each exam type as tests, then drafts one small scoring rule per exam type on a dev/ branch",
+        "Runs the tests before and after, confirms that every past attempt scores the same and leaves the change for the founder to accept"
+      ],
+      "outcome": "The new exam type becomes one more small scoring rule, and the founder adds it knowing that past students' scores won't move.",
+      "ask": "Split mock exam scoring into one rule per exam type without changing any past score",
+      "tags": [
+        "long function",
+        "if else chain",
+        "scoring logic",
+        "new feature",
+        "refactoring",
+        "exam prep"
+      ]
+    },
+    "ru": {
+      "title": "Новый тип экзамена — ещё одна ветка в функции, которую никто не понимает",
+      "who": "Основатель платформы подготовки к экзаменам, работает один",
+      "problem": "Подсчёт баллов за пробные экзамены живёт в одной функции, где на каждый тип экзамена своя ветка со своими правилами округления и проходным баллом. Основатель хочет добавить новый экзамен, а прошлая правка тихо поменяла баллы по старому.",
+      "steps": [
+        "Берёт находку про длинную функцию и заводит задачу рефакторинга: баллы по каждому типу экзамена должны остаться ровно такими же",
+        "Сохраняет баллы прошлых попыток по каждому типу как тесты, затем готовит на ветке dev/ по небольшому правилу подсчёта на каждый тип",
+        "Прогоняет тесты до и после, подтверждает, что каждая прошлая попытка оценена так же, и оставляет правку на приёмку основателю"
+      ],
+      "outcome": "Новый тип экзамена становится ещё одним небольшим правилом подсчёта, и основатель добавляет его, зная, что баллы прежних учеников не сдвинутся.",
+      "ask": "Разбей подсчёт баллов за пробные экзамены по правилу на тип, не изменив ни одного прошлого балла",
+      "tags": [
+        "длинная функция",
+        "цепочка условий",
+        "подсчёт баллов",
+        "новая функция",
+        "рефакторинг",
+        "подготовка к экзаменам"
+      ]
+    }
+  },
+  {
+    "id": "rf-vet-saas-utils-file-split",
+    "n": 89,
+    "industry": "saas",
+    "size": "mid",
+    "en": {
+      "title": "Everything lives in one utils file, so every change hits a merge conflict",
+      "who": "Engineering lead at a 35-person SaaS for veterinary clinics",
+      "problem": "A single utils file holds dates, money, PDFs, emails and access checks, and every feature touches it. Developers lose afternoons resolving conflicts in it, and a change to email formatting once broke access checks.",
+      "steps": [
+        "Takes the large-file and hot-spot findings for the utils file and opens a refactoring task: move code, change no behaviour",
+        "Drafts the split on a dev/ branch, one module per topic, with the old file importing from the new ones so no caller breaks",
+        "Runs the full suite before and after and leaves the change for the lead to accept; the old imports go away later in small tasks"
+      ],
+      "outcome": "The developers working on emails and on access checks no longer edit the same file, and afternoons spent on merge conflicts go back to features.",
+      "ask": "Split the utils file into modules by topic without breaking any existing import",
+      "tags": [
+        "god file",
+        "merge conflicts",
+        "utils",
+        "large file",
+        "module structure",
+        "refactoring"
+      ]
+    },
+    "ru": {
+      "title": "Всё лежит в одном файле utils, и любая правка заканчивается конфликтом",
+      "who": "Руководитель разработки SaaS для ветеринарных клиник, 35 человек",
+      "problem": "Один файл utils хранит даты, деньги, PDF, письма и проверки доступа, и его трогает каждая новая функция. Разработчики тратят вечера на разбор конфликтов слияния, а правка форматирования писем однажды сломала проверку доступа.",
+      "steps": [
+        "Берёт находки о большом файле и горячей точке для utils и заводит задачу рефакторинга: переносить код, поведение не менять",
+        "Готовит на ветке dev/ разбиение по модулю на тему, а старый файл импортирует из новых модулей, чтобы вызывающий код не сломался",
+        "Прогоняет все тесты до и после и оставляет правку на приёмку руководителю, а старые импорты убираются позже небольшими задачами"
+      ],
+      "outcome": "Те, кто работает над письмами и над проверками доступа, больше не правят один и тот же файл, и вечера на конфликтах снова уходят на новые функции.",
+      "ask": "Разбей файл utils на модули по темам, не сломав ни одного существующего импорта",
+      "tags": [
+        "файл-свалка",
+        "конфликты слияния",
+        "utils",
+        "большой файл",
+        "структура модулей",
+        "рефакторинг"
+      ]
+    }
+  },
+  {
+    "id": "rf-packaging-plant-vat-rate-setting",
+    "n": 89,
+    "industry": "manufacturing",
+    "size": "mid",
+    "en": {
+      "title": "The VAT rate is hard-coded all over our code, and it is about to change",
+      "who": "Head of IT at a 180-person packaging manufacturer",
+      "problem": "The tax rate appears as a bare number in invoices, quotes, the dealer portal and reports. It changes with the new year, and the last time a rate changed, one forgotten place produced wrong invoices for a month.",
+      "steps": [
+        "Finds every place the rate appears as a bare number and opens a refactoring task: one named setting, behaviour unchanged",
+        "Drafts the change on a dev/ branch so invoices, quotes, the portal and reports all read the rate from that setting, still at today's value",
+        "Runs the tests before and after to show every document comes out the same, and leaves the change for the head of IT to accept"
+      ],
+      "outcome": "On the first working day of the year the new rate is changed in one place, and no forgotten corner of the system keeps printing the old one.",
+      "ask": "Find every place the VAT rate is hard-coded and move it into one setting",
+      "tags": [
+        "hard-coded values",
+        "vat change",
+        "tax rate",
+        "magic numbers",
+        "configuration",
+        "refactoring"
+      ]
+    },
+    "ru": {
+      "title": "Ставка НДС зашита в коде в десятке мест, а с нового года она меняется",
+      "who": "Руководитель IT завода упаковки на 180 человек",
+      "problem": "Ставка налога стоит голым числом в счетах, коммерческих предложениях, дилерском портале и отчётах. С нового года она меняется, а в прошлый раз одно забытое место месяц выдавало неверные счета.",
+      "steps": [
+        "Находит все места, где ставка записана голым числом, и заводит задачу рефакторинга: одна именованная настройка, поведение не меняется",
+        "Готовит правку на ветке dev/, чтобы счета, предложения, портал и отчёты брали ставку из этой настройки, пока с прежним значением",
+        "Прогоняет тесты до и после, показывает, что все документы выходят прежними, и оставляет правку на приёмку руководителю IT"
+      ],
+      "outcome": "В первый рабочий день года новую ставку меняют в одном месте, и ни один забытый угол системы не печатает старую.",
+      "ask": "Найди все места, где ставка НДС зашита в коде, и вынеси её в одну настройку",
+      "tags": [
+        "зашитые значения",
+        "смена ндс",
+        "ставка налога",
+        "магические числа",
+        "настройки",
+        "рефакторинг"
+      ]
+    }
+  },
+  {
+    "id": "rf-magazine-dead-ad-network-code",
+    "n": 89,
+    "industry": "media",
+    "size": "small",
+    "en": {
+      "title": "Code for ad networks we dropped years ago is still in every page script",
+      "who": "The only developer at a 10-person online magazine",
+      "problem": "Three ad networks were dropped long ago, but their imports, settings and helper functions are still spread through the site's Python code. The developer keeps stepping around them, and one helper still calls a dead address on every page.",
+      "steps": [
+        "Takes the unused-import findings and opens a refactoring task to remove the old ad networks' code without touching the current one",
+        "Drafts the removal on a dev/ branch: imports, settings, helper functions and the call to the dead address, listed file by file",
+        "Runs the site's tests before and after and leaves the change for the developer to review and accept"
+      ],
+      "outcome": "The code mentions only the ad network the magazine actually uses, and pages no longer wait on an address that hasn't answered in years.",
+      "ask": "Remove the code of the ad networks we no longer use, file by file",
+      "tags": [
+        "dead code",
+        "unused imports",
+        "cleanup",
+        "ad networks",
+        "page speed",
+        "refactoring"
+      ]
+    },
+    "ru": {
+      "title": "Код давно отключённых рекламных сетей до сих пор сидит в каждом скрипте",
+      "who": "Единственный разработчик онлайн-журнала на 10 человек",
+      "problem": "От трёх рекламных сетей отказались давно, но их импорты, настройки и вспомогательные функции до сих пор разбросаны по коду сайта на Python. Разработчик постоянно обходит их, а одна функция на каждой странице обращается к мёртвому адресу.",
+      "steps": [
+        "Берёт находки о лишних импортах и заводит задачу рефакторинга: убрать код старых рекламных сетей, не трогая нынешнюю",
+        "Готовит удаление на ветке dev/: импорты, настройки, вспомогательные функции и обращение к мёртвому адресу, по файлам",
+        "Прогоняет тесты сайта до и после и оставляет правку разработчику на проверку и приёмку"
+      ],
+      "outcome": "В коде остаётся только та рекламная сеть, с которой журнал работает, а страницы больше не ждут ответа от адреса, который молчит уже много лет.",
+      "ask": "Убери код рекламных сетей, с которыми мы больше не работаем, файл за файлом",
+      "tags": [
+        "мёртвый код",
+        "лишние импорты",
+        "расчистка",
+        "рекламные сети",
+        "скорость страниц",
+        "рефакторинг"
+      ]
+    }
+  },
+  {
+    "id": "rf-hospital-patient-naming-cleanup",
+    "n": 89,
+    "industry": "healthcare",
+    "size": "large",
+    "en": {
+      "title": "Patient, client and customer mean the same thing in our code, and it bites",
+      "who": "Head of the in-house development team at a 600-bed hospital",
+      "problem": "Over the years three teams called the same person a patient, a client and a customer in different modules. New developers join records that look different but aren't, and last month a report counted some people twice.",
+      "steps": [
+        "Lists the places where each name stands for the same record, with files and lines, and opens a refactoring task per module",
+        "Drafts the renaming on a dev/ branch, keeping database columns and the public API as they are, so only names inside the code change",
+        "Runs the tests before and after for each module and leaves every change for the head of the team to accept"
+      ],
+      "outcome": "New developers read one word for one thing across the code, and reports stop counting the same person twice because of a naming mix-up.",
+      "ask": "Rename client and customer to patient in the scheduling module, without changing the API",
+      "tags": [
+        "naming",
+        "rename",
+        "consistency",
+        "onboarding",
+        "readability",
+        "refactoring"
+      ]
+    },
+    "ru": {
+      "title": "Пациент, клиент и покупатель в нашем коде — одно и то же, и это аукается",
+      "who": "Руководитель внутренней команды разработки больницы на 600 коек",
+      "problem": "За годы три команды назвали одного и того же человека пациентом, клиентом и покупателем в разных модулях. Новички соединяют записи, которые выглядят разными, хотя это одно и то же, и в прошлом месяце отчёт посчитал часть людей дважды.",
+      "steps": [
+        "Выписывает места, где разные имена обозначают одну и ту же запись, с файлами и строками, и заводит задачу рефакторинга на каждый модуль",
+        "Готовит переименование на ветке dev/, не трогая колонки базы и внешний API, так что меняются только имена внутри кода",
+        "Прогоняет тесты до и после по каждому модулю и оставляет каждую правку на приёмку руководителю команды"
+      ],
+      "outcome": "Новички читают по всему коду одно слово для одного понятия, и отчёты больше не считают одного человека дважды из-за путаницы в названиях.",
+      "ask": "Переименуй клиента и покупателя в пациента в модуле расписания, не меняя API",
+      "tags": [
+        "именование",
+        "переименование",
+        "единообразие",
+        "онбординг",
+        "читаемость",
+        "рефакторинг"
+      ]
+    }
+  },
+  {
+    "id": "cr-solo-founder-freelancer-pull-requests",
+    "n": 90,
+    "industry": "saas",
+    "size": "solo",
+    "en": {
+      "title": "I merge freelancers' pull requests without really reading them",
+      "who": "Solo founder of a booking SaaS for tattoo studios",
+      "problem": "Two freelancers send pull requests every week, and the founder, busy with sales, skims them and presses merge. Last month one of them quietly changed how deposits are refunded, and a studio complained before the founder noticed.",
+      "steps": [
+        "Reviews each new pull request on GitHub: files and lines changed, tests touched, changed function signatures, anything that looks like a secret",
+        "Runs the founder's linter on the branch and comments on the lines that change money logic, marked as points to check",
+        "Sums it up in a few lines with a suggested decision; the founder presses Approve or Needs changes, and the history stays with the pull request"
+      ],
+      "outcome": "The founder reads a short summary that points straight at the deposit logic and asks the freelancer about it before merging, not after a studio complains.",
+      "ask": "Review the freelancer's pull request and tell me if it touches payments or deposits",
+      "tags": [
+        "pull request review",
+        "freelancers",
+        "solo founder",
+        "merge without review",
+        "github",
+        "money logic"
+      ]
+    },
+    "ru": {
+      "title": "Принимаю пул-реквесты фрилансеров, толком их не читая",
+      "who": "Основатель сервиса записи для тату-студий, работает один",
+      "problem": "Два фрилансера каждую неделю присылают пул-реквесты, а основатель, занятый продажами, пробегает их глазами и жмёт «слить». В прошлом месяце один из них тихо поменял возврат предоплаты, и студия пожаловалась раньше, чем основатель это заметил.",
+      "steps": [
+        "Разбирает каждый новый пул-реквест на GitHub: какие файлы и строки изменены, какие тесты затронуты, изменённые сигнатуры, похожее на секреты",
+        "Запускает линтер основателя на ветке и оставляет замечания к строкам, которые меняют работу с деньгами, с пометкой «проверить»",
+        "Сводит всё в несколько строк с предложенным решением, основатель жмёт «Одобрить» или «Нужны правки», а история остаётся у пул-реквеста"
+      ],
+      "outcome": "Основатель читает короткую сводку, которая сразу указывает на логику предоплаты, и спрашивает фрилансера до слияния, а не после жалобы студии.",
+      "ask": "Проверь пул-реквест фрилансера и скажи, трогает ли он оплату или предоплату",
+      "tags": [
+        "ревью пул-реквестов",
+        "фрилансеры",
+        "основатель-одиночка",
+        "слияние без ревью",
+        "github",
+        "работа с деньгами"
+      ]
+    }
+  },
+  {
+    "id": "cr-outsourcing-agency-first-pass-review",
+    "n": 90,
+    "industry": "agency",
+    "size": "mid",
+    "en": {
+      "title": "Our two seniors spend most of the day reviewing juniors' code",
+      "who": "CTO of a 45-person outsourcing development agency",
+      "problem": "Juniors open pull requests faster than the two senior developers can read them. Reviews wait for days, client deadlines slip, and the seniors keep writing the same comments about missing tests and leftover debug code.",
+      "steps": [
+        "Reviews each junior's branch first: changed files and lines, missing tests, new TODOs, leftover debug output, large files",
+        "Runs the agency's linter and comments on lines with the routine issues, so the junior fixes them before a senior looks",
+        "Passes the branch to a senior only once the routine comments are resolved, with a short note on what is left to judge"
+      ],
+      "outcome": "Seniors open pull requests with the routine comments already resolved and spend their review on design decisions, and juniors get feedback while the change is still fresh in their heads.",
+      "ask": "Do a first review of the juniors' open pull requests before the seniors look",
+      "tags": [
+        "code review bottleneck",
+        "junior developers",
+        "senior time",
+        "first pass review",
+        "linter",
+        "agency"
+      ]
+    },
+    "ru": {
+      "title": "Двое старших разработчиков полдня проверяют код джуниоров",
+      "who": "Технический директор аутсорсинговой студии разработки на 45 человек",
+      "problem": "Джуниоры открывают пул-реквесты быстрее, чем двое старших успевают их читать. Ревью ждёт днями, сроки клиентов сдвигаются, а старшие снова и снова пишут одни и те же замечания про тесты и забытый отладочный вывод.",
+      "steps": [
+        "Первым смотрит ветку каждого джуниора: изменённые файлы и строки, нет ли тестов, новые TODO, забытый отладочный вывод, большие файлы",
+        "Запускает линтер студии и оставляет замечания к строкам по рутинным проблемам, чтобы джуниор исправил их до того, как посмотрит старший",
+        "Передаёт ветку старшему, только когда рутинные замечания закрыты, с короткой запиской о том, что осталось оценить"
+      ],
+      "outcome": "Старшие открывают пул-реквесты с уже закрытыми рутинными замечаниями и тратят ревью на архитектурные решения, а джуниоры получают ответ, пока правка ещё свежа в голове.",
+      "ask": "Сделай первое ревью открытых пул-реквестов джуниоров, пока старшие не посмотрели",
+      "tags": [
+        "узкое место в ревью",
+        "джуниоры",
+        "время старших",
+        "первичное ревью",
+        "линтер",
+        "студия разработки"
+      ]
+    }
+  },
+  {
+    "id": "cr-coffee-store-stripe-key-in-branch",
+    "n": 90,
+    "industry": "ecommerce",
+    "size": "small",
+    "en": {
+      "title": "A developer almost merged our Stripe secret key into the repository",
+      "who": "Owner of a 10-person online store for coffee equipment",
+      "problem": "While testing payments, a contract developer put the live Stripe key into a config file and opened a pull request. Nobody would have noticed until the key leaked, and the store would have had to change keys in a hurry mid-sale.",
+      "steps": [
+        "Reviews the pull request and flags the line that looks like a secret: the file, the line and the kind of key, without repeating the value",
+        "Marks the review Needs changes and comments on where the key should come from instead: an environment variable, like in the rest of the code",
+        "Keeps the decision in the history and adds a note for the owner to rotate the key in Stripe, since it has already been pushed to a branch"
+      ],
+      "outcome": "The key never reaches the main branch, the owner rotates it in Stripe the same day, and the developer learns where secrets belong from a comment on the exact line.",
+      "ask": "Check this branch for keys, passwords or tokens before it's merged",
+      "tags": [
+        "secret in code",
+        "api key leak",
+        "stripe key",
+        "security review",
+        "pull request",
+        "credentials"
+      ]
+    },
+    "ru": {
+      "title": "Подрядчик чуть не отправил секретный ключ Stripe в основную ветку",
+      "who": "Владелец интернет-магазина кофейного оборудования на 10 человек",
+      "problem": "Проверяя оплату, разработчик-подрядчик вписал боевой ключ Stripe в файл настроек и открыл пул-реквест. Никто бы не заметил до утечки, и магазину пришлось бы срочно менять ключи посреди распродажи.",
+      "steps": [
+        "Разбирает пул-реквест и отмечает строку, похожую на секрет: файл, строку и вид ключа, не повторяя само значение",
+        "Ставит ревью «Нужны правки» и пишет к строке, откуда ключ должен браться: из переменной окружения, как во всём остальном коде",
+        "Сохраняет решение в истории и добавляет владельцу пометку сменить ключ в Stripe, раз он уже попал в ветку"
+      ],
+      "outcome": "Ключ так и не попадает в основную ветку, владелец в тот же день меняет его в Stripe, а подрядчик узнаёт, где хранить секреты, из замечания к конкретной строке.",
+      "ask": "Проверь эту ветку на ключи, пароли и токены до слияния",
+      "tags": [
+        "секрет в коде",
+        "утечка ключа",
+        "ключ stripe",
+        "проверка безопасности",
+        "пул-реквест",
+        "учётные данные"
+      ]
+    }
+  },
+  {
+    "id": "cr-warehouse-changed-signature-callers",
+    "n": 90,
+    "industry": "logistics",
+    "size": "mid",
+    "en": {
+      "title": "A renamed parameter broke the warehouse app, and the review missed it",
+      "who": "Team lead at a 130-person warehousing company with its own software",
+      "problem": "A developer renamed a parameter in a shared stock function, the reviewer looked only at the changed file, and the scanner app called the old name for a day. Pickers went back to paper lists until the fix.",
+      "steps": [
+        "Reviews every branch for changed function signatures by comparing declarations before and after, and lists each one at the top",
+        "Searches the repository for places that still call each changed function and attaches the list to the review",
+        "Marks the review Needs changes while callers are left behind; the lead approves once they are updated, and the decision stays in the history"
+      ],
+      "outcome": "A changed signature is the first thing the reviewer sees, with its callers listed, and the pickers' scanners keep working after the merge.",
+      "ask": "Did this branch change any function signatures, and what still calls the old ones?",
+      "tags": [
+        "breaking change",
+        "function signature",
+        "code review",
+        "shared code",
+        "warehouse app",
+        "regression"
+      ]
+    },
+    "ru": {
+      "title": "Переименованный параметр сломал приложение склада, а ревью это пропустило",
+      "who": "Тимлид складской компании на 130 человек со своим софтом",
+      "problem": "Разработчик переименовал параметр в общей функции остатков, ревьюер посмотрел только изменённый файл, и приложение сканеров сутки вызывало старое имя. Комплектовщики до исправления работали по бумажным спискам.",
+      "steps": [
+        "Проверяет каждую ветку на изменённые сигнатуры функций, сравнивая объявления до и после, и выносит каждую в начало ревью",
+        "Ищет в репозитории места, которые всё ещё вызывают изменённые функции, и прикладывает список к ревью",
+        "Ставит «Нужны правки», пока вызовы не обновлены, тимлид одобряет, когда всё исправлено, и решение остаётся в истории"
+      ],
+      "outcome": "Изменённая сигнатура — первое, что видит ревьюер, вместе со списком вызовов, и сканеры комплектовщиков продолжают работать после слияния.",
+      "ask": "Меняет ли эта ветка сигнатуры функций и что ещё вызывает старые?",
+      "tags": [
+        "ломающее изменение",
+        "сигнатура функции",
+        "код-ревью",
+        "общий код",
+        "приложение склада",
+        "регрессия"
+      ]
+    }
+  },
+  {
+    "id": "cr-medical-center-review-history-audit",
+    "n": 90,
+    "industry": "healthcare",
+    "size": "large",
+    "en": {
+      "title": "An auditor wants proof that every change to patient data code was reviewed",
+      "who": "Head of software at a medical center with 500 staff",
+      "problem": "The medical records system is changed by in-house developers and a vendor, and reviews happen in chats and calls. Before the audit, the head of software has to reconstruct who looked at which change, and some changes left no trace at all.",
+      "steps": [
+        "Reviews every branch that touches the records system: files and lines, tests, things that look like secrets, changed signatures, linter results",
+        "Leaves comments on lines and records the decision, Approve or Needs changes, with who made it and when",
+        "Keeps that history with each change, so a list of changes with their reviewers and decisions can be exported for the auditor"
+      ],
+      "outcome": "The head of software hands the auditor a list of changes with the reviewer and decision for each, instead of rebuilding it from chats the night before.",
+      "ask": "List every change to the records system this quarter with its reviewer and decision",
+      "tags": [
+        "audit",
+        "review history",
+        "compliance",
+        "medical records",
+        "approvals",
+        "change control"
+      ]
+    },
+    "ru": {
+      "title": "Аудитор просит доказать, что каждую правку в медкартах кто-то проверил",
+      "who": "Руководитель разработки медицинского центра на 500 человек",
+      "problem": "Систему медкарт правят свои разработчики и подрядчик, а ревью проходит в чатах и на созвонах. Перед аудитом руководителю приходится восстанавливать, кто смотрел какую правку, а по части правок следов нет вовсе.",
+      "steps": [
+        "Проверяет каждую ветку, которая трогает систему медкарт: файлы и строки, тесты, похожее на секреты, изменённые сигнатуры, результат линтера",
+        "Оставляет замечания к строкам и записывает решение — «Одобрить» или «Нужны правки» — с автором и временем",
+        "Хранит эту историю у каждой правки, чтобы список изменений с ревьюерами и решениями можно было выгрузить для аудитора"
+      ],
+      "outcome": "Руководитель отдаёт аудитору список правок с ревьюером и решением по каждой, а не восстанавливает его по чатам в ночь перед проверкой.",
+      "ask": "Выведи все правки системы медкарт за квартал с ревьюером и решением",
+      "tags": [
+        "аудит",
+        "история ревью",
+        "соответствие требованиям",
+        "медкарты",
+        "одобрения",
+        "контроль изменений"
+      ]
+    }
+  },
+  {
+    "id": "cr-prep-school-lecture-video-committed",
+    "n": 90,
+    "industry": "education",
+    "size": "small",
+    "en": {
+      "title": "Someone committed a lecture video, and now the repo takes ages to clone",
+      "who": "Lead developer at a 20-person online university prep school",
+      "problem": "A teaching assistant with repository access pushed lecture videos and slide decks into the course platform's code. Cloning now drags on, CI runs slow, and nobody noticed until a new developer asked why.",
+      "steps": [
+        "Reviews every branch for large files and flags each one with its size and path before the merge, along with files that don't belong in code",
+        "Marks the review Needs changes and comments on where such files go instead: the school's storage, linked from the course",
+        "Keeps the decision in the history, so the lead sees which branches were stopped and who was asked to change them"
+      ],
+      "outcome": "Videos stop at review instead of landing in the main branch, and the lead cleans up the old ones once instead of finding new ones every term.",
+      "ask": "Flag any large files or videos in this branch before it's merged",
+      "tags": [
+        "large files",
+        "repository size",
+        "videos in git",
+        "slow clone",
+        "code review",
+        "storage"
+      ]
+    },
+    "ru": {
+      "title": "Кто-то закоммитил видео лекции, и репозиторий теперь клонируется вечность",
+      "who": "Ведущий разработчик онлайн-школы подготовки к вузу, 20 человек",
+      "problem": "Ассистент преподавателя с доступом к репозиторию отправил видео лекций и презентации прямо в код платформы курсов. Клонирование теперь тянется бесконечно, CI работает медленно, и никто не замечал этого, пока новый разработчик не спросил почему.",
+      "steps": [
+        "Проверяет каждую ветку на большие файлы и до слияния отмечает каждый с размером и путём, вместе с файлами, которым не место в коде",
+        "Ставит «Нужны правки» и пишет, куда такие файлы класть: в хранилище школы, со ссылкой из курса",
+        "Сохраняет решение в истории, чтобы ведущий видел, какие ветки остановлены и кого просили их поправить"
+      ],
+      "outcome": "Видео останавливаются на ревью, а не попадают в основную ветку, и ведущий один раз разбирается со старыми, вместо того чтобы находить новые каждый семестр.",
+      "ask": "Отметь большие файлы и видео в этой ветке до слияния",
+      "tags": [
+        "большие файлы",
+        "размер репозитория",
+        "видео в git",
+        "медленный клон",
+        "код-ревью",
+        "хранилище"
+      ]
+    }
+  },
+  {
+    "id": "cr-news-publisher-paywall-untested",
+    "n": 90,
+    "industry": "media",
+    "size": "mid",
+    "en": {
+      "title": "Paywall changes go live without a single new test",
+      "who": "Head of product at a 70-person subscription news publisher",
+      "problem": "The paywall decides who reads for free and who sees the subscribe screen, and it changes almost every month. The last change let anyone read premium articles for two days, and the branch had no new tests at all.",
+      "steps": [
+        "Reviews each paywall branch: files and lines changed, which tests were touched or added, changed function signatures",
+        "Comments on the changed access rules that no test covers, marked as questions for the developer",
+        "Suggests Needs changes when access logic changed and the tests didn't; the developer in charge makes the final call, kept in the history"
+      ],
+      "outcome": "A paywall change arrives with a test for who can read what, and the team stops learning about open premium articles from social media.",
+      "ask": "Review the paywall branch and show which changed rules have no tests",
+      "tags": [
+        "paywall",
+        "missing tests",
+        "subscriptions",
+        "access rules",
+        "code review",
+        "news publisher"
+      ]
+    },
+    "ru": {
+      "title": "Правки платного доступа уходят в работу без единого нового теста",
+      "who": "Руководитель продукта в издании с подпиской, 70 человек",
+      "problem": "Пейвол решает, кто читает бесплатно, а кто видит экран подписки, и меняется почти каждый месяц. Прошлая правка на два дня открыла платные статьи всем, а новых тестов в ветке не было вовсе.",
+      "steps": [
+        "Разбирает каждую ветку с пейволом: какие файлы и строки изменены, какие тесты затронуты или добавлены, изменённые сигнатуры",
+        "Оставляет замечания к изменённым правилам доступа, которые не покрыты ни одним тестом, с пометкой «вопрос разработчику»",
+        "Предлагает «Нужны правки», если логика доступа изменилась, а тесты нет, последнее слово за ответственным разработчиком и остаётся в истории"
+      ],
+      "outcome": "Правка пейвола приходит с тестом на то, кто что может читать, и команда больше не узнаёт об открытых платных статьях из соцсетей.",
+      "ask": "Проверь ветку с пейволом и покажи, какие изменённые правила не покрыты тестами",
+      "tags": [
+        "пейвол",
+        "нет тестов",
+        "подписка",
+        "правила доступа",
+        "код-ревью",
+        "новостное издание"
+      ]
+    }
+  },
+  {
+    "id": "cr-steel-plant-vendor-linter-rules",
+    "n": 90,
+    "industry": "manufacturing",
+    "size": "large",
+    "en": {
+      "title": "The vendor ignores our coding rules, and every review becomes an argument",
+      "who": "Software lead at a 900-person steel structures plant",
+      "problem": "An outside vendor extends the plant's production accounting system, and its pull requests ignore the plant's naming and formatting rules. The only internal reviewer argues about style instead of checking the logic that drives production.",
+      "steps": [
+        "Runs the plant's own linter on every vendor branch and attaches the result to the review, line by line",
+        "Lists the facts next to it: changed files and lines, tests, new TODOs, changed signatures, so the reviewer starts with the logic",
+        "Leaves line comments on the logic as suggestions; the software lead decides Approve or Needs changes, and the history is kept for the vendor contract"
+      ],
+      "outcome": "The linter settles style before anyone opens the branch, and the software lead spends reviews on how production is counted, not on spaces and names.",
+      "ask": "Run our linter on the vendor's branch and list everything that breaks our rules",
+      "tags": [
+        "coding standards",
+        "linter",
+        "vendor code",
+        "style arguments",
+        "code review",
+        "outsourced development"
+      ]
+    },
+    "ru": {
+      "title": "Подрядчик не соблюдает наши правила кода, и ревью превращается в спор",
+      "who": "Руководитель разработки на заводе металлоконструкций, 900 человек",
+      "problem": "Внешний подрядчик дорабатывает систему производственного учёта завода, и его пул-реквесты не соблюдают заводские правила именования и оформления. Единственный внутренний ревьюер спорит о стиле вместо того, чтобы проверять логику, от которой зависит производство.",
+      "steps": [
+        "Запускает собственный линтер завода на каждой ветке подрядчика и прикладывает результат к ревью построчно",
+        "Рядом выписывает факты: изменённые файлы и строки, тесты, новые TODO, изменённые сигнатуры, чтобы ревьюер начинал с логики",
+        "Оставляет замечания к логике как предложения, а «Одобрить» или «Нужны правки» решает руководитель, история хранится для договора с подрядчиком"
+      ],
+      "outcome": "Стиль решает линтер ещё до того, как кто-то откроет ветку, и руководитель тратит ревью на то, как считается производство, а не на пробелы и имена.",
+      "ask": "Запусти наш линтер на ветке подрядчика и выпиши всё, что нарушает наши правила",
+      "tags": [
+        "правила оформления кода",
+        "линтер",
+        "код подрядчика",
+        "споры о стиле",
+        "код-ревью",
+        "заказная разработка"
+      ]
+    }
+  },
+  {
+    "id": "cr-hostels-todo-refunds-shipped",
+    "n": 90,
+    "industry": "hospitality",
+    "size": "small",
+    "en": {
+      "title": "Our booking code went live with a 'TODO: handle refunds' inside",
+      "who": "Owner of three hostels with their own booking site",
+      "problem": "A developer left 'TODO: handle partial refunds' in the cancellation code, and the branch was merged before a holiday weekend. Guests who cancelled part of a group booking got nothing back, and the owner refunded them by hand through the bank.",
+      "steps": [
+        "Reviews every branch for new TODOs and lists each one with its file and line at the top of the review",
+        "Comments on TODOs that sit in payment or cancellation code, marked as blocking questions for the developer",
+        "Suggests Needs changes while such a TODO is open; the owner or the developer decides, and the history shows who approved what"
+      ],
+      "outcome": "An unfinished refund path is caught at review, not by guests, and the owner stops refunding cancelled group bookings by hand.",
+      "ask": "Are there any new TODOs in this branch, especially in payment or cancellation code?",
+      "tags": [
+        "todo in code",
+        "unfinished code",
+        "refunds",
+        "cancellations",
+        "code review",
+        "hostel booking"
+      ]
+    },
+    "ru": {
+      "title": "В коде бронирования ушло в работу «TODO: обработать возвраты»",
+      "who": "Владелец трёх хостелов со своим сайтом бронирования",
+      "problem": "Разработчик оставил в коде отмены «TODO: обработать частичный возврат», и ветку слили перед праздничными выходными. Гости, отменившие часть группового бронирования, ничего не получили, и владелец возвращал деньги вручную через банк.",
+      "steps": [
+        "Проверяет каждую ветку на новые TODO и выносит каждый с файлом и строкой в начало ревью",
+        "Оставляет замечания к TODO в коде оплат и отмен с пометкой «блокирующий вопрос разработчику»",
+        "Предлагает «Нужны правки», пока такой TODO открыт, решают владелец или разработчик, а история показывает, кто что одобрил"
+      ],
+      "outcome": "Недоделанный возврат ловится на ревью, а не гостями, и владелец больше не возвращает деньги за отменённые групповые брони вручную.",
+      "ask": "Есть ли в этой ветке новые TODO, особенно в коде оплат и отмен?",
+      "tags": [
+        "todo в коде",
+        "недоделанный код",
+        "возвраты",
+        "отмены",
+        "код-ревью",
+        "бронирование хостела"
+      ]
+    }
+  },
+  {
+    "id": "cr-consultancy-review-report-for-client",
+    "n": 90,
+    "industry": "consulting",
+    "size": "small",
+    "en": {
+      "title": "The client wants a code review report with every delivery we make",
+      "who": "Partner at a 12-person IT consultancy building internal tools",
+      "problem": "A client's IT department asks for a code review report with every delivery: what changed, how it was checked and what is still open. A senior developer spends a day assembling it by hand, and the stage payment waits until it's done.",
+      "steps": [
+        "Reviews the delivery branch: files and lines changed, tests touched, new TODOs, anything that looks like a secret, large files, changed signatures",
+        "Runs the consultancy's linter, leaves comments on lines and records the partner's decision with the history of what was fixed",
+        "Puts the facts, open comments and decision history into a Google Docs report the partner checks before sending it to the client"
+      ],
+      "outcome": "The report goes out with the delivery the same day, the partner checks it instead of a senior writing it, and the client's IT department accepts the stage on facts.",
+      "ask": "Prepare a code review report for this delivery: changes, checks, open comments",
+      "tags": [
+        "review report",
+        "client acceptance",
+        "delivery",
+        "consultancy",
+        "google docs",
+        "stage payment"
+      ]
+    },
+    "ru": {
+      "title": "Клиент требует отчёт о ревью кода к каждой сдаче работ",
+      "who": "Партнёр IT-консалтинга на 12 человек, делает внутренние системы",
+      "problem": "IT-отдел клиента к каждой поставке просит отчёт о ревью кода: что изменилось, как проверено и что осталось открытым. Старший разработчик день собирает его вручную, и оплата этапа ждёт вместе с ним.",
+      "steps": [
+        "Разбирает ветку поставки: изменённые файлы и строки, затронутые тесты, новые TODO, похожее на секреты, большие файлы, изменённые сигнатуры",
+        "Запускает линтер компании, оставляет замечания к строкам и записывает решение партнёра с историей того, что исправили",
+        "Сводит факты, открытые замечания и историю решений в отчёт в Google Docs, который партнёр проверяет перед отправкой клиенту"
+      ],
+      "outcome": "Отчёт уходит вместе с поставкой в тот же день, партнёр его проверяет, а не старший пишет, и IT-отдел клиента принимает этап по фактам.",
+      "ask": "Подготовь отчёт о ревью для этой поставки: изменения, проверки, открытые замечания",
+      "tags": [
+        "отчёт о ревью",
+        "приёмка клиентом",
+        "сдача работ",
+        "it-консалтинг",
+        "google docs",
+        "оплата этапа"
       ]
     }
   }
