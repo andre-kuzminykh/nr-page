@@ -1,0 +1,202 @@
+[
+  {
+    "n": 41,
+    "symbol": "Of",
+    "en": {
+      "name": "Offers & Product Catalog",
+      "line": "A card for each product with price, value, segments, cases and FAQ — and an offer per audience.",
+      "about": "Describe what you sell in your own words or share the price list from Google Sheets. It builds a card for each product — description, price, value, target segments, cases, FAQ — and drafts a base offer for every audience. You edit and approve each offer before outreach uses it.",
+      "how": ["Describe a product or share your price list", "It fills the card: price, value, segments, cases, FAQ", "Review the offer for each segment and approve it"],
+      "asks": ["Make product cards from our price list", "Write an offer for dental clinics", "What do we answer when they say it's too expensive?"],
+      "tools": ["Google Sheets", "Google Docs", "Google Drive"]
+    },
+    "ru": {
+      "name": "Каталог и офферы",
+      "line": "Карточка продукта с ценой, ценностью, сегментами, кейсами и FAQ — и оффер для каждой аудитории.",
+      "about": "Расскажите о продукте своими словами или дайте прайс из Google Sheets. Он соберёт карточку на каждый продукт — описание, цена, ценность, сегменты, кейсы, FAQ — и подготовит базовый оффер для каждой аудитории. Перед рассылкой вы правите и утверждаете оффер.",
+      "how": ["Опишите продукт или дайте прайс", "Он заполняет карточку: цена, ценность, сегменты, кейсы, FAQ", "Проверьте оффер для каждого сегмента и утвердите его"],
+      "asks": ["Сделай карточки товаров по нашему прайсу", "Напиши оффер для стоматологий", "Что отвечать, когда говорят «дорого»?"],
+      "tools": ["Google Sheets", "Google Docs", "Google Drive"]
+    }
+  },
+  {
+    "n": 42,
+    "symbol": "Ad",
+    "en": {
+      "name": "Audience Discovery",
+      "line": "Companies and contacts from Apollo by your criteria, plus your own lists — without duplicates.",
+      "about": "Set the criteria: industry, city, company size, the role you need to reach. It finds companies and contacts in Apollo, adds your own lists from a spreadsheet and removes duplicates, current clients and people who asked not to be contacted. You look through the list before anyone gets an email.",
+      "how": ["Describe who you sell to", "It searches Apollo and merges your own lists", "You get a clean list without duplicates and poor fits"],
+      "asks": ["Find logistics companies in Kazan with 50–200 staff", "Merge the trade show list with ours and drop clients", "Remove everyone who unsubscribed last year"],
+      "tools": ["Apollo", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Поиск аудитории",
+      "line": "Компании и контакты из Apollo по вашим критериям плюс ваши списки — без дублей и лишних.",
+      "about": "Задайте критерии: отрасль, город, размер компании, должность нужного человека. Он найдёт компании и контакты в Apollo, добавит ваши списки из таблицы и уберёт дубли, текущих клиентов и тех, кто просил не писать. Список вы просматриваете до первого письма.",
+      "how": ["Опишите, кому вы продаёте", "Он ищет в Apollo и объединяет найденное с вашими списками", "Вы получаете чистый список без дублей и неподходящих"],
+      "asks": ["Найди логистические компании в Казани на 50–200 человек", "Объедини список с выставки с нашим и убери клиентов", "Убери всех, кто отписался в прошлом году"],
+      "tools": ["Apollo", "Google Sheets"]
+    }
+  },
+  {
+    "n": 43,
+    "symbol": "Pr",
+    "en": {
+      "name": "Prospect Research",
+      "line": "What a company does, what it needs and where your product fits — each fact with its source.",
+      "about": "Give it a company or a list. It reads the website — services, prices, vacancies, news, the team page — and the data at hand, then writes down what the company needs and where your product could help. Every fact keeps a quote and a link, so the salesperson can check it before using it.",
+      "how": ["Give it a company or a whole list", "It reads the site and notes facts with quotes and links", "You get the needs and where your product fits"],
+      "asks": ["What could this company need from us?", "Study the websites of these 30 clinics", "Which of these firms are hiring salespeople right now?"],
+      "tools": ["Company websites", "Apollo", "Google Docs"]
+    },
+    "ru": {
+      "name": "Исследование клиента",
+      "line": "Чем занимается компания, что ей нужно и где пригодится ваш продукт — у каждого факта источник.",
+      "about": "Дайте компанию или список. Он читает сайт — услуги, цены, вакансии, новости, команду — и доступные данные, а потом записывает, что компании нужно и где ваш продукт может помочь. У каждого факта цитата и ссылка: продавец проверит его, прежде чем использовать.",
+      "how": ["Дайте компанию или целый список", "Он читает сайт и записывает факты с цитатами и ссылками", "Вы получаете потребности и места, где пригодится продукт"],
+      "asks": ["Что этой компании может быть нужно от нас?", "Изучи сайты этих 30 клиник", "Кто из этих компаний сейчас нанимает продавцов?"],
+      "tools": ["Сайты компаний", "Apollo", "Google Docs"]
+    }
+  },
+  {
+    "n": 44,
+    "symbol": "Sq",
+    "en": {
+      "name": "Personalized Sequences",
+      "line": "A first email and every follow-up, written for each prospect and offer, checked by you.",
+      "about": "It takes the offer, the facts about the prospect and your tone, and writes the subject, the first email and the follow-ups for each contact. Each email shows which facts it relies on. You edit or regenerate any of them, and nothing goes out without your approval.",
+      "how": ["Pick the offer and the contacts", "It writes the subject, first email and follow-ups for each", "Check, edit and approve every email"],
+      "asks": ["Write a three-email sequence for these clinics", "Make the second email shorter and less pushy", "Rewrite the first email for owners, not managers"],
+      "tools": ["Gmail", "Google Docs", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Персональные цепочки",
+      "line": "Первое письмо и все повторные касания под каждого клиента и оффер — с вашей проверкой.",
+      "about": "Он берёт оффер, факты о клиенте и ваш тон и пишет тему, первое письмо и повторные касания для каждого контакта. У каждого письма видно, на какие факты оно опирается. Любое письмо можно поправить или переписать заново, и без вашего согласия оно не уйдёт.",
+      "how": ["Выберите оффер и контакты", "Он пишет тему, первое письмо и повторные касания для каждого", "Проверьте, поправьте и утвердите каждое письмо"],
+      "asks": ["Напиши цепочку из трёх писем для этих клиник", "Сделай второе письмо короче и мягче", "Перепиши первое письмо для владельцев, а не менеджеров"],
+      "tools": ["Gmail", "Google Docs", "Google Sheets"]
+    }
+  },
+  {
+    "n": 45,
+    "symbol": "Eo",
+    "en": {
+      "name": "Email Outreach",
+      "line": "Sends on schedule from your mailboxes and stops on a reply, an unsubscribe or a bounce.",
+      "about": "It sends the approved emails on schedule through your connected mailboxes, spreads them across inboxes and days and keeps each sequence on its timing. A reply, an unsubscribe or an invalid address stops the sequence for that contact at once. In manual mode it shows today's emails and you send them yourself.",
+      "how": ["Connect your mailboxes and set the sending days", "It sends each step on time and spreads the load", "A reply, an unsubscribe or a bounce stops the sequence"],
+      "asks": ["Start the sequence for the new list on Monday", "Who replied this week?", "Pause all sequences over the holidays"],
+      "tools": ["Gmail", "Email mailboxes"]
+    },
+    "ru": {
+      "name": "Отправка писем",
+      "line": "Отправляет письма по расписанию и останавливает цепочку при ответе, отписке или ошибке адреса.",
+      "about": "Он отправляет утверждённые письма по расписанию через подключённые ящики, распределяет нагрузку между ящиками и днями и держит интервалы цепочки. Ответ, отписка или недействительный адрес сразу останавливают цепочку для этого контакта. В ручном режиме он показывает письма на сегодня, а отправляете вы.",
+      "how": ["Подключите ящики и задайте дни отправки", "Он отправляет каждое касание вовремя и распределяет нагрузку", "Ответ, отписка или ошибка адреса останавливают цепочку"],
+      "asks": ["Запусти цепочку по новому списку с понедельника", "Кто ответил на этой неделе?", "Поставь все рассылки на паузу на праздники"],
+      "tools": ["Gmail", "Почтовые ящики"]
+    }
+  },
+  {
+    "n": 46,
+    "symbol": "Sc",
+    "en": {
+      "name": "Sales Conversations",
+      "line": "Answers replies in email, Telegram and WhatsApp and hands the hot ones to a person.",
+      "about": "It reads replies in email, Telegram and WhatsApp, answers questions and objections from the product card and keeps the whole history with the contact. When a client asks for a discount, a contract or a call, it passes the conversation to a salesperson with a short summary.",
+      "how": ["Connect email, Telegram and WhatsApp", "It drafts or sends answers from your product cards and offers", "Hard questions go to a person with the full history"],
+      "asks": ["Answer this client who says we're too expensive", "Show the whole history with this lead", "Which conversations are waiting for a person?"],
+      "tools": ["Gmail", "Telegram", "WhatsApp"]
+    },
+    "ru": {
+      "name": "Переписка с клиентами",
+      "line": "Отвечает в почте, Telegram и WhatsApp и передаёт горячих клиентов человеку.",
+      "about": "Он читает ответы в почте, Telegram и WhatsApp, отвечает на вопросы и возражения по карточке продукта и хранит всю историю у контакта. Когда клиент просит скидку, договор или созвон, он передаёт разговор продавцу с короткой сводкой.",
+      "how": ["Подключите почту, Telegram и WhatsApp", "Он готовит или отправляет ответы по карточкам продуктов и офферам", "Сложные вопросы уходят человеку вместе со всей историей"],
+      "asks": ["Ответь клиенту, который пишет, что у нас дорого", "Покажи всю переписку с этим лидом", "Какие разговоры ждут человека?"],
+      "tools": ["Gmail", "Telegram", "WhatsApp"]
+    }
+  },
+  {
+    "n": 47,
+    "symbol": "Lq",
+    "en": {
+      "name": "Lead Qualification",
+      "line": "Puts each lead into one of your business classes and names the product and the next step.",
+      "about": "You set the classes — say small business, mid-size, not a fit — and the products for each. It reads the lead's website, the form and the conversation, puts the lead in a class, picks the product and suggests the next step. If data is missing, it says so instead of guessing.",
+      "how": ["Define your classes and the products for each", "It reads the site, the form and the replies of each lead", "You get the class, the product and the next step"],
+      "asks": ["Qualify this week's new leads", "Which leads need more data?", "Show mid-size leads with no next step"],
+      "tools": ["Gmail", "Company websites", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Квалификация лидов",
+      "line": "Относит каждого лида к вашему классу бизнеса и называет продукт и следующий шаг.",
+      "about": "Вы задаёте классы — например, малый бизнес, средний, не подходит — и продукты для каждого. Он читает сайт лида, заявку и переписку, относит лида к классу, подбирает продукт и предлагает следующий шаг. Если данных не хватает, он так и пишет, а не угадывает.",
+      "how": ["Задайте классы и продукты для каждого", "Он читает сайт, заявку и ответы каждого лида", "Вы получаете класс, продукт и следующий шаг"],
+      "asks": ["Квалифицируй новые заявки за неделю", "По каким лидам не хватает данных?", "Покажи лидов из среднего бизнеса без следующего шага"],
+      "tools": ["Gmail", "Сайты компаний", "Google Sheets"]
+    }
+  },
+  {
+    "n": 48,
+    "symbol": "Li",
+    "en": {
+      "name": "LinkedIn Outreach Assistant",
+      "line": "Drafts invitations, messages and replies with the prospect's context. You send them yourself.",
+      "about": "It shows what is known about the prospect — site facts, qualification, past messages — and drafts a connection note, a first message and follow-ups. Paste the prospect's reply and it drafts an answer. Nothing is sent automatically: the salesperson copies the text and sends it in LinkedIn.",
+      "how": ["Open the prospect's card", "It drafts the invitation, message or follow-up with context", "Paste their reply, get an answer drafted, send it yourself"],
+      "asks": ["Write a connection note to this CFO", "They replied “send details” — what do I answer?", "Who accepted my invite but never got a message?"],
+      "tools": ["LinkedIn (sent by you)", "Apollo"]
+    },
+    "ru": {
+      "name": "Помощник для LinkedIn",
+      "line": "Готовит приглашения, сообщения и ответы с контекстом клиента. Отправляете вы сами.",
+      "about": "Он показывает, что известно о человеке, — факты с сайта, квалификацию, прошлую переписку — и пишет текст приглашения, первое сообщение и повторные касания. Вставьте ответ клиента, и он подготовит ответ. Сам он ничего не отправляет: продавец копирует текст и отправляет его в LinkedIn.",
+      "how": ["Откройте карточку контакта", "Он пишет приглашение, сообщение или повторное касание с контекстом", "Вставьте ответ клиента, получите черновик и отправьте сами"],
+      "asks": ["Напиши приглашение финансовому директору этой компании", "Мне ответили «пришлите подробности» — что написать?", "Кто принял приглашение, но так и не получил сообщения?"],
+      "tools": ["LinkedIn (отправка вручную)", "Apollo"]
+    }
+  },
+  {
+    "n": 49,
+    "symbol": "Ms",
+    "en": {
+      "name": "Meeting Scheduling",
+      "line": "Sends open slots in the client's time zone and books a Google Meet without back-and-forth.",
+      "about": "It reads your free time in Google Calendar and sends the client a page of open slots in their own time zone. The client picks one, and an event with a Google Meet link lands in both calendars. Reschedules and cancellations go through the same link.",
+      "how": ["Set your working hours and meeting length", "It sends open slots in the client's time zone", "The client picks a time and the Google Meet invite is created"],
+      "asks": ["Send this client my free slots for next week", "Move the Thursday demo to Friday", "Who cancelled a meeting this week?"],
+      "tools": ["Google Calendar", "Google Meet", "Gmail"]
+    },
+    "ru": {
+      "name": "Назначение встреч",
+      "line": "Присылает клиенту свободные слоты в его часовом поясе и ставит Google Meet без переписки.",
+      "about": "Он смотрит свободное время в Google Calendar и отправляет клиенту страницу с открытыми слотами в его часовом поясе. Клиент выбирает время — событие со ссылкой Google Meet появляется в обоих календарях. Перенос и отмена идут через ту же ссылку.",
+      "how": ["Задайте рабочие часы и длительность встречи", "Он отправляет свободные слоты в часовом поясе клиента", "Клиент выбирает время, приглашение в Google Meet создаётся"],
+      "asks": ["Отправь этому клиенту мои свободные слоты на следующую неделю", "Перенеси демо с четверга на пятницу", "Кто отменил встречу на этой неделе?"],
+      "tools": ["Google Calendar", "Google Meet", "Gmail"]
+    }
+  },
+  {
+    "n": 50,
+    "symbol": "Sa",
+    "en": {
+      "name": "Sales Analytics",
+      "line": "The funnel from contact to payment by channel, segment and offer — with the cost of a client.",
+      "about": "It counts the funnel by channel, segment and offer: contacts, sends, replies, qualified leads, meetings, purchases. Add the period's costs and connect Stripe, and it shows acquisition cost and revenue next to each step. Deals can also be added by hand.",
+      "how": ["Pick a period, a channel or a segment", "It counts each step from contact to purchase", "See costs, acquisition cost and revenue once payments are connected"],
+      "asks": ["Which channel brought the most meetings this month?", "Where do clinics drop out of the funnel?", "What does a client from LinkedIn cost us?"],
+      "tools": ["Stripe", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Аналитика продаж",
+      "line": "Воронка от контакта до оплаты по каналам, сегментам и офферам — с ценой клиента.",
+      "about": "Он считает воронку по каналам, сегментам и офферам: контакты, отправки, ответы, квалификация, встречи, покупки. Добавьте расходы за период и подключите Stripe — рядом с каждым шагом появятся стоимость привлечения и выручка. Сделки можно добавить и вручную.",
+      "how": ["Выберите период, канал или сегмент", "Он считает каждый шаг от контакта до покупки", "Смотрите расходы, цену клиента и выручку при подключённых оплатах"],
+      "asks": ["Какой канал дал больше всего встреч в этом месяце?", "На каком шаге воронки теряются клиники?", "Сколько нам стоит клиент из LinkedIn?"],
+      "tools": ["Stripe", "Google Sheets"]
+    }
+  }
+]

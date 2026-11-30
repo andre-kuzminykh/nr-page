@@ -1,0 +1,202 @@
+[
+  {
+    "n": 91,
+    "symbol": "Ac",
+    "en": {
+      "name": "Access Management",
+      "line": "Who can reach what: access by role, removed on the day someone leaves.",
+      "about": "Keeps one list of who has access to GitHub, the cloud, servers and databases, and why. It grants access by role, gives each service its own narrow token and removes everything when a person leaves. Every grant and removal goes into a log; access to production waits for a person's approval.",
+      "how": ["Say who needs access and for what", "It proposes the role and the exact rights, you approve", "Grants, removals and expiry dates go into the log"],
+      "asks": ["Remove all access for the contractor who left on Friday", "Who can open the production database right now?", "Give the new developer the same rights as the backend team"],
+      "tools": ["GitHub", "Cloud", "Virtual machines", "Databases"]
+    },
+    "ru": {
+      "name": "Управление доступом",
+      "line": "Кому что открыто: доступ по роли, и он закрывается в день ухода человека.",
+      "about": "Ведёт один список: у кого есть доступ к GitHub, облаку, серверам и базам данных и зачем. Выдаёт права по роли, заводит каждому сервису свой токен с узкими правами и закрывает всё, когда человек уходит. Каждая выдача и отзыв попадают в журнал, доступ к продакшену подтверждает человек.",
+      "how": ["Напишите, кому и для чего нужен доступ", "Он предлагает роль и точные права, вы подтверждаете", "Выдачи, отзывы и сроки доступа попадают в журнал"],
+      "asks": ["Закрой все доступы подрядчику, который ушёл в пятницу", "У кого сейчас есть доступ к боевой базе?", "Дай новому разработчику те же права, что у бэкенд-команды"],
+      "tools": ["GitHub", "Облако", "Виртуальные машины", "Базы данных"]
+    }
+  },
+  {
+    "n": 92,
+    "symbol": "If",
+    "en": {
+      "name": "Infrastructure Engineering",
+      "line": "Servers, databases and storage described as code in GitHub, rebuilt the same way every time.",
+      "about": "Describes your servers, networks, databases and storage as code in a GitHub repository, then creates or changes them in the cloud or on virtual machines from that code. Before anything is created, resized or deleted, it shows the plan and the expected bill, and a person approves.",
+      "how": ["Describe what you need, or point it at the servers you already have", "It writes the code and shows what will be created, changed or deleted", "You approve, it applies the plan and commits the code to GitHub"],
+      "asks": ["What is running in our cloud account and who uses it?", "Set up a staging server like production, only smaller", "Describe our old server as code so we can rebuild it"],
+      "tools": ["Cloud", "Virtual machines", "GitHub", "Storage", "Databases"]
+    },
+    "ru": {
+      "name": "Инфраструктура",
+      "line": "Серверы, базы и хранилища описаны кодом в GitHub и собираются одинаково каждый раз.",
+      "about": "Описывает серверы, сети, базы данных и хранилища кодом в репозитории GitHub и по этому коду создаёт или меняет их в облаке и на виртуальных машинах. Прежде чем что-то создать, увеличить или удалить, показывает план и ожидаемый счёт, а решение принимает человек.",
+      "how": ["Опишите, что нужно, или покажите серверы, которые уже есть", "Он пишет код и показывает, что будет создано, изменено или удалено", "Вы подтверждаете, он применяет план и сохраняет код в GitHub"],
+      "asks": ["Что у нас крутится в облаке и кто этим пользуется?", "Подними тестовый сервер как боевой, только поменьше", "Опиши наш старый сервер кодом, чтобы его можно было пересобрать"],
+      "tools": ["Облако", "Виртуальные машины", "GitHub", "Хранилище", "Базы данных"]
+    }
+  },
+  {
+    "n": 93,
+    "symbol": "Pl",
+    "en": {
+      "name": "Platform Engineering",
+      "line": "Every app with its test and production environments, settings and services, in one place.",
+      "about": "Keeps a description of each app: its parts, what it runs on, the database and storage it needs and its settings in every environment. From that description it builds test and production the same way, shows what runs where and warns about a missing setting before a release.",
+      "how": ["Connect the app's GitHub repository", "It describes the app's parts, settings and the services it depends on", "It creates and keeps the environments and shows what runs where"],
+      "asks": ["Which settings differ between test and production?", "Give this pull request its own test environment", "Where does the invoice job run and who looks after it?"],
+      "tools": ["GitHub", "Cloud", "Virtual machines", "Databases", "Storage"]
+    },
+    "ru": {
+      "name": "Платформа и окружения",
+      "line": "Каждое приложение с тестовым и боевым окружением, настройками и сервисами — в одном месте.",
+      "about": "Ведёт описание каждого приложения: из каких частей оно состоит, на чём работает, какие база и хранилище ему нужны и какие настройки в каждом окружении. По этому описанию одинаково собирает тест и продакшен, показывает, что где запущено, и до релиза предупреждает о пропущенной настройке.",
+      "how": ["Подключите репозиторий приложения в GitHub", "Он описывает части приложения, настройки и сервисы, от которых оно зависит", "Создаёт и поддерживает окружения, показывает, что где работает"],
+      "asks": ["Какие настройки на тесте и в продакшене отличаются?", "Подними отдельное окружение под этот пул-реквест", "Где работает выставление счетов и кто за него отвечает?"],
+      "tools": ["GitHub", "Облако", "Виртуальные машины", "Базы данных", "Хранилище"]
+    }
+  },
+  {
+    "n": 94,
+    "symbol": "Se",
+    "en": {
+      "name": "Security Engineering",
+      "line": "Keys out of the code, open doors closed, and a clear list of what to fix first.",
+      "about": "Checks your repositories, servers and cloud for exposed keys, open ports, public files and vulnerable packages. It moves secrets out of code and logs into a secret store, closes what should not be open and turns each finding into a task with its fix. A person approves changes to production.",
+      "how": ["Connect GitHub, the cloud and your servers", "It finds keys, open ports, public files and vulnerable packages", "Each finding becomes a task with its fix, riskiest first"],
+      "asks": ["Are there passwords or API keys anywhere in our GitHub history?", "Which of these vulnerability alerts affect production?", "Fill in the security questionnaire this client sent"],
+      "tools": ["GitHub", "GitHub Actions", "Cloud", "Virtual machines", "Storage"]
+    },
+    "ru": {
+      "name": "Безопасность",
+      "line": "Ключи убраны из кода, лишние двери закрыты, и понятно, что чинить первым.",
+      "about": "Проверяет репозитории, серверы и облако: ключи на виду, открытые порты, файлы в публичном доступе, уязвимые пакеты. Переносит секреты из кода и логов в хранилище секретов, закрывает то, что не должно быть открыто, а каждую находку превращает в задачу с исправлением. Изменения в продакшене подтверждает человек.",
+      "how": ["Подключите GitHub, облако и серверы", "Он находит ключи, открытые порты, публичные файлы и уязвимые пакеты", "Каждая находка становится задачей с исправлением, самые опасные — первыми"],
+      "asks": ["Нет ли в истории GitHub паролей или API-ключей?", "Какие из этих уязвимостей касаются продакшена?", "Заполни анкету по безопасности, которую прислал клиент"],
+      "tools": ["GitHub", "GitHub Actions", "Облако", "Виртуальные машины", "Хранилище"]
+    }
+  },
+  {
+    "n": 95,
+    "symbol": "Ne",
+    "en": {
+      "name": "Network Engineering",
+      "line": "Domains, DNS records, certificates and routes, checked before they break.",
+      "about": "Keeps the map of your domains, DNS records, TLS certificates and the routes from each address to an app. It changes records and Caddy settings on request, renews certificates, checks a client's domain before connecting it and keeps unwanted traffic away from your servers.",
+      "how": ["Connect your DNS and servers", "It maps domains, records, certificates and routes, and flags conflicts", "Changes go out after your approval, with the old records kept for rollback"],
+      "asks": ["When does each of our certificates expire?", "Move the shop's domain to the new server tonight", "Why do emails from our domain land in spam?"],
+      "tools": ["DNS", "Caddy", "Cloud", "Virtual machines", "Monitoring"]
+    },
+    "ru": {
+      "name": "Сеть и домены",
+      "line": "Домены, DNS-записи, сертификаты и маршруты под присмотром, пока ничего не сломалось.",
+      "about": "Ведёт карту доменов, DNS-записей, TLS-сертификатов и маршрутов от каждого адреса к приложению. По запросу меняет записи и настройки Caddy, продлевает сертификаты, проверяет домен клиента перед подключением и не пускает к серверам лишний трафик.",
+      "how": ["Подключите DNS и серверы", "Он собирает домены, записи, сертификаты и маршруты и отмечает конфликты", "Изменения уходят после вашего согласия, старые записи остаются для отката"],
+      "asks": ["Когда истекают наши сертификаты?", "Переведи домен магазина на новый сервер сегодня ночью", "Почему письма с нашего домена попадают в спам?"],
+      "tools": ["DNS", "Caddy", "Облако", "Виртуальные машины", "Мониторинг"]
+    }
+  },
+  {
+    "n": 96,
+    "symbol": "Pe",
+    "en": {
+      "name": "Performance Engineering",
+      "line": "Finds what makes the site slow and gets it ready for the busy day in advance.",
+      "about": "Sets response-time goals for the pages and APIs that matter, measures them and runs load tests on a test environment before a sale or a launch. It finds the bottleneck, such as a slow query, a database connection limit or a missing cache, and proposes the fix and the scaling settings.",
+      "how": ["Name the pages and APIs that matter and the load you expect", "It measures them and runs a load test on a copy of production", "You get the bottleneck, the fix and the scaling settings to approve"],
+      "asks": ["Will the checkout hold up on Black Friday?", "Why did the product pages get slow this month?", "How many servers do we need for Monday's launch?"],
+      "tools": ["Monitoring", "Cloud", "Virtual machines", "Databases", "GitHub"]
+    },
+    "ru": {
+      "name": "Производительность",
+      "line": "Находит, что тормозит сайт, и заранее готовит его к самому нагруженному дню.",
+      "about": "Задаёт цели по скорости ответа для важных страниц и API, замеряет их и перед распродажей или запуском гоняет нагрузочные тесты на тестовом окружении. Находит узкое место — медленный запрос, лимит соединений с базой, отсутствие кэша — и предлагает исправление и настройки масштабирования.",
+      "how": ["Назовите важные страницы и API и нагрузку, которую ждёте", "Он замеряет их и гоняет нагрузочный тест на копии продакшена", "Вы получаете узкое место, исправление и настройки масштабирования"],
+      "asks": ["Выдержит ли оформление заказа «чёрную пятницу»?", "Почему карточки товаров стали медленно открываться?", "Сколько серверов нужно на запуск в понедельник?"],
+      "tools": ["Мониторинг", "Облако", "Виртуальные машины", "Базы данных", "GitHub"]
+    }
+  },
+  {
+    "n": 97,
+    "symbol": "Ci",
+    "en": {
+      "name": "CI/CD",
+      "line": "Every merge is built, tested and released the same way, with the last version one step back.",
+      "about": "Sets up GitHub Actions so every pull request is built and tested, and every merge goes to the test environment and then to production as the same build. It runs database migrations in order, switches traffic only when the new version is ready and keeps the previous release for a quick rollback.",
+      "how": ["Connect the GitHub repository", "It sets up the pipeline: build, tests, test environment, production", "Releases go out after your approval, the previous one stays ready"],
+      "asks": ["Deploy from GitHub instead of copying files to the server", "Roll production back to yesterday's release", "Is the fix for the checkout bug in production yet?"],
+      "tools": ["GitHub", "GitHub Actions", "Cloud", "Virtual machines", "Slack", "Telegram"]
+    },
+    "ru": {
+      "name": "CI/CD",
+      "line": "Каждое слияние собирается, проверяется и выкатывается одинаково, прошлая версия — в шаге назад.",
+      "about": "Настраивает GitHub Actions: каждый пул-реквест собирается и проходит тесты, а каждое слияние уходит на тестовое окружение и затем в продакшен той же сборкой. Запускает миграции базы по порядку, переключает трафик, только когда новая версия готова, и держит прошлый релиз для быстрого отката.",
+      "how": ["Подключите репозиторий в GitHub", "Он собирает конвейер: сборка, тесты, тестовое окружение, продакшен", "Релиз выходит после вашего согласия, прошлый остаётся наготове"],
+      "asks": ["Настрой выкладку из GitHub вместо копирования файлов на сервер", "Откати продакшен на вчерашний релиз", "Исправление ошибки в корзине уже в продакшене?"],
+      "tools": ["GitHub", "GitHub Actions", "Облако", "Виртуальные машины", "Slack", "Telegram"]
+    }
+  },
+  {
+    "n": 98,
+    "symbol": "Bu",
+    "en": {
+      "name": "Backup & Recovery",
+      "line": "Copies of your databases and files that have been restored, not just made.",
+      "about": "Lists what must be copied: databases, uploaded files, repositories and server settings, and sets how often each copy is made and how long it is kept in separate storage. It checks every night that the copies exist and regularly restores one into a test environment to prove it works.",
+      "how": ["Connect your databases, servers and storage", "It proposes what to copy, how often and how long to keep it", "It checks copies every night and runs a restore drill on schedule"],
+      "asks": ["When did we last restore a backup, and did it work?", "Restore the orders table as it was at 14:00 yesterday", "What are we not backing up at all?"],
+      "tools": ["Storage", "Databases", "Cloud", "Virtual machines", "GitHub", "Telegram"]
+    },
+    "ru": {
+      "name": "Бэкапы и восстановление",
+      "line": "Копии баз и файлов, из которых уже восстанавливались, а не просто сделанные.",
+      "about": "Составляет список того, что нужно копировать: базы данных, загруженные файлы, репозитории, настройки серверов, — и задаёт, как часто делать каждую копию и сколько хранить её в отдельном хранилище. Каждую ночь проверяет, что копии на месте, и регулярно восстанавливает одну из них на тестовом окружении.",
+      "how": ["Подключите базы данных, серверы и хранилище", "Он предлагает, что копировать, как часто и сколько хранить", "Каждую ночь проверяет копии и по графику проводит учебное восстановление"],
+      "asks": ["Когда мы последний раз восстанавливались из бэкапа и получилось ли?", "Верни таблицу заказов, какой она была вчера в 14:00", "Что у нас вообще не бэкапится?"],
+      "tools": ["Хранилище", "Базы данных", "Облако", "Виртуальные машины", "GitHub", "Telegram"]
+    }
+  },
+  {
+    "n": 99,
+    "symbol": "Sm",
+    "en": {
+      "name": "System Monitoring",
+      "line": "You learn the site is down from an alert, not from a customer.",
+      "about": "Checks your site, APIs, servers and background jobs from inside and outside: availability, errors, disk space, response time and whether the nightly sync actually ran. It collects logs and metrics in one place and sends an alert to Telegram, Slack or email when something goes wrong.",
+      "how": ["Connect your servers, the site and your monitoring", "It sets checks on the site, APIs, disks, jobs and certificates", "Alerts reach the right chat with the log lines that explain them"],
+      "asks": ["Is everything up right now?", "Message me in Telegram if the shop stops taking payments", "Why did the site return errors last night?"],
+      "tools": ["Monitoring", "Virtual machines", "Cloud", "Telegram", "Slack"]
+    },
+    "ru": {
+      "name": "Мониторинг",
+      "line": "О том, что сайт лёг, вы узнаёте из оповещения, а не от клиента.",
+      "about": "Проверяет сайт, API, серверы и фоновые задачи изнутри и снаружи: доступность, ошибки, место на диске, время ответа и то, прошла ли ночная выгрузка. Собирает логи и метрики в одном месте и шлёт оповещение в Telegram, Slack или на почту, когда что-то идёт не так.",
+      "how": ["Подключите серверы, сайт и мониторинг", "Он ставит проверки на сайт, API, диски, фоновые задачи и сертификаты", "Оповещения приходят в нужный чат вместе со строками лога, которые их объясняют"],
+      "asks": ["Всё сейчас работает?", "Напиши мне в Telegram, если в магазине перестанет проходить оплата", "Почему сайт ночью отдавал ошибки?"],
+      "tools": ["Мониторинг", "Виртуальные машины", "Облако", "Telegram", "Slack"]
+    }
+  },
+  {
+    "n": 100,
+    "symbol": "Im",
+    "en": {
+      "name": "Incident Management",
+      "line": "When something breaks: one owner, one channel, a rollback ready and a review afterwards.",
+      "about": "Opens an incident from an alert, finds who is on call and keeps the timeline in one Slack or Telegram channel. It links the support tickets that come in, drafts status updates for customers and offers a rollback when the last release caused it. Afterwards it writes the review and the follow-up tasks.",
+      "how": ["An alert or a person opens the incident", "It gathers the owner, the timeline, the tickets and a rollback option", "After the fix you get the review and the tasks that stop a repeat"],
+      "asks": ["What is broken right now and who is on it?", "Draft the customer update about the payment outage", "Write the review of last night's outage"],
+      "tools": ["Slack", "Telegram", "Monitoring", "Task tracker", "GitHub", "Google Calendar"]
+    },
+    "ru": {
+      "name": "Управление инцидентами",
+      "line": "Когда всё сломалось: один ответственный, один канал, откат наготове и разбор после.",
+      "about": "Открывает инцидент по оповещению, находит дежурного и ведёт хронологию в одном канале Slack или Telegram. Привязывает приходящие обращения в поддержку, готовит сообщения для клиентов и предлагает откат, если виноват последний релиз. После сбоя пишет разбор и задачи, чтобы он не повторился.",
+      "how": ["Инцидент открывает оповещение или человек", "Он собирает ответственного, хронологию, обращения и вариант отката", "После исправления вы получаете разбор и задачи, чтобы сбой не повторился"],
+      "asks": ["Что сейчас сломано и кто этим занимается?", "Подготовь сообщение клиентам о сбое оплаты", "Напиши разбор вчерашнего ночного сбоя"],
+      "tools": ["Slack", "Telegram", "Мониторинг", "Трекер задач", "GitHub", "Google Calendar"]
+    }
+  }
+]

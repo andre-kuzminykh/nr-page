@@ -1,0 +1,202 @@
+[
+  {
+    "n": 81,
+    "symbol": "Cb",
+    "en": {
+      "name": "Codebase Analysis",
+      "line": "A map of any repository: what is in it, what it depends on and where it is fragile.",
+      "about": "Connect a GitHub repository and get a snapshot of one commit: languages, folders, dependencies, entry points, tests, large files and long functions. Each finding points to a file and line, and the next snapshot shows what changed. You pick which findings become tasks.",
+      "how": ["Connect a GitHub repository or a working copy", "It maps the code at a commit and lists findings with file and line", "Turn the findings you agree with into tasks"],
+      "asks": ["What does this repository depend on, and where is it declared?", "Which files change most often and have no tests?", "What changed in the code since last month's snapshot?"],
+      "tools": ["GitHub"]
+    },
+    "ru": {
+      "name": "Анализ кодовой базы",
+      "line": "Карта любого репозитория: из чего он состоит, от чего зависит и где хрупкий.",
+      "about": "Подключите репозиторий GitHub и получите снимок кода на коммит: языки, каталоги, зависимости, точки входа, тесты, большие файлы и длинные функции. У каждой находки есть файл и строка, следующий снимок покажет, что изменилось. Какие находки превратить в задачи, решаете вы.",
+      "how": ["Подключите репозиторий GitHub или рабочую копию", "Он снимает карту кода на коммит и выписывает находки с файлом и строкой", "Нужные находки превращаете в задачи"],
+      "asks": ["От чего зависит этот репозиторий и где это объявлено?", "Какие файлы меняются чаще всего и не покрыты тестами?", "Что изменилось в коде с прошлого снимка?"],
+      "tools": ["GitHub"]
+    }
+  },
+  {
+    "n": 82,
+    "symbol": "Fe",
+    "en": {
+      "name": "Frontend Development",
+      "line": "Interface changes drafted on a separate branch and checked before you accept them.",
+      "about": "Give it a frontend task or a landing page from Design. It plans the change against a checklist — loading, empty and error states, accessibility, a real render — and drafts it on a dev/ branch. Checks run before and after; you accept the change or send it back.",
+      "how": ["Describe the change or pass a landing page from Design", "It drafts the edit on a dev/ branch and runs the checks", "Review the diff and accept or reject it"],
+      "asks": ["Add an error state to the checkout form", "Turn the approved landing page into code in our site repo", "Make the booking form usable from the keyboard"],
+      "tools": ["GitHub", "CI"]
+    },
+    "ru": {
+      "name": "Фронтенд-разработка",
+      "line": "Правки интерфейса черновиком на отдельной ветке, с проверками до того, как вы их примете.",
+      "about": "Дайте задачу по интерфейсу или лендинг из Дизайна. Он планирует правку по чек-листу — состояния загрузки, пустого списка и ошибки, доступность, настоящий рендер — и готовит её на ветке dev/. Проверки идут до и после, а принять правку или вернуть, решаете вы.",
+      "how": ["Опишите правку или передайте лендинг из Дизайна", "Он готовит правку на ветке dev/ и запускает проверки", "Смотрите дифф и принимаете правку или возвращаете"],
+      "asks": ["Добавь состояние ошибки в форму оформления заказа", "Перенеси утверждённый лендинг в код сайта", "Сделай форму записи удобной с клавиатуры"],
+      "tools": ["GitHub", "CI"]
+    }
+  },
+  {
+    "n": 83,
+    "symbol": "Be",
+    "en": {
+      "name": "Backend Development",
+      "line": "API and business-logic changes checked for the contract, errors and repeated calls.",
+      "about": "Describe the change to a service: a new endpoint, a pricing rule, an export. It drafts the edit on a dev/ branch against a checklist — the API contract, error responses, what happens when the same request arrives twice — and runs your tests before and after. You accept it or send it back.",
+      "how": ["Describe the change in plain words", "It drafts the edit on a dev/ branch and runs your tests", "Review the diff and the checklist, then accept or reject"],
+      "asks": ["Add an endpoint that returns a client's unpaid invoices", "Make the order API safe to call twice", "Return a clear error when a booking slot is already taken"],
+      "tools": ["GitHub", "CI"]
+    },
+    "ru": {
+      "name": "Бэкенд-разработка",
+      "line": "Правки API и бизнес-логики с проверкой контракта, ошибок и повторных запросов.",
+      "about": "Опишите изменение сервиса: новый метод API, правило расчёта цены, выгрузку. Он готовит правку на ветке dev/ по чек-листу — контракт API, ответы на ошибки, что будет при повторном запросе — и прогоняет ваши тесты до и после. Принять правку или вернуть, решаете вы.",
+      "how": ["Опишите изменение своими словами", "Он готовит правку на ветке dev/ и прогоняет ваши тесты", "Смотрите дифф и чек-лист, принимаете или возвращаете"],
+      "asks": ["Добавь метод API, который отдаёт неоплаченные счета клиента", "Сделай так, чтобы повторный запрос не создавал второй заказ", "Возвращай понятную ошибку, если слот записи уже занят"],
+      "tools": ["GitHub", "CI"]
+    }
+  },
+  {
+    "n": 84,
+    "symbol": "Db",
+    "en": {
+      "name": "Database Development",
+      "line": "Schema changes with a way back, checked so that no data is lost.",
+      "about": "Ask for a new table, column or index, or a fix to a slow query. It writes the migration forward and back, checks that existing rows survive and that indexes match the queries, and runs your test command on it. You accept the migration before it is merged.",
+      "how": ["Describe the data change or the slow query", "It writes the migration both ways and runs your tests on it", "Check what happens to existing data and accept it"],
+      "asks": ["Split the full name column into first and last name", "Why is the monthly sales report query so slow?", "Add a branch to every order without breaking old orders"],
+      "tools": ["GitHub", "CI", "Databases"]
+    },
+    "ru": {
+      "name": "Базы данных",
+      "line": "Изменения схемы с путём назад и проверкой, что данные не пропадут.",
+      "about": "Попросите новую таблицу, колонку или индекс либо разобраться с медленным запросом. Он пишет миграцию вперёд и назад, проверяет, что существующие строки сохранятся, а индексы подходят под запросы, и запускает на ней вашу команду тестов. Миграцию принимаете вы.",
+      "how": ["Опишите изменение данных или медленный запрос", "Он пишет миграцию в обе стороны и прогоняет на ней тесты", "Проверьте, что будет с текущими данными, и примите правку"],
+      "asks": ["Раздели поле ФИО на фамилию, имя и отчество", "Почему отчёт по продажам за месяц так долго строится?", "Добавь филиал к каждому заказу, не сломав старые заказы"],
+      "tools": ["GitHub", "CI", "Базы данных"]
+    }
+  },
+  {
+    "n": 85,
+    "symbol": "Ai",
+    "en": {
+      "name": "AI Development",
+      "line": "AI features with the prompt in a file, a structured answer and a check on real examples.",
+      "about": "Describe what the model should do: sort incoming mail, pull fields from invoices, draft replies. It keeps the prompt as a file in the repository, asks the model for a structured answer your code can check, and runs it on examples you trust before and after a change. You decide what ships.",
+      "how": ["Describe the job and give a few real examples", "It drafts the prompt file, the answer format and the code around them", "Compare the answers on your examples and accept the change"],
+      "asks": ["Sort support emails into refunds, delivery and everything else", "Pull the total and due date out of supplier invoices", "Why did the bot start answering in English?"],
+      "tools": ["GitHub", "External APIs"]
+    },
+    "ru": {
+      "name": "ИИ-разработка",
+      "line": "ИИ-функции с промтом в файле, структурным ответом и проверкой на реальных примерах.",
+      "about": "Опишите, что должна делать модель: разбирать входящую почту, доставать поля из счетов, готовить черновики ответов. Он держит промт файлом в репозитории, просит у модели структурный ответ, который код может проверить, и гоняет его на ваших примерах до и после правки. Что выпускать, решаете вы.",
+      "how": ["Опишите задачу и дайте несколько реальных примеров", "Он готовит файл промта, формат ответа и код вокруг них", "Сравните ответы на ваших примерах и примите правку"],
+      "asks": ["Раскладывай письма поддержки на возвраты, доставку и прочее", "Доставай сумму и срок оплаты из счетов поставщиков", "Почему бот начал отвечать по-английски?"],
+      "tools": ["GitHub", "API внешних систем"]
+    }
+  },
+  {
+    "n": 86,
+    "symbol": "In",
+    "en": {
+      "name": "Integration Development",
+      "line": "Connections between your services that survive timeouts, retries and duplicates.",
+      "about": "Name two systems and what should flow between them: orders to accounting, payments to the CRM, stock to a marketplace. It drafts the integration with timeouts, retries, idempotency keys and secrets kept in the environment, and matches records on both sides. You approve it before it touches live data.",
+      "how": ["Name the systems and what should move between them", "It drafts the code with timeouts, retries and matched records", "Test it on a few records, then accept it"],
+      "asks": ["Send paid Stripe orders to our accounting system", "Post new website orders to the warehouse Telegram chat", "Sync stock from the warehouse database to the marketplace API"],
+      "tools": ["External APIs", "Stripe", "Telegram", "Google Sheets", "GitHub"]
+    },
+    "ru": {
+      "name": "Интеграции",
+      "line": "Связки между сервисами, которые переживают таймауты, повторы и дубли.",
+      "about": "Назовите две системы и что должно идти между ними: заказы в учёт, оплаты в CRM, остатки на маркетплейс. Он готовит интеграцию с таймаутами, повторами, ключами идемпотентности и секретами в окружении и сопоставляет записи с обеих сторон. Запуск на живых данных одобряете вы.",
+      "how": ["Назовите системы и что между ними передавать", "Он готовит код с таймаутами, повторами и сопоставлением записей", "Проверьте на нескольких записях и примите правку"],
+      "asks": ["Передавай оплаченные в Stripe заказы в нашу бухгалтерию", "Присылай новые заказы с сайта в Telegram-чат склада", "Синхронизируй остатки склада с маркетплейсом через API"],
+      "tools": ["API внешних систем", "Stripe", "Telegram", "Google Sheets", "GitHub"]
+    }
+  },
+  {
+    "n": 87,
+    "symbol": "At",
+    "en": {
+      "name": "Automated Testing",
+      "line": "Your tests run on every change, with a readable report and flaky tests flagged.",
+      "about": "Set the test and linter commands once. It runs them in a separate copy of the code with a timeout, reads pytest, unittest, node --test and jest output, and keeps each test's history, so a test that fails and then passes on a retry is marked flaky. You see what broke and since when.",
+      "how": ["Set the test and linter commands for the repository", "It runs them on each change and parses the results", "Read what failed, since when, and which tests are flaky"],
+      "asks": ["Run the tests on this branch before the release", "Which tests failed more than once this week?", "Since when has the checkout test been failing?"],
+      "tools": ["GitHub", "GitHub Actions", "CI"]
+    },
+    "ru": {
+      "name": "Автотесты",
+      "line": "Тесты запускаются на каждую правку, отчёт понятен, нестабильные тесты помечены.",
+      "about": "Один раз задайте команды тестов и линтера. Он запускает их в отдельной копии кода с таймаутом, разбирает вывод pytest, unittest, node --test и jest и ведёт историю каждого теста: упал и прошёл на повторе — значит, нестабильный. Видно, что сломалось и с какого момента.",
+      "how": ["Задайте команды тестов и линтера для репозитория", "Он запускает их на каждую правку и разбирает результат", "Смотрите, что упало, с какого момента и какие тесты нестабильны"],
+      "asks": ["Прогони тесты на этой ветке перед релизом", "Какие тесты падали больше одного раза за неделю?", "С какого момента падает тест оформления заказа?"],
+      "tools": ["GitHub", "GitHub Actions", "CI"]
+    }
+  },
+  {
+    "n": 88,
+    "symbol": "Dg",
+    "en": {
+      "name": "Debugging",
+      "line": "A failed run turned into a short list of causes, the lines involved and who changed them.",
+      "about": "Point it at a failed run. It groups the errors by signature and shows the stack frames with the code on each line, the function the test called and the commits that last touched those lines. Then it proposes a hypothesis and a fix plan, marked as a guess for you to accept or reject.",
+      "how": ["Open a failed test run or paste an error", "It groups the failures and traces each to lines and commits", "Accept or reject its hypothesis and fix plan"],
+      "asks": ["Why did last night's test run fail?", "Which commit broke the invoice export?", "Are all these failures one bug or several?"],
+      "tools": ["GitHub", "CI"]
+    },
+    "ru": {
+      "name": "Отладка",
+      "line": "Упавший прогон — короткий список причин, строки кода и коммиты, которые их меняли.",
+      "about": "Укажите упавший прогон. Он группирует ошибки по подписи и показывает кадры стека с текстом строк, функцию, которую вызвал тест, и коммиты, последними менявшие эти строки. Потом предлагает гипотезу и план исправления с пометкой, что это догадка, а принять или отклонить решаете вы.",
+      "how": ["Откройте упавший прогон или вставьте текст ошибки", "Он группирует падения и находит строки и коммиты", "Примите или отклоните гипотезу и план исправления"],
+      "asks": ["Почему упал ночной прогон тестов?", "Какой коммит сломал выгрузку счетов?", "Все эти падения — одна ошибка или несколько?"],
+      "tools": ["GitHub", "CI"]
+    }
+  },
+  {
+    "n": 89,
+    "symbol": "Rf",
+    "en": {
+      "name": "Refactoring",
+      "line": "Long functions, duplicates and untested modules turned into small, checked changes.",
+      "about": "Pick a finding from Codebase Analysis — a long function, a duplicate, an unused import, a module without tests — and send it to a task. It drafts the change on a dev/ branch without changing behaviour and runs the tests before and after. You accept it or send it back.",
+      "how": ["Pick a finding or name the code to clean up", "It drafts the change on a dev/ branch and runs the tests", "Compare before and after and accept the change"],
+      "asks": ["Split the order price function into smaller ones", "Remove the duplicate discount code from cart and invoice", "Add tests to the payroll module before we touch it"],
+      "tools": ["GitHub", "CI"]
+    },
+    "ru": {
+      "name": "Рефакторинг",
+      "line": "Длинные функции, дубли и модули без тестов — небольшими проверенными правками.",
+      "about": "Выберите находку Анализа кодовой базы — длинную функцию, дубль, лишний импорт, модуль без тестов — и отправьте в задачу. Он готовит правку на ветке dev/, не меняя поведения, и прогоняет тесты до и после. Правку принимаете или возвращаете вы.",
+      "how": ["Выберите находку или назовите код, который нужно разобрать", "Он готовит правку на ветке dev/ и прогоняет тесты", "Сравните до и после и примите правку"],
+      "asks": ["Разбей функцию расчёта цены заказа на несколько", "Убери дублирующийся код скидок из корзины и счёта", "Покрой тестами модуль зарплаты, прежде чем мы его тронем"],
+      "tools": ["GitHub", "CI"]
+    }
+  },
+  {
+    "n": 90,
+    "symbol": "Cr",
+    "en": {
+      "name": "Code Review",
+      "line": "A first review of every branch: the facts, linter results and comments on lines.",
+      "about": "Point it at a branch or a pull request. It lists the facts — files and lines changed, tests touched, new TODOs, things that look like secrets, large files, changed function signatures — runs your linter and leaves comments on lines. You press Approve or Needs changes.",
+      "how": ["Point it at a branch or a pull request", "It collects the facts, runs the linter and comments on lines", "Approve or ask for changes; the history stays with the change"],
+      "asks": ["Review the contractor's pull request before I merge it", "Did anyone commit a key or password in this branch?", "Did this branch change any public function signatures?"],
+      "tools": ["GitHub", "CI"]
+    },
+    "ru": {
+      "name": "Код-ревью",
+      "line": "Первое ревью каждой ветки: факты, результат линтера и замечания к строкам.",
+      "about": "Укажите ветку или пул-реквест. Он выписывает факты — какие файлы и строки изменены, какие тесты затронуты, новые TODO, похожее на секреты, большие файлы, изменённые сигнатуры функций, — запускает ваш линтер и оставляет замечания к строкам. Вы жмёте «Одобрить» или «Нужны правки».",
+      "how": ["Укажите ветку или пул-реквест", "Он собирает факты, запускает линтер и пишет замечания к строкам", "Одобрите или попросите правки, история остаётся у изменения"],
+      "asks": ["Проверь пул-реквест подрядчика перед слиянием", "Не закоммитил ли кто-то ключ или пароль в этой ветке?", "Меняет ли эта ветка сигнатуры публичных функций?"],
+      "tools": ["GitHub", "CI"]
+    }
+  }
+]

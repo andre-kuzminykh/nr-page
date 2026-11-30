@@ -1,0 +1,202 @@
+[
+  {
+    "n": 31,
+    "symbol": "Ch",
+    "en": {
+      "name": "Channels Analysis",
+      "line": "Your channels next to your competitors': what they post, how often, what gets reactions.",
+      "about": "Add your own channels and the ones you watch in Telegram, VK and other social networks. It collects their posts, counts formats, posting days and reactions for the period you pick, and shows who is ahead and on what. You decide what to change in your plan.",
+      "how": ["Add your channels and the competitors you follow", "It collects posts, formats, posting times and reactions", "You get a comparison by period and what to try next"],
+      "asks": ["Which of our posts got the most comments this month?", "How often do our three competitors post in Telegram?", "Which formats work for us in VK and which don't?"],
+      "tools": ["Telegram", "VK", "YouTube", "Web analytics"]
+    },
+    "ru": {
+      "name": "Анализ каналов",
+      "line": "Ваши каналы рядом с каналами конкурентов: что публикуют, как часто и на что реагируют.",
+      "about": "Добавьте свои каналы и те, за которыми следите, в Telegram, VK и других соцсетях. Он собирает посты, считает форматы, дни выхода и реакции за выбранный период и показывает, кто впереди и за счёт чего. Что менять в своём плане, решаете вы.",
+      "how": ["Добавьте свои каналы и каналы конкурентов", "Он собирает посты, форматы, время выхода и реакции", "Вы получаете сравнение по периодам и что попробовать дальше"],
+      "asks": ["Какие наши посты собрали больше всего комментариев за месяц?", "Как часто три наших конкурента публикуют в Telegram?", "Какие форматы у нас работают в VK, а какие нет?"],
+      "tools": ["Telegram", "VK", "YouTube", "Веб-аналитика"]
+    }
+  },
+  {
+    "n": 32,
+    "symbol": "Cp",
+    "en": {
+      "name": "Content Plan",
+      "line": "One calendar for every post: topic, channel, format, date and who is on it.",
+      "about": "Keeps one plan for the whole team: a bank of topics, week and month views, and every post with its channel, format, date, draft and status. Briefs from Marketing arrive in the bank as topics. You approve what goes into the week, and the team sees changes from any device.",
+      "how": ["Collect topics in the bank or take them from Marketing's briefs", "Place posts on the week or month with channel, format and owner", "Follow each post from idea to draft to published"],
+      "asks": ["Plan two weeks of spring sale posts for Telegram and VK", "What is still without a draft for next week?", "Spread the webinar announcements across all our channels"],
+      "tools": ["Telegram", "VK", "Website", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Контент-план",
+      "line": "Один календарь для всех публикаций: тема, канал, формат, дата и кто делает.",
+      "about": "Один план на всю команду: банк тем, неделя и месяц, у каждой публикации канал, формат, дата, черновик и статус. Брифы от маркетинга попадают в банк темами. Что войдёт в неделю, утверждаете вы, а правки команды видны с любого устройства.",
+      "how": ["Соберите темы в банк или возьмите их из брифов маркетинга", "Расставьте посты по неделе или месяцу: канал, формат, ответственный", "Ведите каждый пост от идеи до черновика и публикации"],
+      "asks": ["Распиши посты к весенней распродаже для Telegram и VK на две недели", "Что на следующей неделе ещё без черновика?", "Разнеси анонсы вебинара по всем нашим каналам"],
+      "tools": ["Telegram", "VK", "Сайт", "Google Sheets"]
+    }
+  },
+  {
+    "n": 33,
+    "symbol": "Bl",
+    "en": {
+      "name": "Web Blog",
+      "line": "Articles for your website from what you already have: notes, client answers, calls.",
+      "about": "Turns a topic, a Google Doc, a call recording or your support answers into an article for the company website: headline, structure, short description and page address. An editor reads and approves the draft before it goes live, and old articles get updated when the facts change.",
+      "how": ["Give a topic and the source material", "It writes the article with headline, subheadings and description", "You edit and approve, and it goes on the website"],
+      "asks": ["Write an article from this call with a client", "Make a blog post from our ten most common support questions", "Update the price article with this year's prices"],
+      "tools": ["Website", "Google Docs", "Google Drive", "Web analytics"]
+    },
+    "ru": {
+      "name": "Блог на сайте",
+      "line": "Статьи для сайта из того, что у вас уже есть: заметок, ответов клиентам, созвонов.",
+      "about": "Превращает тему, документ в Google Docs, запись созвона или ответы поддержки в статью для сайта компании: заголовок, структура, короткое описание и адрес страницы. Редактор читает и утверждает черновик до публикации, а старые статьи обновляются, когда меняются факты.",
+      "how": ["Дайте тему и исходные материалы", "Он пишет статью с заголовком, подзаголовками и описанием", "Вы правите и утверждаете — статья выходит на сайте"],
+      "asks": ["Напиши статью по записи этого созвона с клиентом", "Сделай статью из десяти самых частых вопросов в поддержку", "Обнови статью о ценах под цены этого года"],
+      "tools": ["Сайт", "Google Docs", "Google Drive", "Веб-аналитика"]
+    }
+  },
+  {
+    "n": 34,
+    "symbol": "Tg",
+    "en": {
+      "name": "Text Generation",
+      "line": "Posts, headlines and captions for each channel, written in your company's voice.",
+      "about": "From one idea it writes the post, the opening line, the caption and the call to action for each channel: longer for the website, shorter for Telegram, with hashtags for VK. It keeps your company's style: tone, the words you use and the ones you never use. You edit and approve every draft.",
+      "how": ["Give an idea, a link or a rough note", "It writes a version for each channel in your style", "You edit, approve and send it to the plan"],
+      "asks": ["Turn the price change into posts for Telegram and VK", "Write five opening lines for the bakery case study", "Shorten this article into a Telegram post with a link"],
+      "tools": ["Telegram", "VK", "LinkedIn", "Website", "Google Docs"]
+    },
+    "ru": {
+      "name": "Генерация текстов",
+      "line": "Посты, заголовки и подписи под каждый канал — в стиле вашей компании.",
+      "about": "Из одной идеи пишет пост, первую фразу, подпись и призыв к действию под каждый канал: подробнее для сайта, короче для Telegram, с хэштегами для VK. Держится стиля компании: тон, слова, которые вы используете, и те, которых не пишете никогда. Каждый черновик вы правите и утверждаете.",
+      "how": ["Дайте идею, ссылку или черновую заметку", "Он пишет версию под каждый канал в вашем стиле", "Вы правите, утверждаете и отправляете в план"],
+      "asks": ["Сделай из новости о новых ценах посты для Telegram и VK", "Напиши пять вариантов первой фразы для кейса про пекарню", "Сократи эту статью до поста в Telegram со ссылкой"],
+      "tools": ["Telegram", "VK", "LinkedIn", "Сайт", "Google Docs"]
+    }
+  },
+  {
+    "n": 35,
+    "symbol": "Ig",
+    "en": {
+      "name": "Image Generation",
+      "line": "Covers and post images in your colours, with your face or product when needed.",
+      "about": "Makes covers, post images and simple diagrams from the post text, in the colours and tone of your company's style. Add a few photos of yourself, your product or past covers as samples, and it keeps them recognisable. You choose the version that goes out; nothing is published without you.",
+      "how": ["Add the post text and, if you like, sample photos", "It draws several versions in your colours and size", "You pick one, ask for changes and attach it to the post"],
+      "asks": ["Make a cover for this YouTube video with my photo", "Draw an image for the post about our new opening hours", "Three covers in our colours for the Telegram series"],
+      "tools": ["Google Drive", "Telegram", "VK", "YouTube", "Website"]
+    },
+    "ru": {
+      "name": "Генерация изображений",
+      "line": "Обложки и картинки к постам в ваших цветах — с вашим лицом или товаром, если нужно.",
+      "about": "Делает обложки, картинки к постам и простые схемы по тексту публикации — в цветах и тоне стиля компании. Добавьте несколько своих фото, снимков товара или прошлых обложек как образцы, и он сохранит узнаваемость. Какой вариант выйдет, выбираете вы, без вас ничего не публикуется.",
+      "how": ["Добавьте текст поста и, если хотите, фото-образцы", "Он рисует несколько вариантов в ваших цветах и формате", "Вы выбираете, просите правки и прикрепляете к посту"],
+      "asks": ["Сделай обложку для ролика на YouTube с моим фото", "Нарисуй картинку к посту о новом графике работы", "Три обложки в наших цветах для рубрики в Telegram"],
+      "tools": ["Google Drive", "Telegram", "VK", "YouTube", "Сайт"]
+    }
+  },
+  {
+    "n": 36,
+    "symbol": "Vg",
+    "en": {
+      "name": "Video Generation",
+      "line": "Short videos from a script or photos: a speaking avatar, a voice-over, stock shots.",
+      "about": "Makes video when there is nothing to film: an avatar presenter reads your script, a voice-over runs over product photos, stock shots are matched to each line. You approve the script and the voice before it is generated; the finished clip goes to Video Creation for editing or straight into the plan.",
+      "how": ["Write a script or approve the one it drafts", "It generates the scenes, the voice and the avatar", "You watch the clip and send it to the plan or to editing"],
+      "asks": ["Make a 30-second video about the new plan from this text", "Turn these product photos into a short with a voice-over", "Record this announcement with my avatar in English"],
+      "tools": ["Google Drive", "YouTube", "VK", "Telegram"]
+    },
+    "ru": {
+      "name": "Генерация видео",
+      "line": "Короткие ролики из сценария или фото: говорящий аватар, голос за кадром, стоковые кадры.",
+      "about": "Создаёт видео, когда снимать нечего: аватар-ведущий читает ваш сценарий, голос за кадром звучит поверх фото товара, к каждой фразе подбираются стоковые кадры. Сценарий и голос вы утверждаете до генерации, а готовый ролик уходит на монтаж или сразу в план.",
+      "how": ["Напишите сценарий или утвердите его черновик", "Он создаёт сцены, озвучку и аватара", "Вы смотрите ролик и отправляете его в план или на монтаж"],
+      "asks": ["Сделай ролик на 30 секунд о новом тарифе по этому тексту", "Собери из этих фото товара короткое видео с озвучкой", "Запиши это объявление моим аватаром на английском"],
+      "tools": ["Google Drive", "YouTube", "VK", "Telegram"]
+    }
+  },
+  {
+    "n": 37,
+    "symbol": "Vd",
+    "en": {
+      "name": "Video Creation",
+      "line": "Turns your raw footage into videos and shorts: cuts, subtitles, titles, music.",
+      "about": "Assembles videos and shorts from phone footage, a call recording or a webinar: finds the strong moments, cuts the pauses, adds subtitles, titles and your logo, and renders vertical and horizontal versions. You watch the cut and approve it before it goes into the plan.",
+      "how": ["Upload footage or share a link to the recording", "It cuts, adds subtitles and titles, renders each format", "You watch, ask for changes and approve"],
+      "asks": ["Cut three shorts from yesterday's webinar", "Add subtitles and our logo to this interview", "Make a vertical version of the product video for VK Clips"],
+      "tools": ["Google Drive", "Google Meet", "YouTube", "VK", "Telegram"]
+    },
+    "ru": {
+      "name": "Монтаж видео",
+      "line": "Монтирует ваши исходники в ролики и шортсы: склейки, субтитры, титры, музыка.",
+      "about": "Собирает ролики и шортсы из съёмки на телефон, записи созвона или вебинара: находит сильные моменты, вырезает паузы, добавляет субтитры, титры и логотип, выводит вертикальную и горизонтальную версии. Монтаж вы смотрите и утверждаете до того, как он попадёт в план.",
+      "how": ["Загрузите исходники или дайте ссылку на запись", "Он режет, добавляет субтитры и титры, собирает форматы", "Вы смотрите, просите правки и утверждаете"],
+      "asks": ["Нарежь три шортса из вчерашнего вебинара", "Добавь субтитры и наш логотип к этому интервью", "Сделай вертикальную версию ролика о товаре для VK Клипов"],
+      "tools": ["Google Drive", "Google Meet", "YouTube", "VK", "Telegram"]
+    }
+  },
+  {
+    "n": 38,
+    "symbol": "Ap",
+    "en": {
+      "name": "Auto Posting",
+      "line": "Approved posts go out on time in every channel, and you see what was published.",
+      "about": "Takes approved posts from the plan and publishes them to Telegram, VK and other connected channels at the set time, under your rules: which channel, what time, what needs a second approval. Every post shows its state — waiting, approved, published — with a link to the live post.",
+      "how": ["Approve posts in the plan and set the rules", "It publishes on time to each connected channel", "You see the state and the link of every post"],
+      "asks": ["Publish the sale posts on Monday at 10:00 in Telegram and VK", "What went out yesterday and what got stuck?", "Pause every scheduled post until the recall is sorted out"],
+      "tools": ["Telegram", "VK", "LinkedIn", "YouTube", "Website"]
+    },
+    "ru": {
+      "name": "Автопостинг",
+      "line": "Утверждённые посты выходят вовремя во всех каналах, и видно, что опубликовано.",
+      "about": "Берёт утверждённые посты из плана и публикует их в Telegram, VK и других подключённых каналах в назначенное время по вашим правилам: какой канал, во сколько, что требует второго согласования. У каждого поста виден статус — ждёт, утверждён, опубликован — и ссылка на вышедший пост.",
+      "how": ["Утвердите посты в плане и задайте правила", "Он публикует вовремя в каждом подключённом канале", "Вы видите статус каждого поста и ссылку на него"],
+      "asks": ["Опубликуй посты о распродаже в понедельник в 10:00 в Telegram и VK", "Что вышло вчера, а что застряло?", "Останови все запланированные посты, пока идёт отзыв партии"],
+      "tools": ["Telegram", "VK", "LinkedIn", "YouTube", "Сайт"]
+    }
+  },
+  {
+    "n": 39,
+    "symbol": "Ct",
+    "en": {
+      "name": "Comments Management",
+      "line": "Every comment read and sorted: questions answered, spam hidden, complaints passed on.",
+      "about": "Reads comments under your posts in Telegram, VK and other social networks, sorts them into questions, complaints, requests and spam, and drafts answers from your prices and FAQ. Routine answers go out under your rules; complaints and anything about money go to a person in Slack or the help desk.",
+      "how": ["Connect channels, add your FAQ and rules", "It sorts every comment and drafts or posts the answer", "Complaints and hard cases go to the right person"],
+      "asks": ["Which comments from this week still have no answer?", "Answer the delivery questions under the sale post", "Send every complaint about the app to support in Slack"],
+      "tools": ["Telegram", "VK", "YouTube", "Slack"]
+    },
+    "ru": {
+      "name": "Работа с комментариями",
+      "line": "Каждый комментарий прочитан: на вопросы есть ответ, спам скрыт, жалобы переданы людям.",
+      "about": "Читает комментарии под вашими постами в Telegram, VK и других соцсетях, делит их на вопросы, жалобы, заявки и спам и готовит ответы по вашим ценам и FAQ. Типовые ответы уходят по вашим правилам, а жалобы и всё, что касается денег, — человеку в Slack или в службу поддержки.",
+      "how": ["Подключите каналы, добавьте FAQ и правила", "Он разбирает каждый комментарий и готовит или публикует ответ", "Жалобы и сложные случаи уходят нужному человеку"],
+      "asks": ["Какие комментарии за неделю остались без ответа?", "Ответь на вопросы о доставке под постом о распродаже", "Все жалобы на приложение отправляй в поддержку в Slack"],
+      "tools": ["Telegram", "VK", "YouTube", "Slack"]
+    }
+  },
+  {
+    "n": 40,
+    "symbol": "Au",
+    "en": {
+      "name": "Audience Insights",
+      "line": "What your audience reacts to, asks about and skips, and what to post next.",
+      "about": "Reads reactions, comments, shares and subscriber changes across your channels and groups the audience by what it responds to. It shows which topics bring questions and requests, after which posts people unsubscribe, and suggests topics for the next plan. You decide what goes in.",
+      "how": ["Connect your channels and, if you want, web analytics", "It groups reactions and comments by topic and audience", "You get findings and topics for the next plan"],
+      "asks": ["Why did people unsubscribe from our Telegram last week?", "Which topics bring people from VK to the website?", "What do people ask most in comments this quarter?"],
+      "tools": ["Telegram", "VK", "YouTube", "Web analytics", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Анализ аудитории",
+      "line": "На что реагирует ваша аудитория, о чём спрашивает, что пролистывает — и о чём писать дальше.",
+      "about": "Читает реакции, комментарии, репосты и изменения числа подписчиков во всех ваших каналах и делит аудиторию по тому, на что она откликается. Показывает, какие темы приносят вопросы и заявки, после каких постов отписываются, и предлагает темы в следующий план. Что в него войдёт, решаете вы.",
+      "how": ["Подключите каналы и, если нужно, веб-аналитику", "Он группирует реакции и комментарии по темам и аудитории", "Вы получаете выводы и темы для следующего плана"],
+      "asks": ["Почему на прошлой неделе от нас отписывались в Telegram?", "Какие темы приводят людей из VK на сайт?", "О чём чаще всего спрашивают в комментариях в этом квартале?"],
+      "tools": ["Telegram", "VK", "YouTube", "Веб-аналитика", "Google Sheets"]
+    }
+  }
+]

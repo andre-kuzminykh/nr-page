@@ -1,0 +1,362 @@
+[
+  {
+    "n": 71,
+    "symbol": "Cg",
+    "en": {
+      "name": "Creative Generation",
+      "line": "Visual directions for a brand or a launch, then banners, covers and posts in the one you pick.",
+      "about": "Give it the brief, the logo and a few photos from Google Drive. It proposes several visual directions — colours, type, image style, a sample banner — and you choose one. Then it makes every size you need and keeps each version with its source files.",
+      "how": [
+        "Share the brief and the brand files in Google Drive",
+        "Choose one of the visual directions it proposes",
+        "Get banners, covers and post images in every size, with versions"
+      ],
+      "asks": [
+        "Three visual directions for our spring collection",
+        "Covers for our Telegram channel in the brand colours",
+        "Resize this banner for a VK post and VK stories"
+      ],
+      "tools": ["Google Drive", "Google Docs", "VK", "Telegram"]
+    },
+    "ru": {
+      "name": "Креативы",
+      "line": "Визуальные направления для бренда или запуска — и баннеры, обложки, посты в выбранном стиле.",
+      "about": "Дайте бриф, логотип и несколько фотографий из Google Drive. Он предложит несколько визуальных направлений — цвета, шрифты, стиль картинок, пример баннера, — а вы выберете одно. Дальше он сделает все нужные размеры и сохранит каждую версию с исходниками.",
+      "how": [
+        "Дайте бриф и файлы бренда из Google Drive",
+        "Выберите одно из предложенных визуальных направлений",
+        "Получите баннеры, обложки и картинки для постов во всех размерах"
+      ],
+      "asks": [
+        "Три визуальных направления для весенней коллекции",
+        "Обложки для Telegram-канала в цветах бренда",
+        "Переделай этот баннер под пост и истории в VK"
+      ],
+      "tools": ["Google Drive", "Google Docs", "VK", "Telegram"]
+    }
+  },
+  {
+    "n": 72,
+    "symbol": "Ds",
+    "en": {
+      "name": "Design System",
+      "line": "One set of colours, type and components for your site and app, with a rule for using each.",
+      "about": "It collects the colours, fonts, buttons and fields already used on your site and in your mockups, merges the duplicates into tokens and components, and writes when to use each. A designer approves the set; the tokens go to GitHub as a pull request for developers to review.",
+      "how": [
+        "Collects the colours, fonts and components already in use",
+        "Merges duplicates into tokens and components with usage rules",
+        "Sends the approved tokens to GitHub as a pull request"
+      ],
+      "asks": [
+        "How many shades of grey does our app use?",
+        "One set of buttons for the site and the mobile app",
+        "Where is the old date picker still in use?"
+      ],
+      "tools": ["Company website", "Google Drive", "GitHub", "Task tracker"]
+    },
+    "ru": {
+      "name": "Дизайн-система",
+      "line": "Одни цвета, шрифты и компоненты для сайта и приложения — с правилом, где что использовать.",
+      "about": "Собирает цвета, шрифты, кнопки и поля, которые уже есть на сайте и в макетах, сводит дубли в токены и компоненты и пишет, когда что применять. Набор утверждает дизайнер, а токены уходят в GitHub пул-реквестом — разработчики проверяют их как обычный код.",
+      "how": [
+        "Собирает цвета, шрифты и компоненты, которые уже используются",
+        "Сводит дубли в токены и компоненты с правилами применения",
+        "Отправляет утверждённые токены в GitHub пул-реквестом"
+      ],
+      "asks": [
+        "Сколько оттенков серого у нас в приложении?",
+        "Один набор кнопок для сайта и мобильного приложения",
+        "Где у нас ещё остался старый календарь выбора даты?"
+      ],
+      "tools": ["Сайт компании", "Google Drive", "GitHub", "Трекер задач"]
+    }
+  },
+  {
+    "n": 73,
+    "symbol": "Pt",
+    "en": {
+      "name": "Presentation Creation",
+      "line": "A deck built from your notes and spreadsheets around the decision you need, exported to PDF.",
+      "about": "Say who the deck is for and what they should decide. It builds the storyline, takes figures from Google Sheets and facts from Google Docs, keeps one point per slide and flags any number without a source. You edit the slides and export the version you need.",
+      "how": [
+        "Say who will see the deck and what they should decide",
+        "It builds the storyline from your docs and spreadsheets",
+        "Edit the slides and export the version you need to PDF"
+      ],
+      "asks": [
+        "A deck for the bank from our 2026 figures",
+        "Turn this proposal doc into a deck for the client",
+        "Cut the board deck down to a version for the whole team"
+      ],
+      "tools": ["Google Docs", "Google Sheets", "Google Drive", "Gmail"]
+    },
+    "ru": {
+      "name": "Презентации",
+      "line": "Презентация из ваших заметок и таблиц под нужное вам решение — с выгрузкой в PDF.",
+      "about": "Скажите, кому показываете презентацию и что они должны решить. Он выстроит историю, возьмёт цифры из Google Sheets и факты из Google Docs, оставит одну мысль на слайд и отметит цифры без источника. Вы правите слайды и выгружаете нужную версию.",
+      "how": [
+        "Скажите, кто увидит презентацию и что он должен решить",
+        "Он строит историю по вашим документам и таблицам",
+        "Поправьте слайды и выгрузите нужную версию в PDF"
+      ],
+      "asks": [
+        "Презентация для банка по нашим цифрам за 2026 год",
+        "Сделай из этого коммерческого предложения презентацию для клиента",
+        "Сократи презентацию для совета директоров до версии для команды"
+      ],
+      "tools": ["Google Docs", "Google Sheets", "Google Drive", "Gmail"]
+    }
+  },
+  {
+    "n": 74,
+    "symbol": "Lp",
+    "en": {
+      "name": "Landing Page",
+      "line": "A landing page from your product description, edited in plain words and published on a subdomain.",
+      "about": "Describe the product, or open the brief that came from Analytics. It builds the page block by block; you change text, blocks and animations by describing the change, or pin a note to a spot on the page. You publish on a subdomain without a deploy and can pass the page to Development.",
+      "how": [
+        "Describe the product, or open the brief from Analytics",
+        "Change blocks in words, or pin a note to the exact spot",
+        "Publish on a subdomain, or pass the page to Development"
+      ],
+      "asks": [
+        "A landing page for our new evening yoga class",
+        "Make the prices block shorter and put it above the reviews",
+        "Add an FAQ block with these client questions"
+      ],
+      "tools": ["Company website", "Google Docs", "Google Drive"]
+    },
+    "ru": {
+      "name": "Лендинги",
+      "line": "Лендинг по описанию продукта: правки словами, публикация на поддомене без разработчика.",
+      "about": "Опишите продукт или откройте бриф, который пришёл из Аналитики. Он соберёт страницу по блокам; текст, блоки и анимации вы меняете, описывая правку словами, или оставляете заметку прямо в нужном месте экрана. Публикация — на поддомене, без деплоя, а готовую страницу можно передать в Разработку.",
+      "how": [
+        "Опишите продукт или откройте бриф из Аналитики",
+        "Меняйте блоки словами или оставьте заметку в нужном месте",
+        "Опубликуйте на поддомене или передайте страницу в Разработку"
+      ],
+      "asks": [
+        "Лендинг для нового вечернего класса йоги",
+        "Сократи блок с ценами и поставь его над отзывами",
+        "Добавь блок с частыми вопросами из этих вопросов клиентов"
+      ],
+      "tools": ["Сайт компании", "Google Docs", "Google Drive"]
+    }
+  },
+  {
+    "n": 75,
+    "symbol": "Uf",
+    "en": {
+      "name": "User Flow",
+      "line": "Every step, branch and dead end of a journey, mapped before anyone draws a screen.",
+      "about": "Name a task — return an order, book a second visit — and add the requirements. It maps the screens in order, every decision and error, and the cases people forget: an item sold out mid-checkout, a declined card, a closed tab. Then it checks the map against drop-offs in web analytics.",
+      "how": [
+        "Name the journey and add the requirements you have",
+        "It maps steps, branches, errors and edge cases",
+        "Check the map against drop-offs in web analytics"
+      ],
+      "asks": [
+        "Map checkout for a guest without an account",
+        "What happens if the payment fails on the last step?",
+        "Which sign-up steps can we drop?"
+      ],
+      "tools": ["Web analytics", "Company website", "Google Docs", "Task tracker"]
+    },
+    "ru": {
+      "name": "Пользовательские сценарии",
+      "line": "Каждый шаг, развилка и тупик сценария на схеме — до того, как кто-то начнёт рисовать экраны.",
+      "about": "Назовите задачу — вернуть заказ, записаться на повторный приём — и добавьте требования. Он разложит экраны по порядку, все развилки и ошибки и случаи, о которых забывают: товар закончился во время оплаты, карту отклонили, вкладку закрыли. Потом сверит схему с веб-аналитикой: где люди уходят.",
+      "how": [
+        "Назовите сценарий и добавьте требования, какие есть",
+        "Он раскладывает шаги, развилки, ошибки и крайние случаи",
+        "Сверьте схему с веб-аналитикой: на каких шагах люди уходят"
+      ],
+      "asks": [
+        "Распиши оформление заказа для покупателя без регистрации",
+        "Что будет, если оплата не прошла на последнем шаге?",
+        "Какие шаги регистрации можно убрать?"
+      ],
+      "tools": ["Веб-аналитика", "Сайт компании", "Google Docs", "Трекер задач"]
+    }
+  },
+  {
+    "n": 76,
+    "symbol": "Ux",
+    "en": {
+      "name": "User Experience",
+      "line": "Finds where customers get stuck along the whole journey and writes each fix as a requirement.",
+      "about": "It reads complaints from email and the website chat, notes from customer calls and the numbers in web analytics, and places each problem on the customer journey. For the ones that hurt most it proposes a change and writes it as a requirement; the product owner decides what goes into work.",
+      "how": [
+        "Reads complaints, call notes and analytics about one journey",
+        "Places each problem on the journey, with its evidence",
+        "Writes the fix as a requirement for the product owner to approve"
+      ],
+      "asks": [
+        "Why do new clients stop after the first week?",
+        "What confuses people about our delivery options?",
+        "Map the patient journey from booking to the follow-up visit"
+      ],
+      "tools": ["Website chat widget", "Gmail", "Google Meet", "Web analytics", "Google Docs"]
+    },
+    "ru": {
+      "name": "Пользовательский опыт",
+      "line": "Находит, где клиенты спотыкаются на всём пути, и описывает каждое исправление как требование.",
+      "about": "Читает жалобы из почты и чата на сайте, заметки со звонков клиентам и цифры веб-аналитики и раскладывает каждую проблему по пути клиента. Для самых болезненных предлагает изменение и записывает его как требование; что брать в работу, решает владелец продукта.",
+      "how": [
+        "Читает жалобы, заметки со звонков и аналитику по одному пути клиента",
+        "Раскладывает проблемы по этапам пути, у каждой — доказательства",
+        "Записывает исправление как требование, его утверждает владелец продукта"
+      ],
+      "asks": [
+        "Почему новые клиенты пропадают после первой недели?",
+        "Что людям непонятно в наших вариантах доставки?",
+        "Опиши путь пациента от записи до повторного приёма"
+      ],
+      "tools": ["Виджет чата на сайте", "Gmail", "Google Meet", "Веб-аналитика", "Google Docs"]
+    }
+  },
+  {
+    "n": 77,
+    "symbol": "Ui",
+    "en": {
+      "name": "User Interface",
+      "line": "Screens in every state — empty, loading, error — built from your design system components.",
+      "about": "It designs the screen for a step of the flow from the components of your design system, with the states developers usually ask about: empty, loading, error, very long text. Each change is a new version, and the approved screen goes to the task tracker with notes for the developer.",
+      "how": [
+        "Pick the step of the flow that needs a screen",
+        "Get the screen in every state, built from your components",
+        "Approve a version; it goes to the task with notes for developers"
+      ],
+      "asks": [
+        "The empty dashboard a new account sees on day one",
+        "Show this form with an error on every field",
+        "Make the orders table readable on a phone"
+      ],
+      "tools": ["Google Drive", "Task tracker", "GitHub", "Google Docs"]
+    },
+    "ru": {
+      "name": "Дизайн интерфейсов",
+      "line": "Экраны во всех состояниях — пустом, с загрузкой, с ошибкой — из компонентов дизайн-системы.",
+      "about": "Рисует экран для шага сценария из компонентов вашей дизайн-системы — со всеми состояниями, о которых обычно спрашивают разработчики: пусто, загрузка, ошибка, очень длинный текст. Каждая правка — новая версия, а утверждённый экран уходит в задачу в трекере с пояснениями для разработчика.",
+      "how": [
+        "Выберите шаг сценария, которому нужен экран",
+        "Получите экран во всех состояниях из ваших компонентов",
+        "Утвердите версию — она уйдёт в задачу с пояснениями для разработчика"
+      ],
+      "asks": [
+        "Пустой дашборд, который видит новый аккаунт в первый день",
+        "Покажи эту форму с ошибкой в каждом поле",
+        "Сделай таблицу заказов читаемой на телефоне"
+      ],
+      "tools": ["Google Drive", "Трекер задач", "GitHub", "Google Docs"]
+    }
+  },
+  {
+    "n": 78,
+    "symbol": "Pa",
+    "en": {
+      "name": "Application Prototype",
+      "line": "A clickable prototype of your app to show clients, investors or users before anything is built.",
+      "about": "From a description, a user flow or ready screens, it builds a prototype that opens by a link and clicks through like the real app, filled with sample data. You show it on a Google Meet call or send the link in Telegram; each round of feedback becomes a new version.",
+      "how": [
+        "Describe the app, or pick the flow and screens to include",
+        "Get a clickable prototype with sample data, opened by a link",
+        "Show it on a call or send the link; each round is a new version"
+      ],
+      "asks": [
+        "A prototype of the booking app for Thursday's client call",
+        "Add a path for customers who skip registration",
+        "An English version of the prototype for the investor"
+      ],
+      "tools": ["Google Docs", "Google Drive", "Google Meet", "Telegram"]
+    },
+    "ru": {
+      "name": "Прототип приложения",
+      "line": "Кликабельный прототип приложения — показать клиентам, инвесторам или пользователям до разработки.",
+      "about": "По описанию, сценарию или готовым экранам собирает прототип, который открывается по ссылке и прокликивается как настоящее приложение, с примерами данных. Вы показываете его на созвоне в Google Meet или отправляете ссылку в Telegram; каждый круг отзывов — новая версия.",
+      "how": [
+        "Опишите приложение или выберите сценарий и экраны",
+        "Получите кликабельный прототип с примерами данных — по ссылке",
+        "Покажите на созвоне или отправьте ссылку; каждый круг — новая версия"
+      ],
+      "asks": [
+        "Прототип приложения для записи — к созвону с клиентом в четверг",
+        "Добавь путь для тех, кто не хочет регистрироваться",
+        "Английская версия прототипа для инвестора"
+      ],
+      "tools": ["Google Docs", "Google Drive", "Google Meet", "Telegram"]
+    }
+  },
+  {
+    "n": 79,
+    "symbol": "Us",
+    "en": {
+      "name": "User Simulation",
+      "line": "Simulated customers go through your site or prototype and show where they would give up.",
+      "about": "Describe your customers, or let it draw profiles from your analytics and support requests. Simulated users of each type try the task you set on your site or prototype. Every stumble is recorded with the screen and the step, and marked as simulated, so you know what to check with real people.",
+      "how": [
+        "Describe your customers, or build profiles from real requests",
+        "Simulated users try the task on your site or prototype",
+        "Get every stumble with its screen, marked as simulated"
+      ],
+      "asks": [
+        "Can a first-time buyer over 60 finish our checkout?",
+        "Run the new onboarding as ten kinds of small-business owner",
+        "Where would a phone visitor give up on the booking form?"
+      ],
+      "tools": ["Company website", "Web analytics", "Google Sheets", "Task tracker"]
+    },
+    "ru": {
+      "name": "Симуляция пользователей",
+      "line": "Смоделированные клиенты проходят ваш сайт или прототип и показывают, где бы они бросили.",
+      "about": "Опишите своих клиентов или дайте ему собрать портреты по аналитике и обращениям в поддержку. Смоделированные пользователи каждого типа пробуют выполнить задачу на сайте или в прототипе. Каждая заминка записывается с экраном и шагом и помечается как симуляция — видно, что проверить на живых людях.",
+      "how": [
+        "Опишите клиентов или соберите портреты по реальным обращениям",
+        "Смоделированные пользователи проходят задачу на сайте или в прототипе",
+        "Получите каждую заминку с экраном и пометкой «симуляция»"
+      ],
+      "asks": [
+        "Сможет ли покупатель за 60 впервые оформить у нас заказ?",
+        "Прогони новый онбординг глазами десяти разных владельцев бизнеса",
+        "Где посетитель с телефона бросит форму записи?"
+      ],
+      "tools": ["Сайт компании", "Веб-аналитика", "Google Sheets", "Трекер задач"]
+    }
+  },
+  {
+    "n": 80,
+    "symbol": "Ua",
+    "en": {
+      "name": "Usability Analysis",
+      "line": "Turns test recordings and complaints into a ranked list of usability problems and fix tasks.",
+      "about": "It goes through recorded tests on Google Meet, simulated sessions, chat complaints and web analytics, and notes where people hesitated, misclicked or gave up. The same problems are grouped and ranked by how many people hit them and how badly; you choose which fixes go to the task tracker.",
+      "how": [
+        "Collects test recordings, chats and analytics for one flow",
+        "Groups what went wrong and ranks it by reach and severity",
+        "Turns the problems you choose into tasks in the tracker"
+      ],
+      "asks": [
+        "What did people struggle with in last week's tests?",
+        "Rank the problems on our checkout page",
+        "Which chat complaints are really about the interface?"
+      ],
+      "tools": ["Google Meet", "Web analytics", "Website chat widget", "Task tracker", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Юзабилити-анализ",
+      "line": "Из записей тестов и жалоб — список проблем удобства по важности и задачи на исправление.",
+      "about": "Разбирает записи тестов в Google Meet, сессии симуляции, жалобы в чате и веб-аналитику и отмечает, где люди сомневались, промахивались или бросали. Одинаковые проблемы собирает вместе и ранжирует: скольких задело и насколько сильно. Какие исправления отправить в трекер задач, решаете вы.",
+      "how": [
+        "Собирает записи тестов, чаты и аналитику по одному сценарию",
+        "Группирует, что пошло не так, и ранжирует по охвату и тяжести",
+        "Превращает выбранные вами проблемы в задачи в трекере"
+      ],
+      "asks": [
+        "С чем люди мучились на тестах на прошлой неделе?",
+        "Расставь по важности проблемы на странице оформления заказа",
+        "Какие жалобы в чате на самом деле про интерфейс?"
+      ],
+      "tools": ["Google Meet", "Веб-аналитика", "Виджет чата на сайте", "Трекер задач", "Google Sheets"]
+    }
+  }
+]

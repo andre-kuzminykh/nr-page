@@ -1,0 +1,2764 @@
+[
+  {
+    "id": "cb-agency-inherited-client-store",
+    "n": 81,
+    "industry": "agency",
+    "size": "small",
+    "en": {
+      "title": "We took over a client's store and must quote before we know the code",
+      "who": "Technical lead at a 12-person web agency",
+      "problem": "A new client's online store was built by another studio that stopped answering. The client wants a quote for new delivery options this week, and the lead can either guess or spend unpaid days reading someone else's code.",
+      "steps": [
+        "Clones the store's repository from GitHub and takes a snapshot of the latest commit: languages, folders, entry points, dependencies from package.json",
+        "Marks long functions, duplicates, modules without tests and large files, each with its path and line",
+        "Shows which files hold the checkout and delivery code, and the findings in each of them"
+      ],
+      "outcome": "The lead writes the quote knowing which files the delivery change touches and which of them are fragile, and puts the clean-up into the estimate instead of doing it later for free.",
+      "ask": "Where does the checkout code live in this repository, and what is risky about it?",
+      "tags": [
+        "inherited code",
+        "legacy project",
+        "estimate",
+        "quote",
+        "agency",
+        "code audit",
+        "handover"
+      ]
+    },
+    "ru": {
+      "title": "Взяли сайт клиента от другой студии и должны оценить работу, не зная кода",
+      "who": "Техлид веб-студии на 12 человек",
+      "problem": "Интернет-магазин нового клиента делала другая студия, которая перестала выходить на связь. Клиент ждёт оценку новых способов доставки на этой неделе, а техлиду остаётся либо гадать, либо бесплатно сидеть несколько дней в чужом коде.",
+      "steps": [
+        "Клонирует репозиторий магазина с GitHub и снимает последний коммит: языки, каталоги, точки входа, зависимости из package.json",
+        "Отмечает длинные функции, дубли, модули без тестов и большие файлы, у каждой находки путь и строка",
+        "Показывает, в каких файлах живут оформление заказа и доставка и какие находки в каждом из них"
+      ],
+      "outcome": "Техлид пишет оценку, зная, какие файлы затронет доставка и какие из них хрупкие, и закладывает расчистку в смету, а не делает её потом за свой счёт.",
+      "ask": "Где в этом репозитории код оформления заказа и что в нём рискованно?",
+      "tags": [
+        "чужой код",
+        "легаси",
+        "оценка проекта",
+        "смета",
+        "веб-студия",
+        "аудит кода",
+        "передача проекта"
+      ]
+    }
+  },
+  {
+    "id": "cb-founder-freelancer-year-of-work",
+    "n": 81,
+    "industry": "ecommerce",
+    "size": "solo",
+    "en": {
+      "title": "I paid a freelancer for a year and can't tell what I actually got",
+      "who": "Founder who runs an online tea shop alone",
+      "problem": "The owner is switching developers and has one invoice left to pay. Without reading code, there is no way to tell whether the shop is in decent shape or held together with tape the next developer will charge to fix.",
+      "steps": [
+        "Connects the shop's GitHub repository and takes a snapshot of the main branch",
+        "Explains in plain words what is there: languages, size, tests, the largest and longest files, anything in the code that looks like a password",
+        "Lists the findings by file, so the next developer can confirm or dispute each one"
+      ],
+      "outcome": "The owner goes into the call with the new developer holding a list of what is in the code, and pays the last invoice once the open questions are answered, not before.",
+      "ask": "Is the code of my shop in decent shape? Explain it without jargon",
+      "tags": [
+        "freelancer",
+        "code quality",
+        "non-technical founder",
+        "switching developers",
+        "what did i pay for",
+        "audit"
+      ]
+    },
+    "ru": {
+      "title": "Год платим фрилансеру, а что в итоге получили, непонятно",
+      "who": "Основатель интернет-магазина чая, который всё делает сам",
+      "problem": "Владелец меняет разработчика, и остался последний счёт. Код он читать не умеет, поэтому не знает, в порядке ли магазин или держится на изоленте, за которую новый разработчик выставит отдельный счёт.",
+      "steps": [
+        "Подключает репозиторий магазина на GitHub и снимает основную ветку",
+        "Простыми словами объясняет, что внутри: языки, объём, тесты, самые большие и длинные файлы, похожее на пароли в коде",
+        "Раскладывает находки по файлам, чтобы новый разработчик подтвердил или оспорил каждую"
+      ],
+      "outcome": "Владелец идёт на созвон с новым разработчиком со списком того, что есть в коде, и оплачивает последний счёт, когда вопросы закрыты, а не до этого.",
+      "ask": "В каком состоянии код моего магазина? Объясни без жаргона",
+      "tags": [
+        "фрилансер",
+        "качество кода",
+        "основатель не из it",
+        "смена разработчика",
+        "за что я заплатил",
+        "аудит"
+      ]
+    }
+  },
+  {
+    "id": "cb-freight-new-developer-code-map",
+    "n": 81,
+    "industry": "logistics",
+    "size": "mid",
+    "en": {
+      "title": "Every new developer spends the first weeks asking where things live",
+      "who": "Head of IT at a 120-person freight forwarding company",
+      "problem": "The in-house system for shipments, tariffs and documents has grown for eight years. Each new hire pulls the two senior developers away with questions for weeks, and the backlog stalls while they explain.",
+      "steps": [
+        "Takes a snapshot of the shipment system's repository: folder map, entry points, test frameworks, dependencies from requirements.txt",
+        "Marks the files that change most often in the commit history and the modules with no tests",
+        "Writes a one-page map for the newcomer: where tariffs, documents and integrations live, with links to the files"
+      ],
+      "outcome": "The new developer starts with a map and the risky files flagged, and brings the seniors specific questions about tariffs instead of asking where the tariff code is.",
+      "ask": "Make a map of the shipments repository for a developer who starts on Monday",
+      "tags": [
+        "onboarding",
+        "new developer",
+        "code map",
+        "documentation",
+        "internal it",
+        "knowledge transfer"
+      ]
+    },
+    "ru": {
+      "title": "Каждый новый разработчик неделями выясняет, где что лежит",
+      "who": "Руководитель IT в экспедиторской компании на 120 человек",
+      "problem": "Своя система для перевозок, тарифов и документов растёт восемь лет. Каждый новичок неделями отвлекает двух старших разработчиков вопросами, и задачи стоят, пока они объясняют.",
+      "steps": [
+        "Снимает репозиторий системы перевозок: карту каталогов, точки входа, тестовые фреймворки и зависимости из requirements.txt",
+        "Отмечает файлы, которые чаще всего меняются по истории коммитов, и модули без тестов",
+        "Пишет новичку карту на одну страницу: где тарифы, документы и интеграции, со ссылками на файлы"
+      ],
+      "outcome": "Новичок начинает с карты и списка хрупких мест, а к старшим приходит с вопросами про тарифы, а не с вопросом, где их искать в коде.",
+      "ask": "Составь карту репозитория перевозок для разработчика, который выходит в понедельник",
+      "tags": [
+        "онбординг",
+        "новый разработчик",
+        "карта кода",
+        "документация",
+        "внутренний it",
+        "передача знаний"
+      ]
+    }
+  },
+  {
+    "id": "cb-accounting-portal-secrets-check",
+    "n": 81,
+    "industry": "finance",
+    "size": "small",
+    "en": {
+      "title": "Before a contractor gets our repo, we need to know if passwords are inside",
+      "who": "Partner at a 15-person accounting firm with its own client portal",
+      "problem": "The client portal was written by a former employee. A contractor is about to get access to the repository, and nobody knows whether bank or email passwords were ever committed to it.",
+      "steps": [
+        "Takes a snapshot of the portal repository and lists everything that looks like a secret: the file, the line and the kind, without showing the value",
+        "Adds the configuration files and large files that should not be in the repository",
+        "Turns each finding into a task for the person who will change the keys"
+      ],
+      "outcome": "The partner gives the contractor access after the found keys are changed and removed from the code, knowing exactly which files held them.",
+      "ask": "Are there any passwords or API keys in the portal's code?",
+      "tags": [
+        "secrets",
+        "passwords in code",
+        "api keys",
+        "security check",
+        "contractor access",
+        "leak"
+      ]
+    },
+    "ru": {
+      "title": "Пускаем подрядчика в репозиторий и не знаем, нет ли там паролей",
+      "who": "Партнёр бухгалтерской фирмы на 15 человек с клиентским порталом",
+      "problem": "Клиентский портал писал бывший сотрудник. Скоро доступ к репозиторию получит подрядчик, а никто не знает, не попадали ли туда пароли от банка или почты.",
+      "steps": [
+        "Снимает репозиторий портала и выписывает всё, что похоже на секрет: файл, строку и вид, не показывая само значение",
+        "Добавляет файлы настроек и большие файлы, которым не место в репозитории",
+        "Превращает каждую находку в задачу для того, кто будет менять ключи"
+      ],
+      "outcome": "Партнёр открывает доступ подрядчику после того, как найденные ключи заменены и убраны из кода, и точно знает, в каких файлах они лежали.",
+      "ask": "Есть ли в коде портала пароли или API-ключи?",
+      "tags": [
+        "секреты",
+        "пароли в коде",
+        "api-ключи",
+        "проверка безопасности",
+        "доступ подрядчику",
+        "утечка"
+      ]
+    }
+  },
+  {
+    "id": "cb-clinics-outsourced-monthly-diff",
+    "n": 81,
+    "industry": "healthcare",
+    "size": "large",
+    "en": {
+      "title": "Our outsourced team bills by the hour, and we can't see what changed",
+      "who": "IT director of a clinic network with 300 staff",
+      "problem": "An outside team maintains the patient booking app and sends a bill for hours every month. The director signs it without being able to tell what actually changed in the code, or whether it got better or worse.",
+      "steps": [
+        "Takes a snapshot of the booking app's repository on the first day of each month",
+        "Compares it with last month's: files and dependencies added or removed, long functions, duplicates and untested modules that appeared or went away",
+        "Puts the comparison into a short report the director can send back with questions about the bill"
+      ],
+      "outcome": "The director checks the monthly bill against what changed in the code and asks the team about specific files, not about hours.",
+      "ask": "What changed in the booking app's code this month compared to last month?",
+      "tags": [
+        "outsourcing",
+        "contractor control",
+        "monthly report",
+        "code changes",
+        "billable hours",
+        "vendor"
+      ]
+    },
+    "ru": {
+      "title": "Подрядчик выставляет часы, а что поменялось в коде, мы не видим",
+      "who": "IT-директор сети клиник, 300 сотрудников",
+      "problem": "Приложение для записи пациентов поддерживает внешняя команда и раз в месяц присылает счёт за часы. Директор подписывает его, не понимая, что на самом деле изменилось в коде и стало ли лучше.",
+      "steps": [
+        "Первого числа каждого месяца снимает репозиторий приложения записи",
+        "Сравнивает с прошлым снимком: какие файлы и зависимости появились и исчезли, где прибавилось или убыло длинных функций, дублей и модулей без тестов",
+        "Собирает сравнение в короткий отчёт, с которым директор может вернуть счёт с вопросами"
+      ],
+      "outcome": "Директор сверяет счёт с тем, что реально изменилось в коде, и спрашивает команду про конкретные файлы, а не про часы.",
+      "ask": "Что изменилось в коде приложения записи за месяц по сравнению с прошлым?",
+      "tags": [
+        "аутсорс",
+        "контроль подрядчика",
+        "ежемесячный отчёт",
+        "изменения в коде",
+        "часы",
+        "подрядчик"
+      ]
+    }
+  },
+  {
+    "id": "cb-publisher-dependency-list-questionnaire",
+    "n": 81,
+    "industry": "media",
+    "size": "mid",
+    "en": {
+      "title": "A partner's security form asks for every library our site uses",
+      "who": "Product manager at a 60-person online publisher",
+      "problem": "An advertising partner won't sign until the publisher fills in a security questionnaire, including every third-party library on the site and in the app. The developers are busy with a release, and the form has been sitting for two weeks.",
+      "steps": [
+        "Takes snapshots of the site and app repositories and reads dependencies from package.json, requirements.txt and pyproject.toml",
+        "Builds one table of libraries: name, declared version and the file that declares it, per repository",
+        "Puts the table into Google Sheets and marks the rows where the version is not pinned"
+      ],
+      "outcome": "The product manager fills in the library section from the table and goes to the developers only with the rows where the version is not pinned.",
+      "ask": "List every third-party library in our site and app repositories, with versions",
+      "tags": [
+        "dependencies",
+        "third-party libraries",
+        "security questionnaire",
+        "due diligence",
+        "software inventory",
+        "versions"
+      ]
+    },
+    "ru": {
+      "title": "Партнёр просит в анкете безопасности список всех библиотек сайта",
+      "who": "Продакт-менеджер онлайн-издания на 60 человек",
+      "problem": "Рекламный партнёр не подписывает договор, пока издание не заполнит анкету по безопасности, включая все сторонние библиотеки сайта и приложения. Разработчики заняты релизом, анкета лежит вторую неделю.",
+      "steps": [
+        "Снимает репозитории сайта и приложения и читает зависимости из package.json, requirements.txt и pyproject.toml",
+        "Сводит библиотеки в одну таблицу: название, указанная версия и файл, где она объявлена, по каждому репозиторию",
+        "Выкладывает таблицу в Google Sheets и помечает строки, где версия не зафиксирована"
+      ],
+      "outcome": "Продакт заполняет раздел про библиотеки по таблице и идёт к разработчикам только с теми строками, где версия не зафиксирована.",
+      "ask": "Выпиши все сторонние библиотеки из репозиториев сайта и приложения с версиями",
+      "tags": [
+        "зависимости",
+        "сторонние библиотеки",
+        "анкета безопасности",
+        "проверка партнёром",
+        "список библиотек",
+        "версии"
+      ]
+    }
+  },
+  {
+    "id": "cb-saas-hot-spots-release-planning",
+    "n": 81,
+    "industry": "saas",
+    "size": "small",
+    "en": {
+      "title": "Billing and stock break every release, and the plan never allows for it",
+      "who": "CTO of a 14-person SaaS for restaurant inventory",
+      "problem": "Every release, something in billing or stock counting breaks, and the team loses days firefighting that never made it into the plan. The CTO suspects a few files but has no evidence to argue for clean-up time.",
+      "steps": [
+        "Reads the commit history of the repository and ranks the files that change most often",
+        "Crosses the list with long functions, duplicates and modules that have no tests",
+        "Shows the files that change often and have no tests, with the findings in each"
+      ],
+      "outcome": "The CTO brings the founders a short list of files that keep breaking and why, and gets clean-up time into the plan instead of asking for it after the next incident.",
+      "ask": "Which files change most often and have no tests?",
+      "tags": [
+        "hot spots",
+        "technical debt",
+        "release planning",
+        "fragile code",
+        "untested code",
+        "quarter planning"
+      ]
+    },
+    "ru": {
+      "title": "Каждый релиз ломаются одни и те же файлы, а в плане на это нет времени",
+      "who": "Технический директор SaaS для учёта склада в ресторанах, 14 человек",
+      "problem": "В каждом релизе что-то ломается в оплате или подсчёте остатков, и команда днями тушит пожары, которых не было в плане. Технический директор подозревает несколько файлов, но доказать, что на их расчистку нужно время, нечем.",
+      "steps": [
+        "Читает историю коммитов репозитория и ранжирует файлы по частоте изменений",
+        "Сопоставляет список с длинными функциями, дублями и модулями без тестов",
+        "Показывает файлы, которые меняются часто и не покрыты тестами, с находками по каждому"
+      ],
+      "outcome": "Технический директор приносит основателям короткий список файлов, которые ломаются снова и снова, с причинами и получает время на расчистку в плане, а не после следующего сбоя.",
+      "ask": "Какие файлы меняются чаще всего и не покрыты тестами?",
+      "tags": [
+        "горячие точки",
+        "технический долг",
+        "планирование релизов",
+        "хрупкий код",
+        "нет тестов",
+        "планирование квартала"
+      ]
+    }
+  },
+  {
+    "id": "cb-agency-buying-job-board-review",
+    "n": 81,
+    "industry": "recruiting",
+    "size": "small",
+    "en": {
+      "title": "We're buying a small job board and only have the repo to judge it",
+      "who": "Owner of a 9-person recruiting agency",
+      "problem": "The agency is buying a niche job board from its founder. The price assumes the platform works and can grow, but the only evidence is a repository and a demo, and the owner has no developer to look under the hood.",
+      "steps": [
+        "Clones the job board's repository and takes a snapshot: languages, size, folder map, dependencies, test frameworks",
+        "Lists what needs attention: modules without tests, large files, duplicates, long functions, anything that looks like a secret",
+        "Writes a plain summary of what is solid, what is fragile and what to ask the seller, with links to the files"
+      ],
+      "outcome": "The owner goes into the price talk with questions tied to specific files, and the seller has to answer them before the deal, not after.",
+      "ask": "Summarise the state of this job board's code before we buy it",
+      "tags": [
+        "due diligence",
+        "buying a business",
+        "acquisition",
+        "code audit",
+        "job board",
+        "tech review"
+      ]
+    },
+    "ru": {
+      "title": "Покупаем небольшой сайт вакансий, а судить о нём можем только по коду",
+      "who": "Владелец кадрового агентства на 9 человек",
+      "problem": "Агентство покупает у основателя нишевый сайт вакансий. Цена предполагает, что платформа работает и выдержит рост, но на руках только репозиторий и демо, а разработчика, который заглянет внутрь, у владельца нет.",
+      "steps": [
+        "Клонирует репозиторий сайта и снимает его: языки, объём, карту каталогов, зависимости, тестовые фреймворки",
+        "Выписывает, что требует внимания: модули без тестов, большие файлы, дубли, длинные функции, похожее на секреты",
+        "Пишет простыми словами, что в порядке, что хрупкое и что спросить у продавца, со ссылками на файлы"
+      ],
+      "outcome": "Владелец идёт на торг о цене с вопросами к конкретным файлам, и продавцу приходится отвечать на них до сделки, а не после.",
+      "ask": "Оцени состояние кода этого сайта вакансий перед покупкой",
+      "tags": [
+        "проверка перед покупкой",
+        "покупка бизнеса",
+        "сделка",
+        "аудит кода",
+        "сайт вакансий",
+        "техническая оценка"
+      ]
+    }
+  },
+  {
+    "id": "cb-online-school-rewrite-or-keep",
+    "n": 81,
+    "industry": "education",
+    "size": "mid",
+    "en": {
+      "title": "Developers want a rewrite, and I can't judge if the old code is that bad",
+      "who": "Director of an online school with 40 staff",
+      "problem": "The two developers say the course platform is beyond repair and ask for half a year to rewrite it. The director can't read code and can't tell whether this is the truth or fatigue with an old project.",
+      "steps": [
+        "Takes a snapshot of the course platform repository and maps its folders, entry points, dependencies and tests",
+        "Lists long functions, duplicates and untested modules, and the files that changed most often in the last year",
+        "Writes a plain summary: which parts are tangled, which are fine, and where each finding sits"
+      ],
+      "outcome": "The director and the developers discuss the rewrite over one list of files and findings, and agree on what to rebuild first instead of arguing all or nothing.",
+      "ask": "Is our course platform's code really beyond repair? Show where the problems are",
+      "tags": [
+        "rewrite",
+        "legacy code",
+        "technical debt",
+        "decision",
+        "code health",
+        "online school"
+      ]
+    },
+    "ru": {
+      "title": "Разработчики просят всё переписать, а я не могу понять, так ли плох код",
+      "who": "Директор онлайн-школы на 40 человек",
+      "problem": "Два разработчика говорят, что платформу курсов уже не починить, и просят полгода на переписывание. Директор код не читает и не может понять, правда ли это или усталость от старого проекта.",
+      "steps": [
+        "Снимает репозиторий платформы курсов: каталоги, точки входа, зависимости и тесты",
+        "Выписывает длинные функции, дубли и модули без тестов, а также файлы, которые чаще всего менялись за год",
+        "Пишет простыми словами, какие части запутаны, какие в порядке и где лежит каждая находка"
+      ],
+      "outcome": "Директор и разработчики обсуждают переписывание над одним списком файлов и находок и вместо спора «всё или ничего» договариваются, что переделать первым.",
+      "ask": "Правда ли код нашей платформы уже не спасти? Покажи, где проблемы",
+      "tags": [
+        "переписать с нуля",
+        "легаси",
+        "технический долг",
+        "решение",
+        "состояние кода",
+        "онлайн-школа"
+      ]
+    }
+  },
+  {
+    "id": "cb-furniture-plant-retired-engineer-scripts",
+    "n": 81,
+    "industry": "manufacturing",
+    "size": "large",
+    "en": {
+      "title": "The engineer who wrote our production scripts retired, and they still run",
+      "who": "Head of internal IT at a 400-person furniture factory",
+      "problem": "Python scripts that plan cutting and send orders to the shop floor were written by one engineer, who has retired. They run every night, nobody knows how, and the plant manager wants a change to the order logic.",
+      "steps": [
+        "Takes a snapshot of the scripts' repository: entry points, folder map, dependencies from requirements.txt, tests if there are any",
+        "Marks long functions, duplicates, unused imports, modules without tests and anything that looks like a password",
+        "Opens the files around the order logic with the findings shown next to their lines"
+      ],
+      "outcome": "IT knows which script starts the nightly run and where the order logic sits before anyone touches it, and the plant manager gets an honest answer about the change.",
+      "ask": "What do the nightly production scripts consist of, and where is the order logic?",
+      "tags": [
+        "legacy scripts",
+        "no documentation",
+        "developer left",
+        "production planning",
+        "python",
+        "bus factor"
+      ]
+    },
+    "ru": {
+      "title": "Инженер, который писал скрипты для цеха, на пенсии, а скрипты работают",
+      "who": "Руководитель IT на мебельной фабрике, 400 сотрудников",
+      "problem": "Скрипты на Python, которые планируют раскрой и отправляют заказы в цех, писал один инженер, и он ушёл на пенсию. Каждую ночь они работают, как — никто не знает, а начальник производства просит поменять логику заказов.",
+      "steps": [
+        "Снимает репозиторий скриптов: точки входа, карту каталогов, зависимости из requirements.txt, тесты, если они есть",
+        "Отмечает длинные функции, дубли, лишние импорты, модули без тестов и всё, что похоже на пароли",
+        "Открывает файлы вокруг логики заказов, находки показаны рядом со строками"
+      ],
+      "outcome": "IT знает, какой скрипт запускает ночной расчёт и где сидит логика заказов, ещё до того, как кто-то её тронет, а начальник производства получает честный ответ про правку.",
+      "ask": "Из чего состоят ночные скрипты для цеха и где в них логика заказов?",
+      "tags": [
+        "старые скрипты",
+        "нет документации",
+        "ушёл разработчик",
+        "планирование производства",
+        "python",
+        "фактор автобуса"
+      ]
+    }
+  },
+  {
+    "id": "fe-approved-landing-waits-for-developer",
+    "n": 82,
+    "industry": "saas",
+    "size": "mid",
+    "en": {
+      "title": "Marketing approved the landing page weeks ago, and it still isn't live",
+      "who": "Marketing lead at a 70-person HR software company",
+      "problem": "The landing page for the new payroll module was designed and approved, but the developers are deep in a release. The ad campaign is booked, and the page sits in a design nobody has time to turn into code.",
+      "steps": [
+        "Takes the landing page published in Design from the Inbox and makes it a frontend task in the website repository",
+        "Drafts the page on a dev/ branch and renders it at phone and desktop widths, with headings, form labels and contrast checked",
+        "Runs the site's checks before and after and, once a developer accepts the change, marks the handoff done on the Main board"
+      ],
+      "outcome": "A developer spends a short review on the page instead of building it from scratch, and the campaign starts on the date it was booked for.",
+      "ask": "Turn the approved payroll landing page into code in our website repository",
+      "tags": [
+        "landing page",
+        "design to code",
+        "marketing site",
+        "campaign launch",
+        "html",
+        "developer backlog"
+      ]
+    },
+    "ru": {
+      "title": "Лендинг утвердили давно, а на сайте его до сих пор нет",
+      "who": "Руководитель маркетинга в разработчике HR-софта на 70 человек",
+      "problem": "Лендинг нового модуля расчёта зарплаты нарисован и утверждён, но разработчики заняты релизом. Реклама уже оплачена, а страница так и лежит в макете, который некому перенести в код.",
+      "steps": [
+        "Берёт лендинг, опубликованный в Дизайне, из «Входящих» и превращает его в задачу фронтенда в репозитории сайта",
+        "Готовит страницу на ветке dev/ и рендерит её на ширине телефона и компьютера, проверяя заголовки, подписи полей формы и контраст",
+        "Прогоняет проверки сайта до и после, а когда разработчик принимает правку, отмечает передачу выполненной на доске Main"
+      ],
+      "outcome": "Разработчик тратит на страницу короткое ревью, а не собирает её с нуля, и реклама стартует в тот день, на который её купили.",
+      "ask": "Перенеси утверждённый лендинг модуля зарплаты в код сайта",
+      "tags": [
+        "лендинг",
+        "из макета в код",
+        "сайт",
+        "запуск рекламы",
+        "вёрстка",
+        "очередь разработчиков"
+      ]
+    }
+  },
+  {
+    "id": "fe-checkout-declined-card-error-state",
+    "n": 82,
+    "industry": "ecommerce",
+    "size": "small",
+    "en": {
+      "title": "When a card is declined, checkout just spins and the customer leaves",
+      "who": "Owner of an online cosmetics store with 8 staff",
+      "problem": "If the bank declines a payment, the checkout button keeps spinning with no message. Customers leave or call the shop, and the owner learns about lost orders only from the list of failed payments in Stripe.",
+      "steps": [
+        "Opens a frontend task for the checkout form with the checklist: loading, success and error states, focus, a real render",
+        "Drafts the error state on a dev/ branch: the bank's reason in plain words, the entered address kept, the button active again",
+        "Renders the form before and after with a declined test card, runs the checks and leaves the decision to the shop's developer"
+      ],
+      "outcome": "A customer whose card is declined sees why and pays with another card on the same page, and the owner stops finding lost orders in the failed payments list.",
+      "ask": "Show a clear message at checkout when a card is declined, and keep what the customer typed",
+      "tags": [
+        "checkout",
+        "declined card",
+        "error message",
+        "abandoned cart",
+        "payment form",
+        "stripe"
+      ]
+    },
+    "ru": {
+      "title": "Карту отклонили, а форма оплаты просто крутится, и покупатель уходит",
+      "who": "Владелец интернет-магазина косметики, 8 сотрудников",
+      "problem": "Если банк отклоняет платёж, кнопка оплаты бесконечно крутится без единого сообщения. Покупатели уходят или звонят в магазин, а о потерянных заказах владелец узнаёт только из списка неудачных платежей в Stripe.",
+      "steps": [
+        "Заводит задачу фронтенда на форму оплаты с чек-листом: состояния загрузки, успеха и ошибки, фокус, настоящий рендер",
+        "Готовит на ветке dev/ состояние ошибки: причина отказа простыми словами, введённый адрес сохраняется, кнопка снова активна",
+        "Рендерит форму до и после на тестовой отклонённой карте, прогоняет проверки и оставляет решение разработчику магазина"
+      ],
+      "outcome": "Покупатель, которому отклонили карту, видит причину и тут же платит другой картой, а владелец больше не ищет потерянные заказы в списке неудачных платежей.",
+      "ask": "Покажи понятное сообщение, если карту отклонили, и сохрани то, что покупатель уже ввёл",
+      "tags": [
+        "оформление заказа",
+        "отказ по карте",
+        "сообщение об ошибке",
+        "брошенная корзина",
+        "форма оплаты",
+        "stripe"
+      ]
+    }
+  },
+  {
+    "id": "fe-eye-clinic-booking-screen-reader",
+    "n": 82,
+    "industry": "healthcare",
+    "size": "mid",
+    "en": {
+      "title": "A patient with a screen reader couldn't book an appointment on our site",
+      "who": "Head of digital at a 90-person eye clinic",
+      "problem": "A patient wrote that the booking form can't be used with a screen reader: the fields have no labels and the time slots can't be reached from the keyboard. For an eye clinic the complaint stings, and the studio that built the form is gone.",
+      "steps": [
+        "Opens a frontend task for the booking form with the accessibility part of the checklist: labels, focus order, keyboard access to every slot",
+        "Drafts the fixes on a dev/ branch: labels tied to fields, time slots as buttons, errors announced next to the field",
+        "Runs the checks before and after and shows the diff and the rendered form to the clinic's developer, who accepts or returns it"
+      ],
+      "outcome": "A patient can pick a time and confirm a visit with only the keyboard and a screen reader, and the clinic answers the complaint with a fix that is already live.",
+      "ask": "Make our booking form usable with a keyboard and a screen reader",
+      "tags": [
+        "accessibility",
+        "screen reader",
+        "keyboard navigation",
+        "booking form",
+        "a11y",
+        "complaint"
+      ]
+    },
+    "ru": {
+      "title": "Пациент с экранным диктором не смог записаться к нам на сайте",
+      "who": "Руководитель онлайн-сервисов глазной клиники на 90 человек",
+      "problem": "Пациент написал, что форму записи нельзя заполнить с экранным диктором: у полей нет подписей, а до слотов времени не добраться с клавиатуры. Для глазной клиники жалоба особенно неприятная, а студии, которая делала форму, уже нет.",
+      "steps": [
+        "Заводит задачу фронтенда на форму записи с пунктами чек-листа о доступности: подписи, порядок фокуса, доступ к каждому слоту с клавиатуры",
+        "Готовит правки на ветке dev/: подписи привязаны к полям, слоты стали кнопками, ошибки озвучиваются рядом с полем",
+        "Прогоняет проверки до и после и показывает дифф и отрисованную форму разработчику клиники, который принимает или возвращает правку"
+      ],
+      "outcome": "Пациент выбирает время и подтверждает визит только клавиатурой и диктором, а клиника отвечает на жалобу уже работающим исправлением.",
+      "ask": "Сделай форму записи удобной для клавиатуры и экранного диктора",
+      "tags": [
+        "доступность",
+        "экранный диктор",
+        "управление с клавиатуры",
+        "форма записи",
+        "a11y",
+        "жалоба"
+      ]
+    }
+  },
+  {
+    "id": "fe-courier-dispatch-board-empty-state",
+    "n": 82,
+    "industry": "logistics",
+    "size": "mid",
+    "en": {
+      "title": "On quiet days the dispatch board shows a blank page and people call IT",
+      "who": "Internal developer at a 150-person regional courier company",
+      "problem": "When a depot has no trips yet, the dispatch board shows an empty white page, and dispatchers think the system is down. The company's only developer gets the same call every morning.",
+      "steps": [
+        "Opens a frontend task for the dispatch board with the states in the checklist: loading, no trips, error, normal",
+        "Drafts each state on a dev/ branch: a spinner while trips load, a no-trips message with the depot and date, an error with a retry button",
+        "Renders the board in each state, runs the checks before and after and waits for the developer's decision"
+      ],
+      "outcome": "A dispatcher who opens an empty depot sees that there are no trips yet instead of a white page, and the morning calls to IT stop.",
+      "ask": "The dispatch board is blank when there are no trips. Add proper empty and error states",
+      "tags": [
+        "empty state",
+        "blank page",
+        "dispatch board",
+        "internal tool",
+        "error state",
+        "loading"
+      ]
+    },
+    "ru": {
+      "title": "В тихие дни доска диспетчера показывает белый экран, и все звонят в IT",
+      "who": "Внутренний разработчик курьерской компании на 150 человек",
+      "problem": "Когда на складе ещё нет рейсов, доска диспетчера показывает пустую белую страницу, и диспетчеры думают, что система упала. Единственному разработчику компании каждое утро звонят с одним и тем же.",
+      "steps": [
+        "Заводит задачу фронтенда на доску диспетчера, в чек-листе состояния: загрузка, нет рейсов, ошибка, обычный вид",
+        "Готовит каждое состояние на ветке dev/: индикатор, пока грузятся рейсы, сообщение «рейсов нет» со складом и датой, ошибку с кнопкой повтора",
+        "Рендерит доску в каждом состоянии, прогоняет проверки до и после и ждёт решения разработчика"
+      ],
+      "outcome": "Диспетчер, открывший пустой склад, видит, что рейсов пока нет, а не белую страницу, и утренние звонки в IT прекращаются.",
+      "ask": "Доска диспетчера пустая, когда нет рейсов. Добавь нормальные состояния пустого списка и ошибки",
+      "tags": [
+        "пустое состояние",
+        "белый экран",
+        "доска диспетчера",
+        "внутренняя система",
+        "состояние ошибки",
+        "загрузка"
+      ]
+    }
+  },
+  {
+    "id": "fe-listings-search-loading-state",
+    "n": 82,
+    "industry": "realestate",
+    "size": "small",
+    "en": {
+      "title": "Buyers re-click the search filters because nothing shows it's loading",
+      "who": "Co-owner of a 6-person real estate agency with its own listings site",
+      "problem": "Filtering flats by district and price takes a few seconds on the agency's site, with no sign that anything is happening. Visitors click again, get a jumble of results and leave for the big listing portals.",
+      "steps": [
+        "Opens a frontend task for the search page with the loading and empty states and keyboard access in the checklist",
+        "Drafts the change on a dev/ branch: the button locks and shows progress, old results fade, an empty result suggests widening the price",
+        "Renders the page at phone width before and after, runs the checks and hands the diff to the agency's freelance developer to accept"
+      ],
+      "outcome": "Visitors see the search working and wait for one set of results, and the co-owner stops hearing from clients that the site is broken.",
+      "ask": "Show that the flat search is loading and stop repeat clicks on the filters",
+      "tags": [
+        "loading state",
+        "search filters",
+        "listings site",
+        "double click",
+        "real estate website",
+        "mobile"
+      ]
+    },
+    "ru": {
+      "title": "Покупатели жмут на фильтр снова и снова, потому что не видно загрузки",
+      "who": "Совладелец агентства недвижимости на 6 человек со своим сайтом",
+      "problem": "Фильтр квартир по району и цене на сайте агентства думает несколько секунд и никак этого не показывает. Посетители жмут ещё раз, получают кашу из результатов и уходят на большие площадки объявлений.",
+      "steps": [
+        "Заводит задачу фронтенда на страницу поиска, в чек-листе состояния загрузки и пустого результата и доступ с клавиатуры",
+        "Готовит правку на ветке dev/: кнопка блокируется и показывает загрузку, старые результаты гаснут, при пустом ответе предлагает расширить цену",
+        "Рендерит страницу на ширине телефона до и после, прогоняет проверки и отдаёт дифф фрилансеру агентства на приёмку"
+      ],
+      "outcome": "Посетитель видит, что поиск идёт, и дожидается одной выдачи, а совладелец больше не слышит от клиентов, что сайт сломан.",
+      "ask": "Покажи, что поиск квартир грузится, и останови повторные нажатия на фильтры",
+      "tags": [
+        "состояние загрузки",
+        "фильтры поиска",
+        "сайт объявлений",
+        "двойной клик",
+        "сайт агентства",
+        "мобильная версия"
+      ]
+    }
+  },
+  {
+    "id": "fe-agency-client-rebrand-templates",
+    "n": 82,
+    "industry": "agency",
+    "size": "mid",
+    "en": {
+      "title": "A client rebranded, and every template on their site needs new colours",
+      "who": "Project manager at a 35-person digital agency",
+      "problem": "A long-standing client changed its colours and fonts and wants the site updated before a trade show. The old templates hard-code colours in dozens of places, and the agency's frontend developer is booked on another launch.",
+      "steps": [
+        "Opens a frontend task in the site repository with the new colours and fonts from the brand book and a contrast check in the checklist",
+        "Drafts the change on a dev/ branch: hard-coded colours replaced with shared variables, fonts swapped, contrast checked",
+        "Renders the main templates before and after for the client and runs the checks, so the developer accepts it in one review"
+      ],
+      "outcome": "The manager sends the client before-and-after screenshots of every template the same week, and the developer reviews one change instead of repainting pages by hand.",
+      "ask": "Apply the client's new brand colours and fonts across all site templates",
+      "tags": [
+        "rebrand",
+        "brand colours",
+        "css",
+        "site templates",
+        "agency client",
+        "contrast"
+      ]
+    },
+    "ru": {
+      "title": "Клиент сменил фирменный стиль, и все шаблоны сайта нужно перекрасить",
+      "who": "Менеджер проектов в digital-агентстве на 35 человек",
+      "problem": "Давний клиент поменял цвета и шрифты и хочет обновлённый сайт к выставке. В старых шаблонах цвета прописаны вручную в десятках мест, а фронтенд-разработчик агентства занят другим запуском.",
+      "steps": [
+        "Заводит задачу фронтенда в репозитории сайта: новые цвета и шрифты из брендбука, проверка контраста в чек-листе",
+        "Готовит правку на ветке dev/: цвета, прописанные вручную, заменены общими переменными, шрифты подменены, контраст проверен",
+        "Рендерит основные шаблоны до и после для клиента и прогоняет проверки, чтобы разработчик принял правку за одно ревью"
+      ],
+      "outcome": "Менеджер на той же неделе отправляет клиенту скриншоты всех шаблонов до и после, а разработчик смотрит одну правку вместо того, чтобы перекрашивать страницы руками.",
+      "ask": "Перенеси новые цвета и шрифты клиента на все шаблоны сайта",
+      "tags": [
+        "ребрендинг",
+        "фирменные цвета",
+        "css",
+        "шаблоны сайта",
+        "клиент агентства",
+        "контраст"
+      ]
+    }
+  },
+  {
+    "id": "fe-guesthouse-date-picker-on-phones",
+    "n": 82,
+    "industry": "hospitality",
+    "size": "solo",
+    "en": {
+      "title": "Guests can't pick dates on a phone, so they book through the big platforms",
+      "who": "Owner of a seaside guesthouse who runs the website alone",
+      "problem": "The date picker on the booking page runs off the screen on phones, and the check-out day can't be tapped. Guests give up and book through the big platforms, which take a commission.",
+      "steps": [
+        "Opens a frontend task for the booking page with a real render at phone width and tap targets in the checklist",
+        "Drafts the fix on a dev/ branch: the calendar fits the screen, days are large enough to tap, the chosen dates stay visible",
+        "Renders the page on a narrow screen before and after, runs the checks and leaves the change for the owner to accept"
+      ],
+      "outcome": "Guests pick their dates on the phone and book directly, and the owner checks the fix on a phone before it goes live, without hiring a developer for a day.",
+      "ask": "The booking calendar doesn't fit on phones. Fix it so guests can pick dates",
+      "tags": [
+        "date picker",
+        "mobile booking",
+        "direct bookings",
+        "guesthouse website",
+        "responsive",
+        "commission"
+      ]
+    },
+    "ru": {
+      "title": "Гости не могут выбрать даты с телефона и бронируют через агрегаторы",
+      "who": "Владелец гостевого дома у моря, сам ведёт сайт",
+      "problem": "Календарь на странице бронирования вылезает за экран телефона, и день выезда не нажать. Гости бросают попытку и бронируют через агрегаторы, которые берут комиссию.",
+      "steps": [
+        "Заводит задачу фронтенда на страницу бронирования, в чек-листе настоящий рендер на ширине телефона и размер зон нажатия",
+        "Готовит исправление на ветке dev/: календарь помещается на экран, дни достаточно крупные для пальца, выбранные даты всегда видны",
+        "Рендерит страницу на узком экране до и после, прогоняет проверки и оставляет правку на приёмку владельцу"
+      ],
+      "outcome": "Гости выбирают даты с телефона и бронируют напрямую, а владелец проверяет исправление на телефоне до выкладки, не нанимая разработчика на день.",
+      "ask": "Календарь бронирования не помещается на телефоне. Исправь, чтобы гости могли выбрать даты",
+      "tags": [
+        "выбор дат",
+        "бронирование с телефона",
+        "прямые бронирования",
+        "сайт гостевого дома",
+        "адаптивная вёрстка",
+        "комиссия агрегаторов"
+      ]
+    }
+  },
+  {
+    "id": "fe-tutoring-parent-page-missed-lessons",
+    "n": 82,
+    "industry": "education",
+    "size": "small",
+    "en": {
+      "title": "Parents keep messaging to ask which lessons their child missed",
+      "who": "Founder of a tutoring centre with 15 teachers",
+      "problem": "Attendance is already recorded, but the parent's page shows only the schedule. Parents ask in WhatsApp which lessons were missed, and the administrator spends evenings answering from the register.",
+      "steps": [
+        "Opens a frontend task for the parent page: missed lessons from the attendance data already collected, with empty and loading states",
+        "Drafts the block on a dev/ branch: missed lessons by month with the subject and teacher, a calm message when there are none",
+        "Renders the page for a parent with and without absences, runs the checks and leaves the change for the centre's developer to accept"
+      ],
+      "outcome": "Parents see the missed lessons themselves, and the administrator's evenings in WhatsApp go to rescheduling, not to reading out the register.",
+      "ask": "Show parents on their page which lessons their child missed",
+      "tags": [
+        "parent account",
+        "attendance",
+        "missed lessons",
+        "tutoring",
+        "student portal",
+        "whatsapp questions"
+      ]
+    },
+    "ru": {
+      "title": "Родители пишут и спрашивают, какие занятия пропустил ребёнок",
+      "who": "Основатель учебного центра с 15 преподавателями",
+      "problem": "Посещаемость уже отмечается, но в кабинете родителя видно только расписание. Родители спрашивают в WhatsApp, что пропущено, и администратор по вечерам отвечает, сверяясь с журналом.",
+      "steps": [
+        "Заводит задачу фронтенда на кабинет родителя: пропуски из уже собранных данных о посещаемости, состояния пустого списка и загрузки",
+        "Готовит блок на ветке dev/: пропуски по месяцам с предметом и преподавателем, спокойное сообщение, если пропусков нет",
+        "Рендерит кабинет для родителя с пропусками и без, прогоняет проверки и оставляет правку на приёмку разработчику центра"
+      ],
+      "outcome": "Родители сами видят пропуски, а вечера администратора в WhatsApp уходят на переносы занятий, а не на пересказ журнала.",
+      "ask": "Покажи в кабинете родителя, какие занятия пропустил ребёнок",
+      "tags": [
+        "кабинет родителя",
+        "посещаемость",
+        "пропуски занятий",
+        "репетиторы",
+        "личный кабинет",
+        "вопросы в whatsapp"
+      ]
+    }
+  },
+  {
+    "id": "fe-law-firm-request-form-validation",
+    "n": 82,
+    "industry": "legal",
+    "size": "small",
+    "en": {
+      "title": "Clients send half-filled forms because the site doesn't say what's missing",
+      "who": "Office manager at a family law firm with 7 lawyers",
+      "problem": "The consultation request form accepts anything and shows one red line at the top when something is wrong. Clients send it half-filled or give up, and the office manager calls each one back to collect the missing details.",
+      "steps": [
+        "Opens a frontend task for the request form with error states and field labels in the checklist",
+        "Drafts the change on a dev/ branch: required fields marked, a message under each wrong field, typed text kept after an error",
+        "Renders the form with typical mistakes before and after, runs the checks and passes the diff to the firm's web contractor to accept"
+      ],
+      "outcome": "Requests arrive with the case type and a phone number filled in, and the office manager calls clients about their case, not to ask for their details.",
+      "ask": "Show which fields are missing on the consultation form, right next to each field",
+      "tags": [
+        "form validation",
+        "contact form",
+        "error messages",
+        "incomplete requests",
+        "law firm website",
+        "client intake"
+      ]
+    },
+    "ru": {
+      "title": "Заявки приходят наполовину пустыми: сайт не говорит, чего не хватает",
+      "who": "Офис-менеджер юридической фирмы по семейным делам, 7 юристов",
+      "problem": "Форма заявки на консультацию принимает что угодно, а при ошибке показывает одну красную строку вверху. Клиенты отправляют её наполовину пустой или бросают, и офис-менеджер перезванивает каждому, чтобы собрать недостающее.",
+      "steps": [
+        "Заводит задачу фронтенда на форму заявки, в чек-листе состояния ошибки и подписи полей",
+        "Готовит правку на ветке dev/: обязательные поля отмечены, сообщение под каждым неверным полем, введённый текст не пропадает после ошибки",
+        "Рендерит форму с типичными ошибками до и после, прогоняет проверки и передаёт дифф подрядчику фирмы на приёмку"
+      ],
+      "outcome": "Заявки приходят с указанным видом дела и телефоном, и офис-менеджер звонит клиентам по существу, а не выяснять контакты.",
+      "ask": "Показывай прямо у поля, что не заполнено в форме заявки на консультацию",
+      "tags": [
+        "проверка формы",
+        "форма заявки",
+        "сообщения об ошибках",
+        "неполные заявки",
+        "сайт юристов",
+        "приём клиентов"
+      ]
+    }
+  },
+  {
+    "id": "fe-hardware-chain-product-page-small-phones",
+    "n": 82,
+    "industry": "retail",
+    "size": "large",
+    "en": {
+      "title": "Product pages fall apart on the small phones most of our customers use",
+      "who": "Head of e-commerce at a 600-person hardware store chain",
+      "problem": "Web analytics show most visitors on inexpensive Android phones, and on those the price on the product page overlaps the add-to-cart button. The in-house team of three is busy with the loyalty programme, and the bug has sat in the tracker for a month.",
+      "steps": [
+        "Opens a frontend task from the tracker issue, with a real render at small phone widths in the checklist",
+        "Drafts the layout fix on a dev/ branch: price, stock by store and the cart button stacked, nothing cut off on a narrow screen",
+        "Renders a sample of product pages at several widths before and after, runs the checks and hands the change to the team for one review"
+      ],
+      "outcome": "Customers on small phones see the price and the cart button where they belong, and the team closes an old bug with one review between loyalty tasks.",
+      "ask": "Fix the product page on small Android phones, the price overlaps the cart button",
+      "tags": [
+        "mobile layout",
+        "product page",
+        "small screens",
+        "android",
+        "responsive",
+        "add to cart"
+      ]
+    },
+    "ru": {
+      "title": "Карточка товара разваливается на тех телефонах, с которых к нам и ходят",
+      "who": "Руководитель онлайн-продаж сети строймагазинов на 600 человек",
+      "problem": "По веб-аналитике большинство посетителей заходит с недорогих Android-телефонов, а на них цена в карточке товара наезжает на кнопку «В корзину». Своя команда из трёх человек занята программой лояльности, и баг месяц висит в трекере.",
+      "steps": [
+        "Заводит задачу фронтенда из задачи в трекере, в чек-листе настоящий рендер на ширине маленьких телефонов",
+        "Готовит исправление вёрстки на ветке dev/: цена, наличие по магазинам и кнопка корзины идут друг под другом, ничего не обрезается",
+        "Рендерит выборку карточек на нескольких ширинах до и после, прогоняет проверки и отдаёт правку команде на одно ревью"
+      ],
+      "outcome": "Покупатели с маленькими телефонами видят цену и кнопку корзины на своих местах, а команда закрывает старый баг одним ревью между задачами по лояльности.",
+      "ask": "Почини карточку товара на маленьких Android-телефонах, цена наезжает на кнопку корзины",
+      "tags": [
+        "мобильная вёрстка",
+        "карточка товара",
+        "маленький экран",
+        "android",
+        "адаптивность",
+        "кнопка в корзину"
+      ]
+    }
+  },
+  {
+    "id": "be-pet-store-duplicate-orders-on-retry",
+    "n": 83,
+    "industry": "ecommerce",
+    "size": "mid",
+    "en": {
+      "title": "Customers on a weak mobile signal end up with two identical orders",
+      "who": "Head of development at a 45-person online pet supply store",
+      "problem": "When the connection drops after a customer taps Pay, the app sends the order again. The warehouse ships twice, support refunds the second charge by hand, and nobody knows how many duplicates slipped through last month.",
+      "steps": [
+        "Opens a backend task for the order API with the checklist: contract, error responses, what happens when the same request arrives twice",
+        "Drafts the change on a dev/ branch: the app sends an idempotency key, and a repeated request returns the first order instead of a new one",
+        "Adds a test that sends the same order twice, runs the suite before and after and leaves the change for the head of development"
+      ],
+      "outcome": "A customer whose signal drops gets one order and one charge, and support stops refunding duplicates by hand every morning.",
+      "ask": "Make the order API return the existing order when the same request comes in twice",
+      "tags": [
+        "duplicate orders",
+        "double charge",
+        "idempotency",
+        "retries",
+        "mobile app",
+        "order api"
+      ]
+    },
+    "ru": {
+      "title": "Покупатели со слабым мобильным интернетом получают по два одинаковых заказа",
+      "who": "Руководитель разработки интернет-зоомагазина на 45 человек",
+      "problem": "Если связь рвётся после нажатия «Оплатить», приложение отправляет заказ ещё раз. Склад отгружает дважды, поддержка вручную возвращает второе списание, и сколько таких дублей проскочило за месяц, никто не знает.",
+      "steps": [
+        "Заводит задачу бэкенда на API заказов с чек-листом: контракт, ответы на ошибки, что будет, если тот же запрос придёт дважды",
+        "Готовит правку на ветке dev/: приложение передаёт ключ идемпотентности, повторный запрос возвращает первый заказ, а не создаёт новый",
+        "Добавляет тест, который отправляет один заказ дважды, прогоняет тесты до и после и оставляет правку на приёмку руководителю"
+      ],
+      "outcome": "Покупатель, у которого пропала связь, получает один заказ и одно списание, а поддержка больше не возвращает дубли вручную каждое утро.",
+      "ask": "Пусть API заказов возвращает уже созданный заказ, если тот же запрос пришёл повторно",
+      "tags": [
+        "дубли заказов",
+        "двойное списание",
+        "идемпотентность",
+        "повторные запросы",
+        "мобильное приложение",
+        "api заказов"
+      ]
+    }
+  },
+  {
+    "id": "be-solo-saas-invoices-endpoint",
+    "n": 83,
+    "industry": "saas",
+    "size": "solo",
+    "en": {
+      "title": "Our biggest client wants to pull invoices by API, and we don't have one",
+      "who": "Solo founder of a scheduling SaaS for cleaning companies",
+      "problem": "The largest customer's accountant downloads invoices from the dashboard one by one every month and has asked for an API. The founder fears that an endpoint written at night will show other clients' invoices or break with the next billing change.",
+      "steps": [
+        "Opens a backend task for an invoices endpoint and writes the contract first: fields, filters by period and status, pagination",
+        "Drafts it on a dev/ branch against the checklist: only the caller's own invoices, clear errors for a wrong period or key",
+        "Adds tests for another client's invoice and an empty month, runs the suite before and after and waits for the founder to accept"
+      ],
+      "outcome": "The founder sends the client's accountant a short contract and a working endpoint, and the access rules are checked by tests instead of hope.",
+      "ask": "Add an API endpoint that returns a client's invoices for a period, and only their own",
+      "tags": [
+        "public api",
+        "invoices",
+        "client request",
+        "api contract",
+        "access control",
+        "endpoint"
+      ]
+    },
+    "ru": {
+      "title": "Крупный клиент хочет забирать счета по API, а у нас его нет",
+      "who": "Основатель SaaS для клининговых компаний, работает один",
+      "problem": "Бухгалтер самого крупного клиента каждый месяц выгружает счета из кабинета по одному и попросил API. Основатель боится, что метод, написанный ночью, покажет чужие счета или сломается при следующей правке биллинга.",
+      "steps": [
+        "Заводит задачу бэкенда на метод для счетов и начинает с контракта: поля, фильтры по периоду и статусу, постраничная выдача",
+        "Готовит метод на ветке dev/ по чек-листу: только собственные счета клиента, понятные ошибки на неверный период или ключ",
+        "Добавляет тесты на чужой счёт и пустой месяц, прогоняет тесты до и после и ждёт решения основателя"
+      ],
+      "outcome": "Основатель отправляет бухгалтеру клиента короткий контракт и работающий метод, а права доступа проверяются тестами, а не надеждой.",
+      "ask": "Добавь метод API, который отдаёт счета клиента за период, и только его собственные",
+      "tags": [
+        "открытый api",
+        "счета",
+        "запрос клиента",
+        "контракт api",
+        "права доступа",
+        "метод api"
+      ]
+    }
+  },
+  {
+    "id": "be-yoga-studio-last-spot-double-booking",
+    "n": 83,
+    "industry": "services",
+    "size": "small",
+    "en": {
+      "title": "Two clients booked the last spot in the same class",
+      "who": "Owner of a yoga studio with 3 locations and 12 instructors",
+      "problem": "When a popular evening class has one place left, two people can book it at the same moment, and both get a confirmation. One arrives to a full room, and the instructor has to turn away a client who has already paid.",
+      "steps": [
+        "Opens a backend task for the booking service with the contract and error responses in the checklist",
+        "Drafts the change on a dev/ branch: the last place is taken in one step, and the second request gets a clear 'class is full' answer with the waiting list",
+        "Adds a test with two bookings arriving at once, runs the tests before and after and leaves the change for the studio's developer"
+      ],
+      "outcome": "Only one client gets the last place and the other is offered the waiting list straight away, so instructors stop turning people away at the door.",
+      "ask": "Stop two people from booking the last spot in a class at the same time",
+      "tags": [
+        "double booking",
+        "overbooking",
+        "class booking",
+        "waiting list",
+        "race condition",
+        "fitness studio"
+      ]
+    },
+    "ru": {
+      "title": "Двое клиентов записались на последнее место в одну группу",
+      "who": "Владелец сети йога-студий: три зала, 12 инструкторов",
+      "problem": "Когда на вечернее занятие осталось одно место, его могут занять двое в одну и ту же секунду, и оба получают подтверждение. Один приходит в полный зал, и инструктору приходится разворачивать клиента, который уже заплатил.",
+      "steps": [
+        "Заводит задачу бэкенда на сервис записи, в чек-листе контракт и ответы на ошибки",
+        "Готовит правку на ветке dev/: последнее место занимается одним действием, второй запрос получает понятный ответ «мест нет» и лист ожидания",
+        "Добавляет тест с двумя одновременными записями, прогоняет тесты до и после и оставляет правку разработчику студии"
+      ],
+      "outcome": "Последнее место достаётся одному клиенту, второму сразу предлагают лист ожидания, и инструкторы больше не разворачивают людей у двери.",
+      "ask": "Сделай так, чтобы двое не могли одновременно занять последнее место в группе",
+      "tags": [
+        "двойная запись",
+        "овербукинг",
+        "запись на занятия",
+        "лист ожидания",
+        "гонка запросов",
+        "фитнес-студия"
+      ]
+    }
+  },
+  {
+    "id": "be-3pl-new-delivery-zones-tariff",
+    "n": 83,
+    "industry": "logistics",
+    "size": "large",
+    "en": {
+      "title": "New delivery zones mean changing a price formula nobody dares to touch",
+      "who": "Head of IT at a 3PL warehouse operator with 500 staff",
+      "problem": "Sales signed clients in two new regions, and delivery prices must include the new zones by the first of the month. The tariff code is years old and has no tests, and the last change to it sent clients wrong prices for a week.",
+      "steps": [
+        "Opens a backend task for the tariff service, writes down the current contract and records today's prices for a sample of real orders",
+        "Drafts the new zones on a dev/ branch, with a clear error for an unknown postcode instead of a silent zero price",
+        "Runs the tests before and after, shows every sample order whose price changed and why, and waits for the head of IT to accept"
+      ],
+      "outcome": "The team sees in advance which orders get a different price, and the new zones go live on the first without a week of complaints from clients.",
+      "ask": "Add the two new delivery zones to the tariff and show which prices change",
+      "tags": [
+        "delivery pricing",
+        "tariff",
+        "business rules",
+        "regression",
+        "pricing logic",
+        "new regions"
+      ]
+    },
+    "ru": {
+      "title": "Новые зоны доставки, а формулу цены все боятся трогать",
+      "who": "Руководитель IT у оператора складской логистики на 500 человек",
+      "problem": "Продажи подписали клиентов в двух новых регионах, и к первому числу тариф должен учитывать новые зоны. Коду тарифов много лет, тестов нет, а прошлая правка неделю отправляла клиентам неверные цены.",
+      "steps": [
+        "Заводит задачу бэкенда на сервис тарифов, записывает текущий контракт и сегодняшние цены по выборке реальных заказов",
+        "Готовит новые зоны на ветке dev/ с понятной ошибкой на неизвестный индекс вместо тихой нулевой цены",
+        "Прогоняет тесты до и после, показывает каждый заказ из выборки, у которого изменилась цена, с причиной и ждёт решения руководителя"
+      ],
+      "outcome": "Команда заранее видит, у каких заказов поменяется цена, и новые зоны включаются первого числа без недели жалоб от клиентов.",
+      "ask": "Добавь две новые зоны доставки в тариф и покажи, какие цены изменятся",
+      "tags": [
+        "стоимость доставки",
+        "тариф",
+        "бизнес-правила",
+        "регрессия",
+        "расчёт цены",
+        "новые регионы"
+      ]
+    }
+  },
+  {
+    "id": "be-payment-links-api-clear-errors",
+    "n": 83,
+    "industry": "finance",
+    "size": "small",
+    "en": {
+      "title": "Partners using our API get a bare server error and call our support",
+      "who": "Lead developer at a 20-person payment links service",
+      "problem": "When a partner sends a wrong currency or an expired link, the API answers with a plain server error. The partners' developers write to support, and the lead spends afternoons in the logs explaining what they did wrong.",
+      "steps": [
+        "Opens a backend task for the payments API with the error responses part of the checklist",
+        "Drafts the change on a dev/ branch: each known mistake gets its own status and code with a plain message, the success contract stays as it was",
+        "Adds a test per error case, runs the suite before and after to show nothing else changed, and leaves the change for the lead"
+      ],
+      "outcome": "A partner's developer reads the reason in the response and fixes the request alone, and the lead's afternoons go back to the roadmap.",
+      "ask": "Return clear error codes and messages from the payments API instead of a server error",
+      "tags": [
+        "api errors",
+        "error codes",
+        "partner integration",
+        "http 500",
+        "developer experience",
+        "support load"
+      ]
+    },
+    "ru": {
+      "title": "Партнёры получают от нашего API голую ошибку сервера и пишут в поддержку",
+      "who": "Ведущий разработчик сервиса платёжных ссылок на 20 человек",
+      "problem": "Если партнёр присылает неверную валюту или просроченную ссылку, API отвечает просто ошибкой сервера. Разработчики партнёров пишут в поддержку, и ведущий разработчик полдня сидит в логах, объясняя, что не так.",
+      "steps": [
+        "Заводит задачу бэкенда на платёжный API, в чек-листе ответы на ошибки",
+        "Готовит правку на ветке dev/: у каждой известной ошибки свой статус и код с понятным текстом, контракт успешного ответа не меняется",
+        "Добавляет тест на каждый случай, прогоняет тесты до и после, чтобы показать, что остальное не изменилось, и оставляет правку ведущему"
+      ],
+      "outcome": "Разработчик партнёра читает причину прямо в ответе и сам исправляет запрос, а у ведущего разработчика освобождаются полдня для своих задач.",
+      "ask": "Пусть платёжный API отвечает понятными кодами и текстами ошибок, а не ошибкой сервера",
+      "tags": [
+        "ошибки api",
+        "коды ошибок",
+        "интеграция партнёров",
+        "ошибка 500",
+        "удобство для разработчиков",
+        "нагрузка на поддержку"
+      ]
+    }
+  },
+  {
+    "id": "be-hotel-cancellation-rules-per-rate",
+    "n": 83,
+    "industry": "hospitality",
+    "size": "mid",
+    "en": {
+      "title": "Our booking engine refunds every cancellation as if the rate were flexible",
+      "who": "Revenue manager at a group of 4 hotels with 180 staff",
+      "problem": "Non-refundable and early-bird rates were added last season, but the cancellation code still applies one rule to every booking. The front desk recalculates refunds by hand, and some guests get money back they were never owed.",
+      "steps": [
+        "Opens a backend task for the cancellation service and writes each rate's rules into the contract: deadline, penalty, no refund",
+        "Drafts the change on a dev/ branch so the refund follows the booking's own rate, with a clear answer for an unknown rate instead of a full refund",
+        "Adds tests for each rate and for a cancellation right at the deadline, runs them before and after and leaves the change for the developer"
+      ],
+      "outcome": "The front desk sees the right refund the moment a guest cancels, and the revenue manager stops finding refunds on non-refundable bookings in the monthly report.",
+      "ask": "Calculate cancellation refunds from each booking's rate rules",
+      "tags": [
+        "cancellation policy",
+        "refunds",
+        "non-refundable rate",
+        "booking engine",
+        "hotel",
+        "business logic"
+      ]
+    },
+    "ru": {
+      "title": "При любой отмене брони система возвращает деньги, как по гибкому тарифу",
+      "who": "Менеджер по доходам в сети из четырёх отелей, 180 сотрудников",
+      "problem": "В прошлом сезоне появились невозвратный и ранний тарифы, но код отмены по-прежнему применяет ко всем броням одно правило. Ресепшен пересчитывает возвраты вручную, и часть гостей получает деньги, которые им не положены.",
+      "steps": [
+        "Заводит задачу бэкенда на сервис отмены и вписывает в контракт правила каждого тарифа: срок, штраф, без возврата",
+        "Готовит правку на ветке dev/: возврат считается по тарифу самой брони, а на неизвестный тариф — понятный ответ вместо полного возврата",
+        "Добавляет тесты на каждый тариф и на отмену ровно в срок, прогоняет их до и после и оставляет правку разработчику"
+      ],
+      "outcome": "Ресепшен видит верную сумму возврата в момент отмены, а менеджер по доходам больше не находит в месячном отчёте возвраты по невозвратным броням.",
+      "ask": "Считай возврат при отмене по правилам тарифа каждой брони",
+      "tags": [
+        "правила отмены",
+        "возвраты",
+        "невозвратный тариф",
+        "система бронирования",
+        "отель",
+        "бизнес-логика"
+      ]
+    }
+  },
+  {
+    "id": "be-language-school-promo-codes-stacking",
+    "n": 83,
+    "industry": "education",
+    "size": "mid",
+    "en": {
+      "title": "Promo codes stack, and some students get a course almost for free",
+      "who": "Product manager at an online language school with 60 staff",
+      "problem": "A partner code and a seasonal code can both be applied to one order, and the discounts add up. The school found out from a blogger's post, and switching promo codes off in the middle of the season isn't an option.",
+      "steps": [
+        "Opens a backend task for order pricing with the business rule in words: one promo code per order, the larger discount applies",
+        "Drafts the change on a dev/ branch, with a clear message when a second code is entered and the order total left as it was",
+        "Adds tests for stacked, expired and partner codes, runs the suite before and after and waits for the developer's decision"
+      ],
+      "outcome": "Students can still use a code, but only one, and the product manager keeps the seasonal campaign running instead of switching every code off.",
+      "ask": "Allow only one promo code per order and apply the bigger discount",
+      "tags": [
+        "promo codes",
+        "discount stacking",
+        "coupon abuse",
+        "checkout rules",
+        "online school",
+        "pricing"
+      ]
+    },
+    "ru": {
+      "title": "Промокоды суммируются, и кто-то получает курс почти даром",
+      "who": "Продакт-менеджер онлайн-школы иностранных языков на 60 человек",
+      "problem": "К одному заказу можно применить и партнёрский, и сезонный промокод, и скидки складываются. Школа узнала об этом из поста блогера, а выключить промокоды в разгар сезона нельзя.",
+      "steps": [
+        "Заводит задачу бэкенда на расчёт цены заказа с правилом словами: один промокод на заказ, действует та скидка, что больше",
+        "Готовит правку на ветке dev/: при вводе второго кода понятное сообщение, сумма заказа не меняется",
+        "Добавляет тесты на два кода сразу, просроченный и партнёрский коды, прогоняет тесты до и после и ждёт решения разработчика"
+      ],
+      "outcome": "Промокодом по-прежнему можно воспользоваться, но только одним, и продакт-менеджер не выключает сезонную акцию целиком.",
+      "ask": "Разреши один промокод на заказ и применяй ту скидку, что больше",
+      "tags": [
+        "промокоды",
+        "суммирование скидок",
+        "злоупотребление купонами",
+        "правила заказа",
+        "онлайн-школа",
+        "цены"
+      ]
+    }
+  },
+  {
+    "id": "be-lab-results-status-endpoint",
+    "n": 83,
+    "industry": "healthcare",
+    "size": "small",
+    "en": {
+      "title": "Patients call the lab all day to ask if their results are ready",
+      "who": "IT lead at a 25-person medical testing lab",
+      "problem": "The receptionists spend most of the day answering one question: are my results ready. The results are already in the system, but the website can't show a status without giving out the results themselves.",
+      "steps": [
+        "Opens a backend task for a status endpoint: given an order number and birth date it returns the status and expected date, never the results",
+        "Drafts it on a dev/ branch with clear answers for a wrong number, a date that doesn't match and too many attempts",
+        "Adds a test for each answer, checks that no medical data gets into the response and leaves the change for the IT lead to accept"
+      ],
+      "outcome": "Patients check the status on the website themselves, and the receptionists' phones ring about appointments instead of results.",
+      "ask": "Add an endpoint that shows whether an order's results are ready, without the results",
+      "tags": [
+        "order status",
+        "lab results",
+        "patient calls",
+        "status page",
+        "personal data",
+        "endpoint"
+      ]
+    },
+    "ru": {
+      "title": "Пациенты весь день звонят в лабораторию узнать, готовы ли анализы",
+      "who": "Руководитель IT медицинской лаборатории на 25 человек",
+      "problem": "Администраторы лаборатории почти весь день отвечают на один вопрос: готовы ли результаты. Результаты уже в системе, но сайт не умеет показать статус, не выдав сами анализы.",
+      "steps": [
+        "Заводит задачу бэкенда на метод статуса: по номеру заказа и дате рождения он отдаёт статус и ожидаемую дату, но не результаты",
+        "Готовит метод на ветке dev/ с понятными ответами на неверный номер, несовпадение даты и слишком много попыток",
+        "Добавляет тест на каждый ответ, проверяет, что в ответ не попадают медицинские данные, и оставляет правку на приёмку руководителю IT"
+      ],
+      "outcome": "Пациенты сами проверяют статус на сайте, а телефоны администраторов звонят по записи на приём, а не по готовности анализов.",
+      "ask": "Добавь метод, который показывает, готовы ли результаты по заказу, без самих результатов",
+      "tags": [
+        "статус заказа",
+        "результаты анализов",
+        "звонки пациентов",
+        "страница статуса",
+        "персональные данные",
+        "метод api"
+      ]
+    }
+  },
+  {
+    "id": "be-pump-maker-dealer-stock-reservation",
+    "n": 83,
+    "industry": "manufacturing",
+    "size": "mid",
+    "en": {
+      "title": "Dealers order parts we don't have, because the portal reserves nothing",
+      "who": "Developer in the IT team of a pump manufacturer with 220 staff",
+      "problem": "Two dealers can order the last pumps from the same warehouse, and the second one learns about it days later from a sales manager. Each case ends with an apology call and sometimes with a lost dealer.",
+      "steps": [
+        "Opens a backend task for the dealer order service with the contract and error responses in the checklist",
+        "Drafts the change on a dev/ branch: an order reserves stock, a cancellation releases it, a short order gets a clear answer with what is available",
+        "Adds tests for the last unit, a cancellation and a repeated order request, runs them before and after and leaves the change for the team"
+      ],
+      "outcome": "A dealer sees at once that only part of the order is in stock and decides on the spot, and the sales managers stop making apology calls.",
+      "ask": "Reserve stock when a dealer places an order and release it if the order is cancelled",
+      "tags": [
+        "stock reservation",
+        "dealer portal",
+        "overselling",
+        "b2b orders",
+        "inventory",
+        "manufacturer"
+      ]
+    },
+    "ru": {
+      "title": "Дилеры заказывают то, чего нет: портал ничего не резервирует",
+      "who": "Разработчик в IT-отделе насосного завода на 220 человек",
+      "problem": "Два дилера могут заказать последние насосы с одного склада, и второй узнаёт об этом через несколько дней от менеджера. Каждый такой случай — звонок с извинениями, а иногда и потерянный дилер.",
+      "steps": [
+        "Заводит задачу бэкенда на сервис дилерских заказов, в чек-листе контракт и ответы на ошибки",
+        "Готовит правку на ветке dev/: заказ резервирует остаток, отмена его снимает, а при нехватке дилер получает понятный ответ с тем, что есть",
+        "Добавляет тесты на последнюю единицу, отмену и повторную отправку заказа, прогоняет их до и после и оставляет правку команде"
+      ],
+      "outcome": "Дилер сразу видит, что в наличии только часть заказа, и решает на месте, а менеджеры по продажам больше не звонят с извинениями.",
+      "ask": "Резервируй остатки при заказе дилера и снимай резерв, если заказ отменён",
+      "tags": [
+        "резерв остатков",
+        "дилерский портал",
+        "продажа без остатка",
+        "b2b-заказы",
+        "склад",
+        "производитель"
+      ]
+    }
+  },
+  {
+    "id": "be-news-feed-partners-break-on-new-field",
+    "n": 83,
+    "industry": "media",
+    "size": "small",
+    "en": {
+      "title": "Every new field in our news feed breaks some partner's app",
+      "who": "Technical editor at a 15-person regional news site",
+      "problem": "Aggregators and two local apps read the site's news feed. The last time a field was renamed for the new website, a partner's app showed empty headlines all weekend, and the editor heard about it from readers.",
+      "steps": [
+        "Opens a backend task for the feed and writes down the current contract from what partners actually receive",
+        "Drafts the change on a dev/ branch: new fields go next to the old ones, nothing is renamed or removed, the old shape stays as version one",
+        "Adds a test that compares the response with the saved contract, runs the suite before and after and leaves the change for the developer"
+      ],
+      "outcome": "The editor adds fields for the new website without fearing that a partner's app goes blank, and partners get a note about what is new instead of a surprise.",
+      "ask": "Add the author and photo credit to the news feed without breaking partner apps",
+      "tags": [
+        "api versioning",
+        "breaking change",
+        "news feed",
+        "partners",
+        "backward compatibility",
+        "api contract"
+      ]
+    },
+    "ru": {
+      "title": "Любое новое поле в ленте новостей ломает приложение кому-то из партнёров",
+      "who": "Технический редактор регионального новостного сайта, 15 человек",
+      "problem": "Ленту новостей сайта читают агрегаторы и два местных приложения. Когда в прошлый раз переименовали поле под новый сайт, у одного партнёра все выходные показывались пустые заголовки, и редактор узнал об этом от читателей.",
+      "steps": [
+        "Заводит задачу бэкенда на ленту и записывает текущий контракт по тому, что партнёры получают на самом деле",
+        "Готовит правку на ветке dev/: новые поля встают рядом со старыми, ничего не переименовывается и не удаляется, старый формат остаётся первой версией",
+        "Добавляет тест, который сверяет ответ с сохранённым контрактом, прогоняет тесты до и после и оставляет правку разработчику"
+      ],
+      "outcome": "Редактор добавляет поля под новый сайт, не боясь, что у партнёра опустеет приложение, а партнёры получают записку о новом вместо сюрприза.",
+      "ask": "Добавь в ленту новостей автора и подпись к фото, не сломав приложения партнёров",
+      "tags": [
+        "версии api",
+        "ломающие изменения",
+        "лента новостей",
+        "партнёры",
+        "обратная совместимость",
+        "контракт api"
+      ]
+    }
+  },
+  {
+    "id": "db-law-firm-split-client-name-field",
+    "n": 84,
+    "industry": "legal",
+    "size": "small",
+    "en": {
+      "title": "Documents need the surname alone, and our client table has one name field",
+      "who": "Practice manager at a 12-lawyer firm with its own case system",
+      "problem": "Templates for claims and powers of attorney need the surname and given names separately. Assistants retype them for every document, and one typo in a surname is enough for a court to return the papers.",
+      "steps": [
+        "Opens a database task with the checklist: migration forward and back, every existing name kept, the new columns indexed for search",
+        "Writes the migration that splits the name and keeps the original field, and lists the names that don't split cleanly for a person to fix",
+        "Runs the firm's test command on the migration both ways and leaves it for the developer to accept before it reaches the live database"
+      ],
+      "outcome": "Templates fill in the surname on their own, and the assistants fix a short list of unusual names once instead of retyping names in every document.",
+      "ask": "Split the client name field into surname and given names without losing any data",
+      "tags": [
+        "data migration",
+        "split name field",
+        "document templates",
+        "client database",
+        "schema change",
+        "rollback"
+      ]
+    },
+    "ru": {
+      "title": "Документам нужна фамилия отдельно, а у нас ФИО в одном поле",
+      "who": "Управляющий юридической фирмы на 12 юристов со своей системой дел",
+      "problem": "Шаблонам исков и доверенностей нужны фамилия, имя и отчество по отдельности. Помощники каждый раз перепечатывают их вручную, а одна опечатка в фамилии — и суд возвращает документы.",
+      "steps": [
+        "Заводит задачу по базе данных с чек-листом: миграция вперёд и назад, все текущие ФИО сохраняются, новые поля с индексом для поиска",
+        "Пишет миграцию, которая раскладывает ФИО на части и оставляет исходное поле, а неоднозначные ФИО выводит списком на ручную проверку",
+        "Прогоняет на миграции в обе стороны команду тестов фирмы и оставляет её на приёмку разработчику до выкладки на рабочую базу"
+      ],
+      "outcome": "Шаблоны сами подставляют фамилию, а помощники один раз правят короткий список необычных ФИО, вместо того чтобы перепечатывать их в каждом документе.",
+      "ask": "Раздели поле ФИО клиентов на фамилию, имя и отчество без потери данных",
+      "tags": [
+        "миграция данных",
+        "разделить фио",
+        "шаблоны документов",
+        "база клиентов",
+        "изменение схемы",
+        "откат миграции"
+      ]
+    }
+  },
+  {
+    "id": "db-home-goods-month-end-report-index",
+    "n": 84,
+    "industry": "retail",
+    "size": "mid",
+    "en": {
+      "title": "The month-end sales report times out exactly when finance needs it",
+      "who": "Developer at a 120-person chain of home goods stores",
+      "problem": "On the last day of the month, the sales-by-store report runs for minutes and often fails. Finance exports raw tables and builds the numbers by hand, and closing the month drags into the next week.",
+      "steps": [
+        "Reads the report's query and the tables it touches, and shows where it scans the whole receipts table",
+        "Writes a migration with the missing indexes on store and date and a rollback, and checks that the indexes match the queries the report runs",
+        "Runs the team's tests with the migration up and down and leaves it for the developer to accept before the month-end close"
+      ],
+      "outcome": "Finance gets the report on the last day of the month like on any other day, and the close no longer spills into the next week.",
+      "ask": "Why is the monthly sales report so slow, and which indexes would fix it?",
+      "tags": [
+        "slow query",
+        "missing index",
+        "sales report",
+        "month end",
+        "database performance",
+        "timeout"
+      ]
+    },
+    "ru": {
+      "title": "Отчёт по продажам в конце месяца падает, когда он нужнее всего",
+      "who": "Разработчик сети магазинов товаров для дома на 120 человек",
+      "problem": "В последний день месяца отчёт по продажам магазинов строится минутами и часто падает. Финансисты выгружают сырые данные в таблицы и сводят руками, а закрытие месяца уезжает на следующую неделю.",
+      "steps": [
+        "Читает запрос отчёта и таблицы, которые он трогает, и показывает, где он перебирает таблицу чеков целиком",
+        "Пишет миграцию с недостающими индексами по магазину и дате и откатом и проверяет, что индексы подходят под запросы отчёта",
+        "Прогоняет тесты команды с миграцией вперёд и назад и оставляет её на приёмку разработчику до закрытия месяца"
+      ],
+      "outcome": "Финансисты получают отчёт в последний день месяца, как в любой другой, и закрытие больше не уезжает на следующую неделю.",
+      "ask": "Почему отчёт по продажам за месяц так долго строится и какие индексы это исправят?",
+      "tags": [
+        "медленный запрос",
+        "нет индекса",
+        "отчёт по продажам",
+        "закрытие месяца",
+        "скорость базы",
+        "таймаут"
+      ]
+    }
+  },
+  {
+    "id": "db-cleaning-company-second-city",
+    "n": 84,
+    "industry": "services",
+    "size": "small",
+    "en": {
+      "title": "We opened in a second city, and the orders table doesn't know about cities",
+      "who": "Co-founder of a cleaning company with 18 staff",
+      "problem": "The booking system was built for one city. Now orders from both cities land in one list, dispatchers sort them by street names, and once a cleaner was sent to an address in the other city.",
+      "steps": [
+        "Opens a database task: a city column for orders and cleaners, an index for the dispatch list, a migration with a way back",
+        "Gives every existing order the first city so old records stay correct, and checks that no order is left without one",
+        "Runs the team's tests with the migration up and down and leaves it for the company's developer to accept"
+      ],
+      "outcome": "The dispatcher in each city sees only their own orders and cleaners, and nobody gets sent to an address in the other city again.",
+      "ask": "Add a city to orders and cleaners, and give every old order the first city",
+      "tags": [
+        "new branch",
+        "second city",
+        "schema change",
+        "add column",
+        "dispatching",
+        "data migration"
+      ]
+    },
+    "ru": {
+      "title": "Открылись во втором городе, а таблица заказов не знает про города",
+      "who": "Сооснователь клининговой компании на 18 человек",
+      "problem": "Система заказов писалась под один город. Теперь заявки из обоих городов падают в один список, диспетчеры отделяют их по названиям улиц, и однажды уборщицу отправили по адресу в другом городе.",
+      "steps": [
+        "Заводит задачу по базе данных: колонка города у заказов и исполнителей, индекс для списка диспетчера, миграция с путём назад",
+        "Проставляет всем старым заказам первый город, чтобы прежние записи остались верными, и проверяет, что ни один заказ не остался без города",
+        "Прогоняет тесты команды с миграцией вперёд и назад и оставляет её на приёмку разработчику компании"
+      ],
+      "outcome": "Диспетчер каждого города видит только свои заказы и своих исполнителей, и никого больше не отправляют по адресу в другом городе.",
+      "ask": "Добавь город к заказам и исполнителям и проставь всем старым заказам первый город",
+      "tags": [
+        "новый филиал",
+        "второй город",
+        "изменение схемы",
+        "новая колонка",
+        "диспетчеризация",
+        "миграция данных"
+      ]
+    }
+  },
+  {
+    "id": "db-electronics-store-money-rounding",
+    "n": 84,
+    "industry": "ecommerce",
+    "size": "mid",
+    "en": {
+      "title": "Invoice totals are off by a cent, and the accountant can't reconcile them",
+      "who": "Lead developer at a 50-person online electronics store",
+      "problem": "Prices and totals are stored as floating-point numbers, so some invoices differ from the payment by a cent. The accountant spends the end of every month hunting these differences, and the tax adviser has started asking questions.",
+      "steps": [
+        "Finds every column that stores money and every query that sums it, and opens a database task: both directions, data kept, indexes",
+        "Writes a migration to exact amounts in cents with a rollback, and a check that every converted order still matches its payment",
+        "Runs the store's tests on the migration up and down and lists any orders that don't match, for the lead to review before accepting"
+      ],
+      "outcome": "Invoices match payments to the cent, and the accountant closes the month without a spreadsheet of one-cent differences.",
+      "ask": "Move prices and totals from floats to exact amounts without breaking old orders",
+      "tags": [
+        "rounding error",
+        "money in database",
+        "float",
+        "decimal",
+        "reconciliation",
+        "accounting"
+      ]
+    },
+    "ru": {
+      "title": "Суммы в счетах расходятся на копейку, и бухгалтер не может их свести",
+      "who": "Ведущий разработчик интернет-магазина электроники на 50 человек",
+      "problem": "Цены и суммы хранятся числами с плавающей точкой, и часть счетов расходится с оплатой на копейку. Бухгалтер в конце каждого месяца ищет эти расхождения, а налоговый консультант уже начал задавать вопросы.",
+      "steps": [
+        "Находит все колонки с деньгами и все запросы, которые их суммируют, и заводит задачу по базе: обе стороны, сохранность данных, индексы",
+        "Пишет миграцию на точные суммы в копейках с откатом и проверкой, что каждый пересчитанный заказ совпадает со своей оплатой",
+        "Прогоняет тесты магазина на миграции вперёд и назад и выводит заказы, которые не сошлись, чтобы ведущий посмотрел их до приёмки"
+      ],
+      "outcome": "Счета совпадают с оплатами до копейки, и бухгалтер закрывает месяц без таблицы копеечных расхождений.",
+      "ask": "Переведи цены и суммы с дробных чисел на точные суммы, не сломав старые заказы",
+      "tags": [
+        "ошибка округления",
+        "деньги в базе",
+        "float",
+        "копейки",
+        "сверка",
+        "бухгалтерия"
+      ]
+    }
+  },
+  {
+    "id": "db-solo-saas-soft-delete-projects",
+    "n": 84,
+    "industry": "saas",
+    "size": "solo",
+    "en": {
+      "title": "A client deleted a project by mistake, and we had no way to bring it back",
+      "who": "Solo founder of a project tool for architecture studios",
+      "problem": "Deleting a project removes its rows for good. Last month a client's assistant deleted the wrong one, and the founder spent a night restoring a backup and copying rows back by hand.",
+      "steps": [
+        "Opens a database task to keep deleted projects for thirty days: a deleted-at column, an index, queries that hide deleted rows",
+        "Writes the migration with a rollback and checks that every list, search and report still skips deleted projects",
+        "Runs the founder's tests on the migration both ways and leaves it to be accepted, with a restore button in the support panel as the next task"
+      ],
+      "outcome": "When a client deletes the wrong project, the founder restores it from the support panel during the client's call, not from a backup at night.",
+      "ask": "Make deleting a project reversible for thirty days",
+      "tags": [
+        "soft delete",
+        "undo delete",
+        "data recovery",
+        "deleted by mistake",
+        "backup restore",
+        "schema change"
+      ]
+    },
+    "ru": {
+      "title": "Клиент по ошибке удалил проект, и вернуть его было нечем",
+      "who": "Основатель сервиса для архитектурных бюро, работает один",
+      "problem": "Удаление проекта стирает его строки навсегда. В прошлом месяце ассистент клиента удалил не тот проект, и основатель всю ночь поднимал резервную копию и переносил строки руками.",
+      "steps": [
+        "Заводит задачу по базе данных, чтобы удалённые проекты хранились тридцать дней: колонка с датой удаления, индекс, запросы без удалённого",
+        "Пишет миграцию с откатом и проверяет, что списки, поиск и отчёты по-прежнему не показывают удалённые проекты",
+        "Прогоняет тесты основателя на миграции в обе стороны и оставляет её на приёмку, а кнопку восстановления в панели поддержки — следующей задачей"
+      ],
+      "outcome": "Если клиент удалит не тот проект, основатель вернёт его из панели поддержки прямо во время звонка, а не ночью из резервной копии.",
+      "ask": "Сделай так, чтобы удалённый проект можно было вернуть в течение тридцати дней",
+      "tags": [
+        "мягкое удаление",
+        "отмена удаления",
+        "восстановление данных",
+        "удалил по ошибке",
+        "резервная копия",
+        "изменение схемы"
+      ]
+    }
+  },
+  {
+    "id": "db-clinic-duplicate-patient-cards",
+    "n": 84,
+    "industry": "healthcare",
+    "size": "mid",
+    "en": {
+      "title": "The same patient has three cards, and the doctor sees only one history",
+      "who": "Head of IT at a 140-person multi-specialty clinic",
+      "problem": "When receptionists can't find the old card, they create a new one, so one person's visits are split across cards. A doctor can miss an allergy recorded on another card, and a no-duplicates rule can't be added while duplicates exist.",
+      "steps": [
+        "Finds patient cards that share a phone number and birth date and lists them for the front desk to confirm which belong to one person",
+        "Writes a migration that moves visits to the confirmed card and records each merge for rollback, then adds a unique index",
+        "Runs the clinic's tests on the migration up and down and leaves it for the head of IT to accept once the whole list is confirmed"
+      ],
+      "outcome": "A doctor opens one card with the whole history, and the front desk can no longer create a second card for a patient who already exists.",
+      "ask": "Find duplicate patient cards and merge the confirmed ones without losing a single visit",
+      "tags": [
+        "duplicate records",
+        "patient cards",
+        "merge duplicates",
+        "unique constraint",
+        "medical history",
+        "data quality"
+      ]
+    },
+    "ru": {
+      "title": "У одного пациента три карты, и врач видит только одну историю",
+      "who": "Руководитель IT многопрофильной клиники на 140 человек",
+      "problem": "Если администратор не находит старую карту, он заводит новую, и визиты одного человека расходятся по нескольким картам. Врач может не увидеть аллергию, записанную в другой карте, а запрет на дубли не поставить, пока они есть.",
+      "steps": [
+        "Находит карты с одинаковыми телефоном и датой рождения и выводит их списком, чтобы регистратура подтвердила, где один и тот же человек",
+        "Пишет миграцию, которая переносит визиты в подтверждённую карту и сохраняет запись о слиянии для отката, а затем запрещает дубли индексом",
+        "Прогоняет тесты клиники на миграции вперёд и назад и оставляет её на приёмку руководителю IT, когда список подтверждён целиком"
+      ],
+      "outcome": "Врач открывает одну карту со всей историей, а администратор больше не может завести вторую карту пациенту, который уже есть в базе.",
+      "ask": "Найди дубли карт пациентов и объедини подтверждённые, не потеряв ни одного визита",
+      "tags": [
+        "дубли записей",
+        "карты пациентов",
+        "объединение дублей",
+        "запрет дублей",
+        "история болезни",
+        "качество данных"
+      ]
+    }
+  },
+  {
+    "id": "db-restaurant-bookings-time-zone",
+    "n": 84,
+    "industry": "hospitality",
+    "size": "small",
+    "en": {
+      "title": "Our second restaurant is in another time zone, and its bookings are off",
+      "who": "Owner of two restaurants with an online table booking page",
+      "problem": "Booking times are stored without a time zone. The second restaurant opened in another region, and since day one its bookings show at the wrong time on the host's list, so guests arrive to tables that aren't ready.",
+      "steps": [
+        "Opens a database task: booking times stored with a time zone, each restaurant with its own zone, a migration with a way back",
+        "Converts every current and future booking by its restaurant's zone and lists the bookings whose time changes, so the host can call those guests",
+        "Runs the booking service's tests on the migration up and down and leaves it for the owner's developer to accept"
+      ],
+      "outcome": "The host in each restaurant sees the time the guest actually booked, and evenings no longer start with guests waiting for a table that isn't ready.",
+      "ask": "Store booking times with each restaurant's time zone and fix the existing bookings",
+      "tags": [
+        "time zone",
+        "wrong booking time",
+        "table bookings",
+        "timestamps",
+        "data migration",
+        "restaurant"
+      ]
+    },
+    "ru": {
+      "title": "Второй ресторан в другом часовом поясе, и его брони съехали",
+      "who": "Владелец двух ресторанов с онлайн-бронированием столиков",
+      "problem": "Время брони хранится без часового пояса. Второй ресторан открылся в другом регионе, и с первого дня его брони показываются у хостес не в то время, а гости приходят к неготовому столику.",
+      "steps": [
+        "Заводит задачу по базе данных: время брони с часовым поясом, у каждого ресторана свой пояс, миграция с путём назад",
+        "Пересчитывает текущие и будущие брони по поясу их ресторана и выводит брони, у которых меняется время, чтобы хостес обзвонила гостей",
+        "Прогоняет тесты сервиса бронирования на миграции вперёд и назад и оставляет её на приёмку разработчику"
+      ],
+      "outcome": "Хостес в каждом ресторане видит то время, на которое гость действительно бронировал, и вечер больше не начинается с гостей у неготового столика.",
+      "ask": "Храни время брони с часовым поясом ресторана и исправь уже сделанные брони",
+      "tags": [
+        "часовой пояс",
+        "время брони",
+        "бронирование столиков",
+        "неверное время",
+        "миграция данных",
+        "ресторан"
+      ]
+    }
+  },
+  {
+    "id": "db-parcel-tracking-events-archive",
+    "n": 84,
+    "industry": "logistics",
+    "size": "large",
+    "en": {
+      "title": "The parcel tracking table is so big that every status page is slow",
+      "who": "Backend lead at a 600-person parcel delivery company",
+      "problem": "Every scan of every parcel for six years sits in one table. Customers wait for the tracking page, the support screen hangs at peak hours, and nobody dares delete anything because claims need the old history.",
+      "steps": [
+        "Opens a database task: an archive table for events of delivered parcels older than a year, indexes for the live table's tracking queries",
+        "Writes a migration that moves events in batches, checks that row counts match on both sides, and can move them back",
+        "Runs the team's tests on the migration up and down and leaves it for the backend lead to accept and schedule for a quiet night"
+      ],
+      "outcome": "The tracking page and the support screen answer at once again, and the claims team still finds any old parcel's history in the archive.",
+      "ask": "Move tracking events of old delivered parcels to an archive table without losing any",
+      "tags": [
+        "big table",
+        "archiving",
+        "slow queries",
+        "parcel tracking",
+        "data retention",
+        "indexes"
+      ]
+    },
+    "ru": {
+      "title": "Таблица отслеживания посылок разрослась, и каждая страница статуса тормозит",
+      "who": "Руководитель бэкенда в службе доставки посылок на 600 человек",
+      "problem": "Каждое сканирование каждой посылки за шесть лет лежит в одной таблице. Клиенты ждут страницу отслеживания, экран поддержки виснет в часы пик, а удалять ничего нельзя: для претензий нужна старая история.",
+      "steps": [
+        "Заводит задачу по базе данных: архивная таблица для событий доставленных посылок старше года, индексы под запросы отслеживания",
+        "Пишет миграцию, которая переносит события порциями, сверяет число строк с обеих сторон и умеет вернуть их обратно",
+        "Прогоняет тесты команды на миграции вперёд и назад и оставляет её на приёмку руководителю бэкенда, чтобы запустить тихой ночью"
+      ],
+      "outcome": "Страница отслеживания и экран поддержки снова отвечают сразу, а отдел претензий по-прежнему находит в архиве историю любой старой посылки.",
+      "ask": "Перенеси события по давно доставленным посылкам в архивную таблицу, ничего не потеряв",
+      "tags": [
+        "большая таблица",
+        "архивирование",
+        "медленные запросы",
+        "отслеживание посылок",
+        "хранение данных",
+        "индексы"
+      ]
+    }
+  },
+  {
+    "id": "db-design-school-course-restructure",
+    "n": 84,
+    "industry": "education",
+    "size": "small",
+    "en": {
+      "title": "We need to reorder course modules without wiping students' progress",
+      "who": "Co-founder of an online design school with 10 staff",
+      "problem": "The methodologist wants to split one long module in two and move lessons around. The last change like this reset current students' progress, and support spent a week answering angry messages.",
+      "steps": [
+        "Opens a database task with the new course structure, every old lesson mapped to its new place and data kept first on the checklist",
+        "Writes the migration that moves lessons together with their completion records, and a rollback that restores the old structure",
+        "Runs the school's tests on the migration both ways, comparing each student's completed lessons before and after, and leaves it for the developer"
+      ],
+      "outcome": "The methodologist restructures the course in the middle of a cohort, and students open it to find every completed lesson still ticked.",
+      "ask": "Split the second module in two and move lessons without resetting anyone's progress",
+      "tags": [
+        "course structure",
+        "student progress",
+        "lms",
+        "data migration",
+        "lost progress",
+        "online school"
+      ]
+    },
+    "ru": {
+      "title": "Надо перестроить модули курса и не обнулить прогресс учеников",
+      "who": "Сооснователь онлайн-школы дизайна на 10 человек",
+      "problem": "Методист хочет разделить длинный модуль на два и переставить уроки. В прошлый раз такая правка обнулила прогресс текущих учеников, и поддержка неделю отвечала на гневные сообщения.",
+      "steps": [
+        "Заводит задачу по базе данных с новой структурой курса: у каждого старого урока своё место, сохранность данных — первым пунктом",
+        "Пишет миграцию, которая переносит уроки вместе с отметками о прохождении, и откат, возвращающий старую структуру",
+        "Прогоняет тесты школы на миграции в обе стороны, сравнивая пройденные уроки каждого ученика до и после, и оставляет правку разработчику"
+      ],
+      "outcome": "Методист перестраивает курс прямо во время потока, а ученики видят, что все пройденные уроки по-прежнему отмечены.",
+      "ask": "Раздели второй модуль на два и переставь уроки, не сбросив ничей прогресс",
+      "tags": [
+        "структура курса",
+        "прогресс учеников",
+        "lms",
+        "миграция данных",
+        "слетел прогресс",
+        "онлайн-школа"
+      ]
+    }
+  },
+  {
+    "id": "db-insurance-broker-policy-history",
+    "n": 84,
+    "industry": "finance",
+    "size": "mid",
+    "en": {
+      "title": "An auditor asks who changed a policy and when, and we keep only the latest",
+      "who": "Head of IT at an insurance broker with 80 staff",
+      "problem": "Policy records are simply overwritten when a manager edits the premium or the sum insured. During an audit the broker could not show who had changed a client's policy, and finding out took a week of digging through email.",
+      "steps": [
+        "Opens a database task for a change history: a table with the old and new value, who and when, indexes by policy and date",
+        "Writes the migration with a rollback and records the current state of every policy as the first entry of its history",
+        "Runs the team's tests on the migration up and down and leaves it for the head of IT to accept before the next audit"
+      ],
+      "outcome": "When an auditor asks about a policy, the manager opens its history and shows every change with the person and the date, instead of searching email for a week.",
+      "ask": "Keep a history of every change to policies: what changed, who changed it and when",
+      "tags": [
+        "audit trail",
+        "change history",
+        "compliance",
+        "insurance policies",
+        "who changed what",
+        "history table"
+      ]
+    },
+    "ru": {
+      "title": "Проверка спрашивает, кто и когда менял полис, а мы храним только последнее",
+      "who": "Руководитель IT страхового брокера на 80 человек",
+      "problem": "Когда менеджер меняет премию или страховую сумму, запись полиса просто перезаписывается. На проверке брокер не смог показать, кто менял полис клиента, и ответ неделю искали по переписке.",
+      "steps": [
+        "Заводит задачу по базе данных на историю изменений: таблица со старым и новым значением, автором и временем, индексы по полису и дате",
+        "Пишет миграцию с откатом и записывает текущее состояние каждого полиса первой строкой его истории",
+        "Прогоняет тесты команды на миграции вперёд и назад и оставляет её на приёмку руководителю IT до следующей проверки"
+      ],
+      "outcome": "Когда проверка спрашивает про полис, менеджер открывает его историю и показывает каждое изменение с автором и датой, а не роется неделю в почте.",
+      "ask": "Храни историю изменений полисов: что поменялось, кто и когда",
+      "tags": [
+        "журнал изменений",
+        "история изменений",
+        "проверка регулятора",
+        "страховые полисы",
+        "кто что менял",
+        "аудит"
+      ]
+    }
+  },
+  {
+    "id": "ai-furniture-store-support-email-sorting",
+    "n": 85,
+    "industry": "ecommerce",
+    "size": "mid",
+    "en": {
+      "title": "Support emails sit in one inbox until someone sorts them by hand",
+      "who": "Head of support at a 70-person online furniture store",
+      "problem": "Refund requests, delivery questions and complaints about damaged items all land in one mailbox. Every morning someone spends the first hours sorting them, and an urgent damage claim can wait until lunch.",
+      "steps": [
+        "Opens an AI task with the checklist: the prompt as a file in the repository, a structured answer, a check on real examples",
+        "Drafts the prompt and code that return a category, the order number and a one-line reason per email, and reject answers that break the format",
+        "Runs it on a few hundred past emails the team already sorted, shows where it disagrees and leaves the change for the developer to accept"
+      ],
+      "outcome": "The support team starts the day with emails already sorted into queues, damage claims on top, and corrects the odd wrong label instead of sorting everything.",
+      "ask": "Sort support emails into refunds, delivery, damage and other, and pull out the order number",
+      "tags": [
+        "email triage",
+        "support inbox",
+        "classification",
+        "llm",
+        "prompt",
+        "routing"
+      ]
+    },
+    "ru": {
+      "title": "Письма поддержки лежат в одной куче, пока их не разберут руками",
+      "who": "Руководитель поддержки интернет-магазина мебели на 70 человек",
+      "problem": "Заявки на возврат, вопросы о доставке и жалобы на повреждённый товар падают в один ящик. Каждое утро кто-то первые часы только сортирует письма, и срочная жалоба на сломанный диван может ждать до обеда.",
+      "steps": [
+        "Заводит ИИ-задачу с чек-листом: промт файлом в репозитории, структурный ответ, проверка на реальных примерах",
+        "Готовит промт и код, которые по каждому письму возвращают категорию, номер заказа и причину одной строкой и отбрасывают ответы не по формату",
+        "Прогоняет их на нескольких сотнях старых писем, уже разобранных командой, показывает расхождения и оставляет правку на приёмку разработчику"
+      ],
+      "outcome": "Поддержка начинает день с писем, уже разложенных по очередям, жалобы на повреждения сверху, и правит редкие ошибки вместо того, чтобы сортировать всё.",
+      "ask": "Раскладывай письма поддержки на возвраты, доставку, повреждения и прочее и доставай номер заказа",
+      "tags": [
+        "сортировка писем",
+        "ящик поддержки",
+        "классификация",
+        "llm",
+        "промт",
+        "маршрутизация"
+      ]
+    }
+  },
+  {
+    "id": "ai-bookkeeping-supplier-invoice-fields",
+    "n": 85,
+    "industry": "finance",
+    "size": "small",
+    "en": {
+      "title": "We retype supplier invoices from PDFs into the books every evening",
+      "who": "Owner of a 6-person bookkeeping firm serving local shops",
+      "problem": "Clients forward supplier invoices as PDFs and photos. Bookkeepers retype the supplier, total, tax and due date by hand, and a mistyped due date later turns into a late payment fee for the client.",
+      "steps": [
+        "Opens an AI task and keeps the extraction prompt as a file next to the code that reads the invoices",
+        "Asks the model for a fixed structure: supplier, tax number, total, tax, due date, a flag for any field it can't read, and checks that the sums add up",
+        "Compares the results with invoices the bookkeepers entered last month, shows each mismatch and leaves the change for the developer to accept"
+      ],
+      "outcome": "Bookkeepers check a filled row against the invoice instead of typing it, and the fields the model couldn't read reach them flagged rather than guessed.",
+      "ask": "Pull the supplier, total, tax and due date out of these invoice PDFs",
+      "tags": [
+        "invoice extraction",
+        "data entry",
+        "pdf invoices",
+        "bookkeeping",
+        "ocr",
+        "structured output"
+      ]
+    },
+    "ru": {
+      "title": "Каждый вечер перепечатываем счета поставщиков из PDF в учёт",
+      "who": "Владелец бухгалтерской фирмы на 6 человек, ведёт местные магазины",
+      "problem": "Клиенты пересылают счета поставщиков в PDF и на фото. Бухгалтеры вручную перебивают поставщика, сумму, НДС и срок оплаты, а опечатка в сроке потом оборачивается для клиента пеней за просрочку.",
+      "steps": [
+        "Заводит ИИ-задачу и держит промт для разбора счетов файлом рядом с кодом, который их читает",
+        "Просит у модели фиксированную структуру: поставщик, ИНН, сумма, НДС, срок оплаты, отметка о нечитаемом поле, и проверяет, что суммы сходятся",
+        "Сверяет результат со счетами, которые бухгалтеры внесли за прошлый месяц, показывает каждое расхождение и оставляет правку на приёмку разработчику"
+      ],
+      "outcome": "Бухгалтер сверяет готовую строку со счётом, а не набирает её, а поля, которые модель не прочла, приходят к нему с отметкой, а не наугад.",
+      "ask": "Достань из этих счетов в PDF поставщика, сумму, НДС и срок оплаты",
+      "tags": [
+        "распознавание счетов",
+        "ручной ввод",
+        "счета в pdf",
+        "бухгалтерия",
+        "ocr",
+        "структурированный ответ"
+      ]
+    }
+  },
+  {
+    "id": "ai-invoicing-saas-help-bot-prompt-file",
+    "n": 85,
+    "industry": "saas",
+    "size": "mid",
+    "en": {
+      "title": "A prompt tweak made our help bot promise features we don't have",
+      "who": "Product owner at a 40-person invoicing SaaS",
+      "problem": "The prompt of the in-app help bot lives inside the code and gets edited in passing. After the last edit, the bot told several customers about an export that doesn't exist, and support had to apologise to each of them.",
+      "steps": [
+        "Moves the bot's prompt into its own file in the repository, so every change to it shows up in review like any other code",
+        "Asks the model for a structured answer naming the help article it relied on, and has the code drop answers that cite no article",
+        "Runs past customer questions with known good answers before and after each prompt change and leaves the change for the product owner to accept"
+      ],
+      "outcome": "A prompt edit goes through the same review as code, and the product owner sees which past questions get a different answer before customers do.",
+      "ask": "Why did the help bot start promising an export we don't have?",
+      "tags": [
+        "chatbot",
+        "prompt regression",
+        "hallucination",
+        "help bot",
+        "prompt versioning",
+        "llm evaluation"
+      ]
+    },
+    "ru": {
+      "title": "После правки промта бот поддержки стал обещать функции, которых у нас нет",
+      "who": "Владелец продукта в SaaS для выставления счетов на 40 человек",
+      "problem": "Промт встроенного бота-помощника живёт прямо в коде, и его правят мимоходом. После последней правки бот рассказал нескольким клиентам про выгрузку, которой не существует, и поддержке пришлось извиняться перед каждым.",
+      "steps": [
+        "Выносит промт бота в отдельный файл в репозитории, чтобы любая его правка проходила ревью, как обычный код",
+        "Просит у модели структурный ответ со ссылкой на статью справки, на которую она опиралась, а ответы без ссылки код отбрасывает",
+        "Прогоняет старые вопросы клиентов с проверенными ответами до и после каждой правки промта и оставляет её на приёмку владельцу продукта"
+      ],
+      "outcome": "Правка промта проходит то же ревью, что и код, и владелец продукта раньше клиентов видит, на какие старые вопросы бот теперь ответит иначе.",
+      "ask": "Почему бот поддержки начал обещать выгрузку, которой у нас нет?",
+      "tags": [
+        "чат-бот",
+        "правка промта",
+        "галлюцинации",
+        "бот поддержки",
+        "версии промта",
+        "оценка llm"
+      ]
+    }
+  },
+  {
+    "id": "ai-agency-listing-descriptions-fact-check",
+    "n": 85,
+    "industry": "realestate",
+    "size": "small",
+    "en": {
+      "title": "Agents write every listing from scratch, and the facts get mixed up",
+      "who": "Head of a real estate agency with 14 agents",
+      "problem": "Each new flat needs a description for the site and the listing portals. Agents write them at night, copying from older listings, and a wrong floor or floor area in the text means awkward calls with buyers.",
+      "steps": [
+        "Opens an AI task with the description prompt as a file and the flat's card as the only source of facts",
+        "Asks the model for a structured answer: title, text and the facts it used, and has the code compare each fact with the card",
+        "Runs it on recent listings the agency is happy with, shows any text with a fact that doesn't match and leaves the change for the developer"
+      ],
+      "outcome": "An agent edits a draft where the floor, area and price already match the card, and buyers stop calling about a balcony the flat doesn't have.",
+      "ask": "Draft a listing description from the flat's card and check every fact against it",
+      "tags": [
+        "listing descriptions",
+        "property listings",
+        "copywriting",
+        "fact check",
+        "generated text",
+        "real estate agency"
+      ]
+    },
+    "ru": {
+      "title": "Агенты пишут каждое объявление с нуля, и факты путаются",
+      "who": "Руководитель агентства недвижимости на 14 агентов",
+      "problem": "Для каждой новой квартиры нужно описание для сайта и площадок объявлений. Агенты пишут их по вечерам, копируя из старых объявлений, и неверный этаж или метраж в тексте оборачивается неловкими звонками от покупателей.",
+      "steps": [
+        "Заводит ИИ-задачу: промт описания лежит файлом, а единственный источник фактов — карточка квартиры",
+        "Просит у модели структурный ответ: заголовок, текст и список фактов, на которые она опиралась, а код сверяет каждый факт с карточкой",
+        "Прогоняет на свежих объявлениях, которыми агентство довольно, показывает тексты с несовпавшими фактами и оставляет правку разработчику"
+      ],
+      "outcome": "Агент правит черновик, где этаж, метраж и цена уже совпадают с карточкой, и покупатели больше не звонят про балкон, которого нет.",
+      "ask": "Напиши описание объявления по карточке квартиры и сверь с ней каждый факт",
+      "tags": [
+        "описания объявлений",
+        "объявления о продаже",
+        "тексты",
+        "проверка фактов",
+        "сгенерированный текст",
+        "агентство недвижимости"
+      ]
+    }
+  },
+  {
+    "id": "ai-recruiting-cv-to-candidate-profile",
+    "n": 85,
+    "industry": "recruiting",
+    "size": "mid",
+    "en": {
+      "title": "Recruiters copy the same fields out of every CV by hand",
+      "who": "Head of operations at a 50-person recruiting agency",
+      "problem": "Every vacancy brings dozens of CVs in different formats from job sites and email. Recruiters copy experience, skills, city and salary expectations into the candidate base by hand, and evenings go to data entry instead of calls.",
+      "steps": [
+        "Opens an AI task with the checklist and keeps the CV prompt as a file, with the fields the agency's candidate base expects",
+        "Asks the model for those fields as structured data with a quote from the CV for each, leaving a field empty when the CV doesn't say",
+        "Checks the output on CVs recruiters already entered by hand and leaves the change for the developer; decisions on candidates stay with recruiters"
+      ],
+      "outcome": "A recruiter opens a filled candidate profile with a quote from the CV beside each field, and evenings go to calls with candidates instead of copying.",
+      "ask": "Fill the candidate profile from this CV: experience, skills, city, salary expectations",
+      "tags": [
+        "cv parsing",
+        "resume parsing",
+        "candidate database",
+        "data entry",
+        "recruiters",
+        "structured data"
+      ]
+    },
+    "ru": {
+      "title": "Рекрутеры руками переносят одни и те же поля из каждого резюме",
+      "who": "Операционный директор кадрового агентства на 50 человек",
+      "problem": "На каждую вакансию приходят десятки резюме в разных форматах с сайтов вакансий и по почте. Рекрутеры вручную переносят опыт, навыки, город и зарплатные ожидания в базу кандидатов, и вечера уходят на ввод данных вместо звонков.",
+      "steps": [
+        "Заводит ИИ-задачу с чек-листом и держит промт для резюме файлом, с полями, которые ждёт база кандидатов агентства",
+        "Просит у модели эти поля структурой с цитатой из резюме к каждому и оставляет поле пустым, если в резюме об этом ничего нет",
+        "Проверяет результат на резюме, которые рекрутеры уже внесли руками, и оставляет правку разработчику, а решение по кандидату остаётся за рекрутером"
+      ],
+      "outcome": "Рекрутер открывает заполненную анкету кандидата с цитатой из резюме у каждого поля, и вечера уходят на звонки, а не на перепечатку.",
+      "ask": "Заполни анкету кандидата по этому резюме: опыт, навыки, город, зарплатные ожидания",
+      "tags": [
+        "разбор резюме",
+        "парсинг резюме",
+        "база кандидатов",
+        "ручной ввод",
+        "рекрутеры",
+        "структурированные данные"
+      ]
+    }
+  },
+  {
+    "id": "ai-hotel-chain-review-topics",
+    "n": 85,
+    "industry": "hospitality",
+    "size": "large",
+    "en": {
+      "title": "Guest reviews pile up, and nobody reads them until the rating drops",
+      "who": "Guest experience manager at a hotel chain with 400 staff",
+      "problem": "Reviews for nine hotels arrive from booking sites, the website and post-stay emails. Nobody has time to read them all, so a recurring complaint about one hotel's breakfast surfaces only when its rating falls.",
+      "steps": [
+        "Opens an AI task with the review prompt as a file and a fixed list of topics: cleanliness, noise, breakfast, staff, check-in, price",
+        "Asks the model for a structured answer per review: hotel, topics, tone and the sentence behind each topic, and rejects topics outside the list",
+        "Checks the tags on reviews the manager labelled by hand and leaves the change for the developer; the weekly summary goes to Google Sheets"
+      ],
+      "outcome": "The manager opens a weekly sheet showing what guests complain about in each hotel, with quotes, and calls the hotel manager before the rating moves.",
+      "ask": "Tag this week's guest reviews by hotel and topic, with the sentence behind each tag",
+      "tags": [
+        "guest reviews",
+        "review analysis",
+        "sentiment",
+        "hotel rating",
+        "topic tagging",
+        "feedback"
+      ]
+    },
+    "ru": {
+      "title": "Отзывы гостей копятся, и их никто не читает, пока не упадёт рейтинг",
+      "who": "Менеджер по работе с гостями в сети отелей на 400 человек",
+      "problem": "Отзывы по девяти отелям приходят с сайтов бронирования, с собственного сайта и из писем после выезда. Прочитать всё некому, поэтому повторяющаяся жалоба на завтраки в одном отеле всплывает, только когда у него падает рейтинг.",
+      "steps": [
+        "Заводит ИИ-задачу: промт для отзывов файлом и закрытый список тем — чистота, шум, завтрак, персонал, заселение, цена",
+        "Просит у модели по каждому отзыву структуру: отель, темы, тон и фразу, подтверждающую каждую тему, а темы вне списка отбрасывает",
+        "Проверяет разметку на отзывах, размеченных менеджером вручную, и оставляет правку разработчику, а недельная сводка уходит в Google Sheets"
+      ],
+      "outcome": "Менеджер открывает недельную таблицу, где видно, на что жалуются в каждом отеле, с цитатами, и звонит управляющему раньше, чем сдвинется рейтинг.",
+      "ask": "Разметь отзывы гостей за неделю по отелям и темам, с фразой, на которой основана каждая тема",
+      "tags": [
+        "отзывы гостей",
+        "анализ отзывов",
+        "тональность",
+        "рейтинг отеля",
+        "разметка тем",
+        "обратная связь"
+      ]
+    }
+  },
+  {
+    "id": "ai-litigation-firm-court-letter-deadlines",
+    "n": 85,
+    "industry": "legal",
+    "size": "small",
+    "en": {
+      "title": "A deadline buried in a court letter is the thing we fear most",
+      "who": "Managing partner at a litigation firm with 9 lawyers",
+      "problem": "Court notices and opponents' letters arrive by email as scans. An assistant reads each one and enters hearing dates and response deadlines into the calendar by hand, and one missed line could cost a client the case.",
+      "steps": [
+        "Opens an AI task with the prompt as a file and a structured answer: case number, document type, every date with its meaning and its quote",
+        "Has the code reject any date without a quote and flag letters in which the model found no deadline at all",
+        "Runs it on last year's letters with known deadlines and leaves it for the developer; a date reaches Google Calendar only after a lawyer confirms it"
+      ],
+      "outcome": "The assistant confirms dates the model has already found, each next to its quote, and letters with no deadline found go to a lawyer instead of the archive.",
+      "ask": "Find every hearing date and response deadline in this court letter, with the quotes",
+      "tags": [
+        "court deadlines",
+        "legal documents",
+        "date extraction",
+        "missed deadline",
+        "calendar",
+        "law firm"
+      ]
+    },
+    "ru": {
+      "title": "Срок, спрятанный в письме из суда, — то, чего мы боимся больше всего",
+      "who": "Управляющий партнёр фирмы по судебным спорам, 9 юристов",
+      "problem": "Судебные извещения и письма оппонентов приходят на почту сканами. Помощник читает каждое и вручную вносит даты заседаний и сроки ответа в календарь, а одна пропущенная строка может стоить клиенту дела.",
+      "steps": [
+        "Заводит ИИ-задачу: промт файлом и структурный ответ — номер дела, вид документа, каждая дата с её смыслом и цитатой, откуда она взята",
+        "Настраивает код так, чтобы дата без цитаты отбрасывалась, а письма, где модель не нашла ни одного срока, помечались отдельно",
+        "Прогоняет на прошлогодних письмах с известными сроками и оставляет правку разработчику, а в Google Calendar дата попадает после подтверждения юриста"
+      ],
+      "outcome": "Помощник подтверждает даты, которые модель уже нашла, каждую рядом с цитатой, а письма без найденного срока уходят юристу, а не в архив.",
+      "ask": "Найди в этом письме из суда все даты заседаний и сроки ответа, с цитатами",
+      "tags": [
+        "судебные сроки",
+        "юридические документы",
+        "извлечение дат",
+        "пропущенный срок",
+        "календарь",
+        "юридическая фирма"
+      ]
+    }
+  },
+  {
+    "id": "ai-city-magazine-archive-tagging",
+    "n": 85,
+    "industry": "media",
+    "size": "mid",
+    "en": {
+      "title": "Editors tag articles by hand, and most of the archive has no tags",
+      "who": "Managing editor at a 50-person city magazine and website",
+      "problem": "Topic pages and newsletters depend on tags, but editors add them in a hurry or not at all. Whole years of the archive are invisible on topic pages, and the newsletter team looks for old pieces from memory.",
+      "steps": [
+        "Opens an AI task with the tagging prompt as a file and the magazine's own tag list as the only allowed answers",
+        "Asks the model for up to three tags per article with a sentence from the text for each, and has the code drop tags that aren't on the list",
+        "Compares the tags with articles editors tagged carefully, shows the disagreements and leaves the change for the developer before the archive run"
+      ],
+      "outcome": "Old articles show up on topic pages, the newsletter team finds pieces by tag instead of from memory, and editors check suggested tags instead of typing them.",
+      "ask": "Suggest tags from our list for every archive article, with the sentence behind each",
+      "tags": [
+        "article tagging",
+        "archive",
+        "content taxonomy",
+        "topic pages",
+        "newsroom",
+        "metadata"
+      ]
+    },
+    "ru": {
+      "title": "Редакторы ставят теги руками, и у большей части архива их нет",
+      "who": "Выпускающий редактор городского журнала и сайта, 50 человек",
+      "problem": "Страницы тем и рассылки держатся на тегах, но редакторы ставят их на бегу или не ставят вовсе. Целые годы архива не видны на страницах тем, а команда рассылки ищет старые материалы по памяти.",
+      "steps": [
+        "Заводит ИИ-задачу: промт разметки файлом, а допустимые ответы — только собственный список тегов журнала",
+        "Просит у модели до трёх тегов на статью с фразой из текста к каждому, а теги не из списка код отбрасывает",
+        "Сравнивает теги со статьями, которые редакторы разметили аккуратно, показывает расхождения и оставляет правку разработчику до разметки архива"
+      ],
+      "outcome": "Старые статьи появляются на страницах тем, команда рассылки ищет материалы по тегам, а не по памяти, а редакторы проверяют предложенные теги вместо того, чтобы вбивать их.",
+      "ask": "Предложи теги из нашего списка для каждой статьи архива, с фразой, на которой основан тег",
+      "tags": [
+        "теги статей",
+        "архив",
+        "рубрикатор",
+        "страницы тем",
+        "редакция",
+        "метаданные"
+      ]
+    }
+  },
+  {
+    "id": "ai-auto-parts-plant-defect-reports",
+    "n": 85,
+    "industry": "manufacturing",
+    "size": "large",
+    "en": {
+      "title": "Defect reports come in as free text, so nobody can count what breaks",
+      "who": "Quality manager at a 700-person auto parts plant",
+      "problem": "Shift leads describe defects in a free-text field: 'scratch on housing', 'housing scratched again'. The weekly quality meeting argues from memory about which defect is growing, because the reports can't be grouped.",
+      "steps": [
+        "Opens an AI task with the prompt as a file and the plant's defect catalogue as the only allowed categories",
+        "Asks the model for a structured answer per report: part, defect type, line and shift, with 'unclear' allowed when the text doesn't say",
+        "Checks it on reports the quality engineers already classified and leaves the change for the developer; the weekly table goes to Google Sheets"
+      ],
+      "outcome": "The quality meeting opens a table of defects by type, line and shift, and argues about causes instead of about which defect is growing.",
+      "ask": "Classify last week's defect reports by part, defect type and line",
+      "tags": [
+        "defect reports",
+        "quality control",
+        "free text",
+        "classification",
+        "shop floor",
+        "manufacturing"
+      ]
+    },
+    "ru": {
+      "title": "Отчёты о браке пишут свободным текстом, и посчитать, что ломается, нельзя",
+      "who": "Руководитель службы качества завода автокомпонентов, 700 человек",
+      "problem": "Мастера смен описывают брак в свободном поле: «царапина на корпусе», «опять поцарапан корпус». На еженедельной планёрке по качеству спорят по памяти, какой брак растёт, потому что отчёты не сгруппировать.",
+      "steps": [
+        "Заводит ИИ-задачу: промт файлом, а допустимые категории — только заводской классификатор дефектов",
+        "Просит у модели по каждому отчёту структуру: деталь, вид дефекта, линия и смена, с ответом «неясно», если в тексте этого нет",
+        "Проверяет на отчётах, которые инженеры по качеству уже разметили, и оставляет правку разработчику, а недельная таблица уходит в Google Sheets"
+      ],
+      "outcome": "Планёрка по качеству открывает таблицу брака по видам, линиям и сменам и спорит о причинах, а не о том, какой брак растёт.",
+      "ask": "Разложи отчёты о браке за прошлую неделю по деталям, видам дефектов и линиям",
+      "tags": [
+        "отчёты о браке",
+        "контроль качества",
+        "свободный текст",
+        "классификация",
+        "производство",
+        "дефекты"
+      ]
+    }
+  },
+  {
+    "id": "ai-repair-technician-whatsapp-job-cards",
+    "n": 85,
+    "industry": "services",
+    "size": "solo",
+    "en": {
+      "title": "Repair requests arrive as long WhatsApp messages I read between jobs",
+      "who": "Appliance repair technician who works alone",
+      "problem": "Customers write in WhatsApp: the brand, a strange noise, a photo, 'any time after five'. Between jobs the technician scrolls back to find the model and the address, and sometimes arrives without the right part.",
+      "steps": [
+        "Opens an AI task with the prompt as a file: from a message it pulls the appliance, brand and model, symptoms, address and preferred time",
+        "Asks for a structured answer with missing fields marked, so the draft reply asks the customer only for what is missing",
+        "Checks it on last month's chats and leaves the change for the technician to accept; a reply goes to a customer only after the technician reads it"
+      ],
+      "outcome": "The technician sees each request as a short job card with the model and the address, and packs the likely part before driving out.",
+      "ask": "Turn this WhatsApp message into a job card and draft a reply asking for what's missing",
+      "tags": [
+        "whatsapp requests",
+        "job card",
+        "repair service",
+        "missing details",
+        "message parsing",
+        "draft reply"
+      ]
+    },
+    "ru": {
+      "title": "Заявки на ремонт — длинные сообщения в WhatsApp, читаю их между вызовами",
+      "who": "Мастер по ремонту бытовой техники, работает один",
+      "problem": "Клиенты пишут в WhatsApp: марка, какой-то шум, фото, «после пяти в любое время». Между вызовами мастер листает переписку в поисках модели и адреса и иногда приезжает без нужной детали.",
+      "steps": [
+        "Заводит ИИ-задачу с промтом файлом: из сообщения достаются техника, марка и модель, симптомы, адрес и удобное время",
+        "Просит структурный ответ, где пустые поля отмечены, чтобы черновик ответа спрашивал у клиента только недостающее",
+        "Проверяет на переписке за прошлый месяц и оставляет правку на приёмку мастеру, а ответ клиенту уходит только после того, как мастер его прочтёт"
+      ],
+      "outcome": "Мастер видит каждую заявку короткой карточкой с моделью и адресом и кладёт в сумку нужную деталь ещё до выезда.",
+      "ask": "Сделай из этого сообщения в WhatsApp карточку заявки и черновик ответа с вопросом о недостающем",
+      "tags": [
+        "заявки в whatsapp",
+        "карточка заявки",
+        "ремонт техники",
+        "не хватает данных",
+        "разбор сообщений",
+        "черновик ответа"
+      ]
+    }
+  },
+  {
+    "id": "in-ceramics-store-stripe-to-accounting",
+    "n": 86,
+    "industry": "ecommerce",
+    "size": "solo",
+    "en": {
+      "title": "Every paid order gets retyped into accounting, and some get typed twice",
+      "who": "Owner of a one-person online store selling handmade ceramics",
+      "problem": "Every evening the owner copies Stripe payments into the accounting system by hand: customer, amount, tax. A refund or a split payment makes the books and Stripe drift apart, and the quarterly report turns into a weekend of reconciliation.",
+      "steps": [
+        "Opens an integration task with the checklist: timeouts, retries, an idempotency key per payment, keys kept in the environment, not in code",
+        "Drafts the code that takes paid Stripe payments, maps customer, amount, tax and refunds to the accounting system's API and stores both record IDs",
+        "Runs it on last week's payments in test mode, shows how each record matched and waits for the owner's approval before it touches live data"
+      ],
+      "outcome": "Payments and refunds reach the books on their own with a link back to Stripe, and the quarterly report stops eating a weekend.",
+      "ask": "Send every paid Stripe order and refund to our accounting system, exactly once",
+      "tags": [
+        "stripe",
+        "accounting sync",
+        "double entry",
+        "manual data entry",
+        "reconciliation",
+        "payments"
+      ]
+    },
+    "ru": {
+      "title": "Оплаченные заказы перебиваем в учёт руками, а некоторые дважды",
+      "who": "Владелец интернет-магазина авторской керамики, работает один",
+      "problem": "Каждый вечер владелец переносит платежи из Stripe в бухгалтерскую систему вручную: покупатель, сумма, налог. Стоит прийти возврату или частичной оплате, учёт и Stripe перестают сходиться, и квартальный отчёт превращается в выходные сверки.",
+      "steps": [
+        "Заводит задачу интеграции с чек-листом: таймауты, повторы, ключ идемпотентности на каждый платёж, ключи в окружении, а не в коде",
+        "Готовит код, который забирает оплаты из Stripe, переносит покупателя, сумму, налог и возвраты в API учёта и хранит номера записей с обеих сторон",
+        "Прогоняет его в тестовом режиме на платежах прошлой недели, показывает, как сопоставилась каждая запись, и ждёт одобрения владельца до запуска"
+      ],
+      "outcome": "Платежи и возвраты сами попадают в учёт со ссылкой на Stripe, и квартальный отчёт больше не съедает выходные.",
+      "ask": "Передавай каждый оплаченный в Stripe заказ и возврат в нашу бухгалтерию, ровно один раз",
+      "tags": [
+        "stripe",
+        "выгрузка в учёт",
+        "двойной ввод",
+        "ручной ввод",
+        "сверка",
+        "платежи"
+      ]
+    }
+  },
+  {
+    "id": "in-sports-retailer-marketplace-stock-sync",
+    "n": 86,
+    "industry": "retail",
+    "size": "mid",
+    "en": {
+      "title": "We sell items on the marketplace that already sold out in our own shops",
+      "who": "E-commerce manager at a 90-person sporting goods retailer",
+      "problem": "Stock goes to the marketplace once a night from a spreadsheet. Daytime sales in the shops aren't counted, the marketplace sells what isn't there, and every cancelled order lowers the seller rating and brings a fine.",
+      "steps": [
+        "Opens an integration task: stock from the store database to the marketplace API, with timeouts, retries and the API key kept in the environment",
+        "Drafts the sync that matches items by article number, sends only changed quantities and stops on a rejected request instead of retrying forever",
+        "Runs it on a short list of items first, lists articles that matched nothing and waits for the manager's approval before the full catalogue"
+      ],
+      "outcome": "The marketplace shows what is actually on the shelves, and the manager works through a short list of unmatched articles instead of cancelled orders and fines.",
+      "ask": "Sync stock from our store database to the marketplace whenever it changes",
+      "tags": [
+        "stock sync",
+        "marketplace",
+        "overselling",
+        "inventory",
+        "cancelled orders",
+        "api integration"
+      ]
+    },
+    "ru": {
+      "title": "Продаём на маркетплейсе то, что уже закончилось в наших магазинах",
+      "who": "Менеджер онлайн-продаж сети спортивных магазинов на 90 человек",
+      "problem": "Остатки уходят на маркетплейс раз в сутки, ночью, из таблицы. Дневные продажи в магазинах не учитываются, маркетплейс продаёт то, чего нет, и каждая отмена снижает рейтинг продавца и приносит штраф.",
+      "steps": [
+        "Заводит задачу интеграции: остатки из базы магазина в API маркетплейса, с таймаутами, повторами и ключом API в окружении",
+        "Готовит синхронизацию, которая сопоставляет товары по артикулу, шлёт только изменившиеся остатки и на отказ маркетплейса останавливается, а не повторяет",
+        "Сначала прогоняет её на коротком списке товаров, выводит артикулы без пары и ждёт одобрения менеджера перед запуском на весь каталог"
+      ],
+      "outcome": "Маркетплейс показывает то, что реально лежит на полках, а менеджер разбирает короткий список несопоставленных артикулов вместо отмен и штрафов.",
+      "ask": "Синхронизируй остатки из базы магазина с маркетплейсом при каждом изменении",
+      "tags": [
+        "синхронизация остатков",
+        "маркетплейс",
+        "продажа без остатка",
+        "склад",
+        "отмены заказов",
+        "интеграция по api"
+      ]
+    }
+  },
+  {
+    "id": "in-cafe-site-orders-to-kitchen-telegram",
+    "n": 86,
+    "industry": "hospitality",
+    "size": "small",
+    "en": {
+      "title": "Online orders reach the kitchen only when someone remembers to check email",
+      "who": "Owner of a 12-person cafe with delivery from its website",
+      "problem": "Website orders arrive as emails, and the kitchen sees them only when the manager checks the inbox. On a busy evening an order waits until the customer calls to ask where the food is.",
+      "steps": [
+        "Opens an integration task: new website orders to the kitchen's Telegram chat, with a timeout, retries and the bot token kept in the environment",
+        "Drafts the code with the order number as the idempotency key, so a retry after a Telegram timeout never posts the same order twice",
+        "Sends a few test orders to a private chat, shows the message the cooks will see and waits for the owner's approval before switching it on"
+      ],
+      "outcome": "Cooks see each order in their Telegram chat as soon as it is paid, and the evening calls asking where the food is stop.",
+      "ask": "Post every new website order to the kitchen's Telegram chat, and never twice",
+      "tags": [
+        "telegram bot",
+        "online orders",
+        "kitchen notifications",
+        "delivery",
+        "missed orders",
+        "cafe"
+      ]
+    },
+    "ru": {
+      "title": "Заказы с сайта попадают на кухню, только когда кто-то проверит почту",
+      "who": "Владелец кафе на 12 человек с доставкой с сайта",
+      "problem": "Заказы с сайта приходят письмами, и кухня узнаёт о них, только когда управляющий заглянет в почту. В загруженный вечер заказ лежит, пока клиент не позвонит спросить, где еда.",
+      "steps": [
+        "Заводит задачу интеграции: новые заказы с сайта в Telegram-чат кухни, с таймаутом, повторами и токеном бота в окружении",
+        "Готовит код, где номер заказа служит ключом идемпотентности, чтобы повтор после таймаута Telegram не прислал один заказ дважды",
+        "Отправляет несколько тестовых заказов в закрытый чат, показывает сообщение, которое увидят повара, и ждёт одобрения владельца перед включением"
+      ],
+      "outcome": "Повара видят каждый заказ в Telegram-чате, как только он оплачен, и вечерние звонки «где моя еда» прекращаются.",
+      "ask": "Присылай каждый новый заказ с сайта в Telegram-чат кухни и никогда не дважды",
+      "tags": [
+        "telegram-бот",
+        "заказы с сайта",
+        "уведомления кухне",
+        "доставка",
+        "потерянные заказы",
+        "кафе"
+      ]
+    }
+  },
+  {
+    "id": "in-dental-clinic-bookings-google-calendar",
+    "n": 86,
+    "industry": "healthcare",
+    "size": "small",
+    "en": {
+      "title": "Online bookings and the dentists' calendars disagree, so patients collide",
+      "who": "Administrator at a dental clinic with 5 dentists",
+      "problem": "The booking widget on the site and the dentists' Google Calendars are linked by a script that fails silently. Every few weeks two patients arrive for the same chair, and the administrator rebooks one of them on the spot.",
+      "steps": [
+        "Opens an integration task with the checklist: timeouts, retries, the calendar key in the environment, a record of which booking matches which event",
+        "Drafts the sync so each booking creates, moves or cancels exactly one Google Calendar event, and a failed call is retried and reported, not dropped",
+        "Runs it against a test calendar with bookings, moves and cancellations, then leaves it for the clinic's developer to approve"
+      ],
+      "outcome": "A website booking lands in the right dentist's calendar or comes back as an error the administrator sees, and patients stop meeting at the same chair.",
+      "ask": "Keep website bookings in sync with the dentists' Google Calendars and tell me when it fails",
+      "tags": [
+        "google calendar sync",
+        "double booking",
+        "online booking",
+        "dental clinic",
+        "silent failure",
+        "appointments"
+      ]
+    },
+    "ru": {
+      "title": "Запись с сайта и календари врачей расходятся, и пациенты сталкиваются",
+      "who": "Администратор стоматологии на пять врачей",
+      "problem": "Виджет записи на сайте и Google Calendar врачей связывает скрипт, который падает молча. Раз в несколько недель двое пациентов приходят в одно кресло, и администратор на ходу переносит одного из них.",
+      "steps": [
+        "Заводит задачу интеграции с чек-листом: таймауты, повторы, ключ календаря в окружении, запись о том, какой записи соответствует какое событие",
+        "Готовит синхронизацию, где каждая запись создаёт, переносит или отменяет ровно одно событие Google Calendar, а сбой повторяется и попадает в отчёт",
+        "Прогоняет её на тестовом календаре с записями, переносами и отменами и оставляет на одобрение разработчику клиники"
+      ],
+      "outcome": "Запись с сайта появляется в календаре нужного врача или возвращается ошибкой, которую видит администратор, и пациенты больше не сталкиваются у одного кресла.",
+      "ask": "Синхронизируй запись с сайта с Google Calendar врачей и сообщай о сбоях",
+      "tags": [
+        "синхронизация google calendar",
+        "двойная запись",
+        "онлайн-запись",
+        "стоматология",
+        "молчаливый сбой",
+        "приёмы"
+      ]
+    }
+  },
+  {
+    "id": "in-fulfilment-courier-api-shipments",
+    "n": 86,
+    "industry": "logistics",
+    "size": "large",
+    "en": {
+      "title": "Operators create every shipment on the courier's website by hand",
+      "who": "Head of IT at a fulfilment operator with 300 staff",
+      "problem": "Operators retype each client order into a courier service's website to get a tracking number, then paste it back. On peak days packers wait for labels, and typos send parcels to the wrong address.",
+      "steps": [
+        "Opens an integration task for the courier's API: a timeout, retries with a pause, the order number as the idempotency key, the key in the environment",
+        "Drafts the code that creates a shipment from an order, stores the tracking number with the order and maps the courier's statuses to the warehouse's own",
+        "Runs it on test orders in the courier's sandbox, including a slow and a failed answer, and waits for the head of IT to approve it for live orders"
+      ],
+      "outcome": "Labels print as soon as an order is packed, tracking numbers sit in the orders without copying, and operators handle only the shipments the courier rejected.",
+      "ask": "Create shipments in the courier's API from our orders and save the tracking numbers",
+      "tags": [
+        "courier api",
+        "shipping labels",
+        "tracking numbers",
+        "fulfilment",
+        "manual entry",
+        "integration"
+      ]
+    },
+    "ru": {
+      "title": "Операторы руками заводят каждое отправление на сайте курьерской службы",
+      "who": "Руководитель IT фулфилмент-оператора на 300 человек",
+      "problem": "Операторы перепечатывают каждый заказ клиента на сайт курьерской службы, чтобы получить трек-номер, и вставляют его обратно. В пиковые дни упаковщики ждут этикеток, а опечатки отправляют посылки не по адресу.",
+      "steps": [
+        "Заводит задачу интеграции с API курьерской службы: таймаут, повторы с паузой, номер заказа как ключ идемпотентности, ключ API в окружении",
+        "Готовит код, который создаёт отправление из заказа, сохраняет трек-номер в заказе и сопоставляет статусы курьера со статусами склада",
+        "Прогоняет его на тестовых заказах в песочнице курьера, включая медленный и ошибочный ответ, и ждёт одобрения руководителя IT для живых заказов"
+      ],
+      "outcome": "Этикетки печатаются, как только заказ упакован, трек-номера сами лежат в заказах, а операторы разбирают только отправления, которые курьер не принял.",
+      "ask": "Создавай отправления в API курьерской службы по нашим заказам и сохраняй трек-номера",
+      "tags": [
+        "api курьерской службы",
+        "этикетки",
+        "трек-номера",
+        "фулфилмент",
+        "ручной ввод",
+        "интеграция"
+      ]
+    }
+  },
+  {
+    "id": "in-analytics-saas-cancellations-to-slack",
+    "n": 86,
+    "industry": "saas",
+    "size": "mid",
+    "en": {
+      "title": "We learn a customer cancelled only when the monthly report comes out",
+      "who": "Head of customer success at a 60-person analytics SaaS",
+      "problem": "Cancellations and failed renewals live in Stripe, and the team sees them in a monthly export. By then the customer has moved on, and nobody had the chance to call while the reason was fresh.",
+      "steps": [
+        "Opens an integration task: subscription cancellations and failed renewals from Stripe to a Slack channel, with retries and the key in the environment",
+        "Drafts the code that matches the Stripe customer to the account in the CRM and posts the plan, the account owner and the reason, once per event",
+        "Replays last month's events from Stripe's test mode into a test channel and waits for the head of customer success to approve the message"
+      ],
+      "outcome": "The account owner sees a cancellation in Slack the same day, with the reason and the plan, and calls while the customer still remembers why.",
+      "ask": "Post Stripe cancellations and failed renewals to our customer success Slack channel",
+      "tags": [
+        "churn",
+        "cancellations",
+        "stripe",
+        "slack alerts",
+        "customer success",
+        "failed payments"
+      ]
+    },
+    "ru": {
+      "title": "О том, что клиент ушёл, узнаём только из месячного отчёта",
+      "who": "Руководитель отдела успеха клиентов в SaaS для аналитики, 60 человек",
+      "problem": "Отмены подписок и неудачные продления лежат в Stripe, а команда видит их в выгрузке раз в месяц. К этому времени клиент уже ушёл к другим, и позвонить, пока причина свежая, никто не успел.",
+      "steps": [
+        "Заводит задачу интеграции: отмены подписок и неудачные продления из Stripe в канал Slack, с повторами и ключом в окружении",
+        "Готовит код, который сопоставляет клиента Stripe с аккаунтом в CRM и один раз на событие публикует тариф, ответственного и причину отмены",
+        "Проигрывает события прошлого месяца из тестового режима Stripe в тестовый канал и ждёт, пока руководитель одобрит вид сообщения"
+      ],
+      "outcome": "Ответственный видит отмену в Slack в тот же день, с причиной и тарифом, и звонит, пока клиент ещё помнит, почему уходит.",
+      "ask": "Присылай отмены подписок и неудачные продления из Stripe в наш канал Slack",
+      "tags": [
+        "отток",
+        "отмена подписки",
+        "stripe",
+        "уведомления в slack",
+        "успех клиентов",
+        "неудачные платежи"
+      ]
+    }
+  },
+  {
+    "id": "in-it-recruiters-job-site-candidates-dedupe",
+    "n": 86,
+    "industry": "recruiting",
+    "size": "small",
+    "en": {
+      "title": "The same candidate lands in our base three times from different job sites",
+      "who": "Founder of a 7-person IT recruiting agency",
+      "problem": "Responses from two job sites and the careers page are imported separately, so one person appears several times with different CVs. Last week two recruiters called the same candidate about the same vacancy, and the candidate posted about it.",
+      "steps": [
+        "Opens an integration task for the job sites' APIs: timeouts, retries, keys in the environment, the source's own ID saved with every candidate",
+        "Drafts the matching rules: the same email or phone means the same person, new CVs join the existing card, unclear pairs go to a recruiter as a list",
+        "Runs the import on last month's responses, shows the merged cards and the unclear pairs, and waits for the founder's approval"
+      ],
+      "outcome": "Each candidate has one card with every CV and response attached, and recruiters see who has already called before they pick up the phone.",
+      "ask": "Import responses from both job sites into one card per candidate, without duplicates",
+      "tags": [
+        "duplicate candidates",
+        "job sites",
+        "candidate import",
+        "ats",
+        "recruiting agency",
+        "record matching"
+      ]
+    },
+    "ru": {
+      "title": "Один и тот же кандидат попадает к нам в базу трижды с разных сайтов",
+      "who": "Основатель IT-рекрутингового агентства на 7 человек",
+      "problem": "Отклики с двух сайтов вакансий и со страницы карьеры загружаются отдельно, и один человек оказывается в базе несколько раз с разными резюме. На прошлой неделе двое рекрутеров позвонили одному кандидату по одной вакансии, и он написал об этом пост.",
+      "steps": [
+        "Заводит задачу интеграции с API сайтов вакансий: таймауты, повторы, ключи в окружении, у каждого кандидата сохраняется номер из источника",
+        "Готовит правила сопоставления: одинаковые почта или телефон — один человек, новое резюме добавляется в карточку, спорные пары уходят рекрутеру",
+        "Прогоняет загрузку на откликах прошлого месяца, показывает объединённые карточки и спорные пары и ждёт одобрения основателя"
+      ],
+      "outcome": "У каждого кандидата одна карточка со всеми резюме и откликами, и рекрутер видит, кто ему уже звонил, ещё до того, как снять трубку.",
+      "ask": "Загружай отклики с обоих сайтов вакансий в одну карточку на кандидата, без дублей",
+      "tags": [
+        "дубли кандидатов",
+        "сайты вакансий",
+        "загрузка откликов",
+        "база кандидатов",
+        "кадровое агентство",
+        "сопоставление записей"
+      ]
+    }
+  },
+  {
+    "id": "in-coding-school-payment-opens-course",
+    "n": 86,
+    "industry": "education",
+    "size": "mid",
+    "en": {
+      "title": "Students pay and then wait for course access someone grants by hand",
+      "who": "Operations manager at an online coding school with 45 staff",
+      "problem": "After a Stripe payment, a manager checks the list and opens access on the learning platform by hand. At night and on weekends students wait and write angry emails, and some ask for a refund before their first lesson.",
+      "steps": [
+        "Opens an integration task: paid Stripe payments open access through the learning platform's API, with retries and keys in the environment",
+        "Drafts the code with the payment ID as the idempotency key, matching the payer's email to a student account and creating one if there is none",
+        "Runs it on test payments, including a refund that should close access, and waits for the operations manager's approval before going live"
+      ],
+      "outcome": "A student who pays at night starts the first lesson right away, and the manager deals only with payments the code couldn't match to an account.",
+      "ask": "Open course access as soon as a Stripe payment goes through, and close it on a refund",
+      "tags": [
+        "course access",
+        "stripe payments",
+        "manual access",
+        "lms integration",
+        "refunds",
+        "online school"
+      ]
+    },
+    "ru": {
+      "title": "Ученики платят и ждут, пока кто-то вручную откроет им курс",
+      "who": "Операционный менеджер онлайн-школы программирования на 45 человек",
+      "problem": "После оплаты в Stripe менеджер сверяет список и вручную открывает доступ на учебной платформе. Ночью и в выходные ученики ждут, пишут гневные письма, а кто-то просит вернуть деньги ещё до первого урока.",
+      "steps": [
+        "Заводит задачу интеграции: оплаченные платежи Stripe открывают доступ через API учебной платформы, с повторами и ключами в окружении",
+        "Готовит код, где номер платежа — ключ идемпотентности, почта плательщика сопоставляется с учётной записью ученика, а если её нет, она создаётся",
+        "Прогоняет на тестовых платежах, включая возврат, который должен закрыть доступ, и ждёт одобрения операционного менеджера перед запуском"
+      ],
+      "outcome": "Ученик, оплативший ночью, сразу начинает первый урок, а менеджер разбирает только платежи, которые код не смог сопоставить с учётной записью.",
+      "ask": "Открывай доступ к курсу сразу после оплаты в Stripe и закрывай при возврате",
+      "tags": [
+        "доступ к курсу",
+        "оплата stripe",
+        "ручная выдача доступа",
+        "интеграция с lms",
+        "возвраты",
+        "онлайн-школа"
+      ]
+    }
+  },
+  {
+    "id": "in-paint-maker-dealer-sheets-to-accounting",
+    "n": 86,
+    "industry": "manufacturing",
+    "size": "mid",
+    "en": {
+      "title": "Dealers send orders in Google Sheets, and we retype them into accounting",
+      "who": "Sales operations lead at a 160-person paint manufacturer",
+      "problem": "Each dealer fills in a shared Google Sheet with orders, and two managers retype the rows into the accounting system to issue invoices. An edited row or a re-sent sheet creates a second invoice, and dealers dispute it.",
+      "steps": [
+        "Opens an integration task: new rows from dealers' Google Sheets to the accounting system's API, with timeouts, retries and keys in the environment",
+        "Drafts the code that matches products by article and dealers by tax ID, uses sheet and row as the idempotency key and flags edited rows",
+        "Runs it on last week's sheets against the test database, lists rows that didn't match and waits for the lead's approval before invoices go out"
+      ],
+      "outcome": "Invoices appear in accounting straight from the dealers' rows, edited rows reach a manager as questions, and dealers stop disputing double invoices.",
+      "ask": "Move new dealer order rows from Google Sheets into our accounting system as invoices",
+      "tags": [
+        "google sheets",
+        "dealer orders",
+        "invoices",
+        "manual entry",
+        "duplicate invoices",
+        "accounting integration"
+      ]
+    },
+    "ru": {
+      "title": "Дилеры присылают заказы в Google Sheets, а мы перебиваем их в учёт",
+      "who": "Руководитель отдела продаж на заводе красок, 160 человек",
+      "problem": "Каждый дилер заполняет общую таблицу Google Sheets с заказами, а два менеджера перебивают строки в учётную систему, чтобы выставить счета. Изменённая строка или повторно присланная таблица порождает второй счёт, и дилеры его оспаривают.",
+      "steps": [
+        "Заводит задачу интеграции: новые строки из таблиц дилеров в API учётной системы, с таймаутами, повторами и ключами в окружении",
+        "Готовит код, который сопоставляет товары по артикулу, дилеров по ИНН, берёт таблицу и строку как ключ идемпотентности и помечает изменённые строки",
+        "Прогоняет на таблицах прошлой недели против тестовой базы, выводит строки без пары и ждёт одобрения руководителя до выставления счетов"
+      ],
+      "outcome": "Счета появляются в учёте прямо из строк дилеров, изменённые строки приходят менеджеру вопросами, и дилеры больше не оспаривают двойные счета.",
+      "ask": "Переноси новые строки заказов дилеров из Google Sheets в учётную систему как счета",
+      "tags": [
+        "google sheets",
+        "заказы дилеров",
+        "счета",
+        "ручной ввод",
+        "двойные счета",
+        "интеграция с учётом"
+      ]
+    }
+  },
+  {
+    "id": "in-accounting-firm-bank-statement-matching",
+    "n": 86,
+    "industry": "finance",
+    "size": "small",
+    "en": {
+      "title": "Each morning the bank statement gets matched to invoices by hand",
+      "who": "Head of a 10-person outsourced accounting firm",
+      "problem": "For each client, an accountant downloads yesterday's bank statement and matches incoming payments to open invoices by amount and purpose. Partial payments and payments covering several invoices take up most of the morning.",
+      "steps": [
+        "Opens an integration task for the bank's API: a timeout, retries, keys in the environment, one client at a time",
+        "Drafts the matching: by invoice number in the payment purpose, then by amount and the payer's tax ID; partial and combined payments go to a review list",
+        "Runs it on last month's statements with known matches and waits for the head's approval; nothing is posted to the books without an accountant's check"
+      ],
+      "outcome": "Accountants start the morning with payments already matched to invoices and spend their time on the review list, not on the whole statement.",
+      "ask": "Fetch yesterday's bank statement and match incoming payments to open invoices",
+      "tags": [
+        "bank statement",
+        "payment matching",
+        "reconciliation",
+        "bank api",
+        "open invoices",
+        "outsourced accounting"
+      ]
+    },
+    "ru": {
+      "title": "Каждое утро выписку из банка сопоставляют со счетами вручную",
+      "who": "Руководитель бухгалтерской аутсорсинговой фирмы на 10 человек",
+      "problem": "По каждому клиенту бухгалтер скачивает вчерашнюю выписку и сопоставляет поступления с открытыми счетами по сумме и назначению платежа. Частичные оплаты и платежи сразу за несколько счетов съедают почти всё утро.",
+      "steps": [
+        "Заводит задачу интеграции с API банка: таймаут, повторы, ключи в окружении, клиенты по одному",
+        "Готовит сопоставление: по номеру счёта в назначении платежа, потом по сумме и ИНН плательщика, а частичные и сборные платежи уходят на проверку",
+        "Прогоняет на выписках прошлого месяца с известными соответствиями и ждёт одобрения руководителя, а в учёт ничего не проводится без бухгалтера"
+      ],
+      "outcome": "Бухгалтер начинает утро с уже сопоставленными платежами и тратит время на список спорных, а не на всю выписку.",
+      "ask": "Забери вчерашнюю выписку из банка и сопоставь поступления с открытыми счетами",
+      "tags": [
+        "банковская выписка",
+        "разнесение платежей",
+        "сверка",
+        "api банка",
+        "открытые счета",
+        "бухгалтерский аутсорсинг"
+      ]
+    }
+  }
+]

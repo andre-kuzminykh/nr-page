@@ -1,0 +1,202 @@
+[
+  {
+    "n": 51,
+    "symbol": "Fq",
+    "en": {
+      "name": "FAQ Answers",
+      "line": "Answers common questions from your published articles, and names the article it used.",
+      "about": "It answers only from the help articles you publish, and keeps every version of them. A customer asks in their own words; it finds the matching article, answers from it and names it. When no article covers the question, it says so and offers a person.",
+      "how": ["Publish your help articles: delivery, returns, prices", "It matches each question to an article, however it is worded", "The customer gets an answer with its source, or a person"],
+      "asks": ["How would you answer: can I change my delivery address?", "Which questions this week had no article to answer them?", "Update the returns article: we now accept returns for 30 days"],
+      "tools": ["Website chat widget", "Email", "Telegram", "WhatsApp"]
+    },
+    "ru": {
+      "name": "Ответы на частые вопросы",
+      "line": "Отвечает на частые вопросы по вашим статьям и называет статью, из которой взят ответ.",
+      "about": "Отвечает только по статьям справки, которые вы опубликовали, и хранит все их версии. Клиент спрашивает своими словами — он находит подходящую статью, отвечает по ней и называет её. Если статьи на этот вопрос нет, так и говорит и предлагает позвать человека.",
+      "how": ["Опубликуйте статьи справки: доставка, возврат, цены", "Он подбирает статью к вопросу, как бы его ни сформулировали", "Клиент получает ответ со ссылкой на статью или живого человека"],
+      "asks": ["Как ты ответишь на вопрос «можно поменять адрес доставки»?", "На какие вопросы за неделю не нашлось статьи?", "Обнови статью о возврате: теперь принимаем возврат 30 дней"],
+      "tools": ["Чат на сайте", "Почта", "Telegram", "WhatsApp"]
+    }
+  },
+  {
+    "n": 52,
+    "symbol": "Em",
+    "en": {
+      "name": "Email Support",
+      "line": "Answers support email in the same thread, from your articles and the customer's history.",
+      "about": "Your support mailbox forwards mail to it, and every thread becomes a ticket with its full history. It drafts replies from your articles and earlier letters, and you choose which ones go out without review. If a reply fails to send, the outbox says why.",
+      "how": ["Forward your support mailbox to it", "Each thread becomes a ticket with all earlier letters", "It drafts the reply, follows up on silence and reports failed sends"],
+      "asks": ["Which emails from yesterday still have no reply?", "Draft a reply to this customer about the delayed refund", "Why didn't my reply about order 4471 go out?"],
+      "tools": ["Gmail", "Email"]
+    },
+    "ru": {
+      "name": "Поддержка по почте",
+      "line": "Отвечает на письма в поддержку в той же цепочке — по статьям и истории клиента.",
+      "about": "Ящик поддержки пересылает ему письма, и каждая цепочка становится обращением со всей историей. Ответ он готовит по вашим статьям и прошлым письмам клиента, а вы решаете, какие ответы уходят без проверки. Если письмо не ушло, в «Исходящих» написано почему.",
+      "how": ["Настройте пересылку с ящика поддержки", "Каждая цепочка становится обращением со всеми прошлыми письмами", "Он готовит ответ, напоминает молчащим и сообщает, если письмо не ушло"],
+      "asks": ["Какие письма со вчерашнего дня остались без ответа?", "Подготовь ответ этому клиенту про задержку возврата", "Почему не ушёл мой ответ по заказу 4471?"],
+      "tools": ["Gmail", "Почта"]
+    }
+  },
+  {
+    "n": 53,
+    "symbol": "Ws",
+    "en": {
+      "name": "Web Support",
+      "line": "A chat on your website that answers from your articles and brings in a person on request.",
+      "about": "Add the chat to your site with one tag and set its colours, side and position. Visitors get answers from your published articles, marked as AI, and can ask for a person at any moment; the operator replies in the same chat. When nobody is online, the visitor leaves an email for the answer.",
+      "how": ["Paste one tag into your site and pick the look", "Visitors ask and get answers from your articles", "A person takes over in the same chat, or answers by email later"],
+      "asks": ["Show today's site chats still waiting for a person", "Which chat questions had no article behind the answer?", "Move the chat to the left so it doesn't cover the cart button"],
+      "tools": ["Website chat widget", "Email"]
+    },
+    "ru": {
+      "name": "Поддержка на сайте",
+      "line": "Чат на сайте отвечает по вашим статьям и зовёт человека, когда посетитель просит.",
+      "about": "Чат ставится на сайт одним тегом, цвет, сторону и отступ вы выбираете сами. Посетитель получает ответы по опубликованным статьям с пометкой ИИ и в любой момент может позвать человека — оператор ответит в том же чате. Если никого нет на месте, посетитель оставляет почту для ответа.",
+      "how": ["Вставьте на сайт один тег и выберите вид чата", "Посетители спрашивают и получают ответ по вашим статьям", "Человек подключается в том же чате или отвечает позже на почту"],
+      "asks": ["Покажи чаты с сайта, которые сегодня ждут человека", "На какие вопросы в чате не нашлось статьи?", "Перенеси чат влево, чтобы он не закрывал кнопку корзины"],
+      "tools": ["Чат на сайте", "Почта"]
+    }
+  },
+  {
+    "n": 54,
+    "symbol": "Mg",
+    "en": {
+      "name": "Messenger Support",
+      "line": "Answers customers in Telegram and WhatsApp, and keeps every chat as a ticket.",
+      "about": "Connect your Telegram bot and WhatsApp number. Each chat becomes a ticket in the same queue as email and the website, so the history doesn't live on one manager's phone. It answers from your articles and hands the chat to a person when the question needs one.",
+      "how": ["Connect your Telegram bot or WhatsApp number", "Each chat becomes a ticket in the shared queue", "It answers from your articles or passes the chat to a person"],
+      "asks": ["Which Telegram chats have waited over an hour for a reply?", "What do people ask about most in WhatsApp?", "Hand this chat to the manager on shift"],
+      "tools": ["Telegram", "WhatsApp"]
+    },
+    "ru": {
+      "name": "Поддержка в мессенджерах",
+      "line": "Отвечает клиентам в Telegram и WhatsApp и сохраняет каждый чат как обращение.",
+      "about": "Подключите бота в Telegram и номер WhatsApp. Каждый чат становится обращением в общей очереди рядом с почтой и сайтом, и переписка не остаётся в телефоне одного менеджера. Он отвечает по вашим статьям и передаёт чат человеку, когда вопрос того требует.",
+      "how": ["Подключите бота в Telegram или номер WhatsApp", "Каждый чат становится обращением в общей очереди", "Он отвечает по статьям или передаёт чат человеку"],
+      "asks": ["Какие чаты в Telegram ждут ответа больше часа?", "О чём чаще всего спрашивают в WhatsApp?", "Передай этот чат менеджеру на смене"],
+      "tools": ["Telegram", "WhatsApp"]
+    }
+  },
+  {
+    "n": 55,
+    "symbol": "Tk",
+    "en": {
+      "name": "Ticket Management",
+      "line": "Every request from every channel in one queue, with an owner, a status and a deadline.",
+      "about": "Email, the website chat and messengers land in one queue. Each ticket has an owner, a priority, a status and clocks for first reply and resolution; a breach is flagged, and the clock pauses while you wait for the customer. Duplicates merge, notes stay internal, and the history shows who did what.",
+      "how": ["Requests from every channel arrive in one queue", "Each gets an owner, a priority and reply deadlines", "It flags breaches, merges duplicates and keeps the history"],
+      "asks": ["Which tickets will miss their reply deadline today?", "Show urgent tickets nobody has picked up", "Merge this customer's three tickets about one order"],
+      "tools": ["Email", "Website chat widget", "Telegram", "WhatsApp"]
+    },
+    "ru": {
+      "name": "Управление обращениями",
+      "line": "Все обращения со всех каналов в одной очереди — с ответственным, статусом и сроком.",
+      "about": "Почта, чат на сайте и мессенджеры попадают в одну очередь. У обращения есть ответственный, приоритет, статус и сроки первого ответа и решения; просрочка видна сразу, а пока ждёте ответа клиента, срок стоит. Дубли объединяются, заметки остаются внутренними, в истории видно, кто что сделал.",
+      "how": ["Обращения со всех каналов попадают в одну очередь", "У каждого есть ответственный, приоритет и сроки ответа", "Он отмечает просрочки, объединяет дубли и хранит историю"],
+      "asks": ["Какие обращения сегодня выйдут за срок ответа?", "Покажи срочные обращения, которые никто не взял", "Объедини три обращения этого клиента по одному заказу"],
+      "tools": ["Почта", "Чат на сайте", "Telegram", "WhatsApp"]
+    }
+  },
+  {
+    "n": 56,
+    "symbol": "Cf",
+    "en": {
+      "name": "Classification",
+      "line": "Gives each new request a topic, priority, language and tone before anyone opens it.",
+      "about": "Each new ticket gets a topic from your list, a priority, the language and the customer's tone, marked as set by AI. An agent can correct any label, and the AI never overwrites a person's choice. Queues, escalation rules and reports then work from these labels.",
+      "how": ["Set your list of topics", "Each new request gets a topic, priority, language and tone", "Agents correct a label once, and it stays corrected"],
+      "asks": ["Show today's angry tickets about payments", "Which requests came in English this week?", "Why was this ticket marked urgent?"],
+      "tools": ["Email", "Website chat widget", "Telegram", "WhatsApp"]
+    },
+    "ru": {
+      "name": "Классификация обращений",
+      "line": "Ставит каждому новому обращению тему, приоритет, язык и тон — ещё до того, как его откроют.",
+      "about": "Каждое новое обращение получает тему из вашего списка, приоритет, язык и тон клиента с пометкой, что это сделал ИИ. Оператор может поправить любую метку, и ИИ его решение не перезапишет. По этим меткам дальше работают очереди, правила передачи и отчёты.",
+      "how": ["Задайте свой список тем", "Каждое новое обращение получает тему, приоритет, язык и тон", "Оператор правит метку один раз, и она так и остаётся"],
+      "asks": ["Покажи сегодняшние злые обращения про оплату", "Какие обращения на этой неделе пришли на английском?", "Почему это обращение отмечено как срочное?"],
+      "tools": ["Почта", "Чат на сайте", "Telegram", "WhatsApp"]
+    }
+  },
+  {
+    "n": 57,
+    "symbol": "Bg",
+    "en": {
+      "name": "Bug Reporting",
+      "line": "Turns a customer's complaint into a bug report your developers can reproduce.",
+      "about": "From a ticket it drafts a bug report: steps, expected and actual result, the customer's device and version. A person edits and accepts it, and it goes to the task tracker. Later complaints about the same bug are linked to it, so developers see how many customers it hits.",
+      "how": ["Open a ticket where a customer describes a problem", "It drafts the steps, expected and actual result, and the environment", "You accept it, and it goes to the tracker with linked tickets"],
+      "asks": ["Write a bug report from this ticket", "Which tickets are about the same checkout error?", "Which bugs have the most customer complaints?"],
+      "tools": ["Task tracker", "GitHub", "Email", "Website chat widget"]
+    },
+    "ru": {
+      "name": "Баг-репорты",
+      "line": "Превращает жалобу клиента в баг-репорт, который разработчик сможет воспроизвести.",
+      "about": "По обращению он готовит черновик баг-репорта: шаги, что ожидалось, что получилось, устройство и версия у клиента. Человек правит и принимает его, и репорт уходит в трекер задач. Новые жалобы на ту же ошибку привязываются к нему, и разработчики видят, скольких клиентов она задела.",
+      "how": ["Откройте обращение, где клиент описывает проблему", "Он пишет шаги, ожидаемый и фактический результат, окружение", "Вы принимаете репорт, и он уходит в трекер вместе с обращениями"],
+      "asks": ["Сделай баг-репорт из этого обращения", "Какие обращения про одну и ту же ошибку при оплате?", "На какие баги больше всего жалоб?"],
+      "tools": ["Трекер задач", "GitHub", "Почта", "Чат на сайте"]
+    }
+  },
+  {
+    "n": 58,
+    "symbol": "Fr",
+    "en": {
+      "name": "Feature Request",
+      "line": "Records what customers ask you to add, who asked and what they need it for.",
+      "about": "When a customer asks for something you don't offer yet, it drafts a request with their words, their plan or order history and the job they're trying to get done. A person accepts it. Later requests for the same thing become votes, so the list shows what is asked for most, and by whom.",
+      "how": ["It spots a request for something you don't offer yet", "It drafts the request with the customer's words and context", "Repeat requests add votes, and the list sorts by them"],
+      "asks": ["What did customers ask us to add most this quarter?", "Who asked for a dark theme, and on which plans?", "Add this ticket as a vote for calendar sync"],
+      "tools": ["Task tracker", "Email", "Website chat widget", "Telegram"]
+    },
+    "ru": {
+      "name": "Запросы на доработку",
+      "line": "Записывает, что клиенты просят добавить, кто просил и зачем им это нужно.",
+      "about": "Когда клиент просит то, чего у вас пока нет, он готовит запрос: слова клиента, его тариф или историю заказов и задачу, которую тот хочет решить. Человек принимает запрос. Следующие просьбы о том же становятся голосами, и в списке видно, чего просят чаще всего и кто именно.",
+      "how": ["Он замечает просьбу о том, чего у вас пока нет", "Готовит запрос со словами клиента и контекстом", "Повторные просьбы добавляют голоса, список сортируется по ним"],
+      "asks": ["Что клиенты чаще всего просили добавить в этом квартале?", "Кто просил тёмную тему и на каких тарифах?", "Добавь это обращение голосом к синхронизации с календарём"],
+      "tools": ["Трекер задач", "Почта", "Чат на сайте", "Telegram"]
+    }
+  },
+  {
+    "n": 59,
+    "symbol": "Sl",
+    "en": {
+      "name": "Second-Line Escalation",
+      "line": "Hands hard cases to the right specialist with a summary, so the customer isn't asked twice.",
+      "about": "You set the rules: a topic, a priority, a missed deadline or a customer asking for a person. A matching ticket moves to the second-line queue once, with a short summary of what was already tried. The first line keeps seeing its status, and the specialist can send it back with a note.",
+      "how": ["Set when a case goes to the second line", "It moves the ticket with a summary of what was already tried", "The first line sees the status until it returns or closes"],
+      "asks": ["Send this ticket to the engineers with a summary", "Which escalated tickets have waited since yesterday?", "Send every complaint that mentions court to the owner"],
+      "tools": ["Email", "Slack", "Telegram", "Task tracker"]
+    },
+    "ru": {
+      "name": "Эскалация на вторую линию",
+      "line": "Передаёт сложный случай нужному специалисту со сводкой — клиенту не придётся повторять.",
+      "about": "Правила задаёте вы: тема, приоритет, просроченный ответ или просьба клиента позвать человека. Подходящее обращение один раз уходит в очередь второй линии с короткой сводкой того, что уже пробовали. Первая линия видит его статус, а специалист может вернуть обращение с пояснением.",
+      "how": ["Задайте, когда обращение уходит на вторую линию", "Он передаёт обращение со сводкой того, что уже пробовали", "Первая линия видит статус, пока случай не вернут или не закроют"],
+      "asks": ["Передай это обращение инженерам со сводкой", "Какие обращения на второй линии ждут со вчерашнего дня?", "Жалобы, где клиент грозит судом, передавай владельцу"],
+      "tools": ["Почта", "Slack", "Telegram", "Трекер задач"]
+    }
+  },
+  {
+    "n": 60,
+    "symbol": "Sp",
+    "en": {
+      "name": "Support Analysis",
+      "line": "Shows what customers ask about, how fast you answer and where deadlines slip.",
+      "about": "It counts tickets by channel, topic and day, the typical time to first reply and to resolution, missed deadlines and the share of questions your articles closed without a person. Every number is counted from the tickets themselves, and any period exports to CSV.",
+      "how": ["Pick a period", "It counts volume, reply times, missed deadlines and top topics", "Read the report, or export the period to CSV for your own table"],
+      "asks": ["What did customers ask about most in November?", "Where did we miss reply deadlines last week?", "How many questions did our articles close without an agent?"],
+      "tools": ["Google Sheets", "Email", "Website chat widget", "Telegram", "WhatsApp"]
+    },
+    "ru": {
+      "name": "Аналитика поддержки",
+      "line": "Показывает, о чём спрашивают клиенты, как быстро вы отвечаете и где срываются сроки.",
+      "about": "Он считает обращения по каналам, темам и дням, обычное время до первого ответа и до решения, просрочки и долю вопросов, которые закрыли статьи без человека. Все числа посчитаны по самим обращениям, любой период выгружается в CSV.",
+      "how": ["Выберите период", "Он считает объём, время ответа, просрочки и главные темы", "Смотрите отчёт или выгрузите период в CSV для своей таблицы"],
+      "asks": ["О чём клиенты спрашивали чаще всего в ноябре?", "Где на прошлой неделе мы не уложились в срок ответа?", "Сколько вопросов закрыли статьи без оператора?"],
+      "tools": ["Google Sheets", "Почта", "Чат на сайте", "Telegram", "WhatsApp"]
+    }
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "n": 61,
+    "symbol": "Dr",
+    "en": {
+      "name": "Deep Research",
+      "line": "Researches a question in rounds: each finding with its source, each gap listed.",
+      "about": "Ask about a market, a rule, a supplier or a technology. It searches public sources and your Google Drive in several rounds, keeps the passage behind every finding and lists what it could not confirm. You decide what to trust and what to check by phone.",
+      "how": ["Write the question and what the answer is for", "It searches in rounds and keeps the passage behind each fact", "You get findings with links and a list of open gaps"],
+      "asks": ["What permits do we need to open a second café?", "Who else delivers lunches to offices in our district?", "What do buyers dislike in reviews of products like ours?"],
+      "tools": ["Google Drive", "Google Docs", "External APIs"]
+    },
+    "ru": {
+      "name": "Глубокое исследование",
+      "line": "Исследует вопрос в несколько раундов: у каждого вывода источник, пробелы названы.",
+      "about": "Спросите про рынок, закон, поставщика или технологию. Он ищет в открытых источниках и вашем Google Drive в несколько раундов, сохраняет фрагмент, на котором держится каждый вывод, и отдельно пишет, что подтвердить не удалось. Чему верить и что перепроверить звонком, решаете вы.",
+      "how": ["Напишите вопрос и для чего нужен ответ", "Он ищет в несколько раундов и сохраняет источник каждого факта", "Вы получаете выводы со ссылками и список того, что не найдено"],
+      "asks": ["Какие разрешения нужны, чтобы открыть вторую кофейню?", "Кто ещё возит обеды в офисы в нашем районе?", "За что покупатели ругают похожие товары в отзывах?"],
+      "tools": ["Google Drive", "Google Docs", "External APIs"]
+    }
+  },
+  {
+    "n": 62,
+    "symbol": "Ba",
+    "en": {
+      "name": "Business Analysis",
+      "line": "Maps how the work is done today, who it touches and what has to change.",
+      "about": "It reads your process notes, chats and meeting transcripts, checks the steps with you and draws the process as it runs today. Then it marks where work waits, repeats or gets lost, and writes the change as needs and requirements. You choose which changes go ahead.",
+      "how": ["Describe the process or share the documents and chats about it", "It draws today's process and marks delays, repeats and handoffs", "You get the change written as requirements to approve"],
+      "asks": ["Why does an order take four days from payment to shipping?", "Map how a new client gets onboarded today", "Who touches an invoice before it is paid?"],
+      "tools": ["Google Docs", "Google Drive", "Google Meet", "Slack", "Telegram"]
+    },
+    "ru": {
+      "name": "Бизнес-анализ",
+      "line": "Показывает, как работа идёт сейчас, кого она касается и что нужно изменить.",
+      "about": "Читает регламенты, переписку и расшифровки встреч, уточняет шаги у вас и рисует процесс таким, какой он есть. Отмечает, где работа ждёт, делается дважды или теряется, и записывает нужные изменения как потребности и требования. Какие изменения запускать, решаете вы.",
+      "how": ["Опишите процесс или дайте документы и чаты о нём", "Он рисует текущий процесс и отмечает простои, повторы и передачи", "Вы получаете изменения в виде требований на согласование"],
+      "asks": ["Почему заказ идёт от оплаты до отгрузки четыре дня?", "Опиши, как сейчас подключаем нового клиента", "Через чьи руки проходит счёт до оплаты?"],
+      "tools": ["Google Docs", "Google Drive", "Google Meet", "Slack", "Telegram"]
+    }
+  },
+  {
+    "n": 63,
+    "symbol": "Prd",
+    "en": {
+      "name": "PRD",
+      "line": "Turns a list of wishes into user stories with acceptance criteria and flows.",
+      "about": "Paste the wishes as they came — from clients, sales or your own notes. It writes user stories with acceptance criteria and draws the flow for each one, marked as an AI draft. You edit, send it back with a comment, and accept only what you agree with.",
+      "how": ["Paste the wishes from clients, sales or your notes", "It writes stories with acceptance criteria and a flow for each", "You edit or send back with a comment, then accept"],
+      "asks": ["Turn these client requests into user stories", "Write acceptance criteria for online booking", "Draw the flow for a refund in the app"],
+      "tools": ["Google Docs", "Google Drive", "Task tracker"]
+    },
+    "ru": {
+      "name": "PRD",
+      "line": "Превращает список хотелок в пользовательские истории с критериями приёмки и схемами.",
+      "about": "Вставьте пожелания как есть — от клиентов, продаж или из своих заметок. Он пишет пользовательские истории с критериями приёмки и рисует путь пользователя для каждой, с пометкой «черновик ИИ». Вы правите, возвращаете на пересборку с замечанием и принимаете только то, с чем согласны.",
+      "how": ["Вставьте пожелания клиентов, продаж или свои заметки", "Он пишет истории с критериями приёмки и схему для каждой", "Вы правите или возвращаете с замечанием, потом принимаете"],
+      "asks": ["Сделай пользовательские истории из этих запросов клиентов", "Напиши критерии приёмки для онлайн-записи", "Нарисуй путь возврата денег в приложении"],
+      "tools": ["Google Docs", "Google Drive", "Task tracker"]
+    }
+  },
+  {
+    "n": 64,
+    "symbol": "Brd",
+    "en": {
+      "name": "BRD",
+      "line": "Writes business requirements with IDs, use cases step by step and a trace to goals.",
+      "about": "From your goals and processes it writes use cases in Given–When–Then steps and the requirements under each — functional and non-functional, linked to your list of constraints. A requirement gets its ID when you accept it, so a contractor quotes and builds against the same text.",
+      "how": ["Name the goal and the process that has to change", "It writes use cases in Given–When–Then steps and their requirements", "You accept, and each requirement gets an ID traced to its goal"],
+      "asks": ["Write business requirements for a loyalty programme", "What must the new booking system do for front desk staff?", "List the requirements for paying invoices by card"],
+      "tools": ["Google Docs", "Google Drive", "Google Sheets"]
+    },
+    "ru": {
+      "name": "BRD",
+      "line": "Пишет бизнес-требования с номерами, сценарии по шагам и связь каждого с целью.",
+      "about": "По вашим целям и процессам пишет сценарии использования с шагами «Дано — Когда — Тогда» и требования к каждому — функциональные и нефункциональные, со ссылками на ваш список ограничений. Номер требование получает, когда вы его принимаете, и подрядчик считает и делает по тому же тексту.",
+      "how": ["Назовите цель и процесс, который нужно изменить", "Он пишет сценарии по шагам «Дано — Когда — Тогда» и требования к ним", "Вы принимаете, и у требования появляется номер и связь с целью"],
+      "asks": ["Напиши бизнес-требования к программе лояльности", "Что новая система записи должна уметь для администратора?", "Перечисли требования к оплате счёта картой"],
+      "tools": ["Google Docs", "Google Drive", "Google Sheets"]
+    }
+  },
+  {
+    "n": 65,
+    "symbol": "Trd",
+    "en": {
+      "name": "TRD",
+      "line": "Drafts the architecture — servers, services, data model and data flows — for review.",
+      "about": "From the accepted requirements it drafts servers, containers and services — AI services with their prompts too — the external systems, the data model, the data flows and the logic of each service. A person unticks what is not needed, renames and accepts; nothing is created twice.",
+      "how": ["Pick the accepted requirements to build on", "It drafts services, external systems, the data model and data flows", "You untick, rename and accept what goes into the plan"],
+      "asks": ["What services does the client portal need?", "Draw the data model for orders and returns", "Which external systems does the new checkout touch?"],
+      "tools": ["Google Docs", "Google Drive", "GitHub", "Databases"]
+    },
+    "ru": {
+      "name": "TRD",
+      "line": "Готовит черновик архитектуры: серверы, сервисы, модель данных и потоки — на проверку.",
+      "about": "По принятым требованиям набрасывает серверы, контейнеры и сервисы — в том числе ИИ-сервисы с их промтами, — внешние системы, модель данных, потоки данных и логику каждого сервиса. Человек снимает лишние галочки, правит названия и принимает; дублей не появляется.",
+      "how": ["Выберите принятые требования, от которых строить", "Он набрасывает сервисы, внешние системы, модель и потоки данных", "Вы снимаете лишнее, правите названия и принимаете"],
+      "asks": ["Какие сервисы нужны для личного кабинета клиента?", "Нарисуй модель данных для заказов и возвратов", "Какие внешние системы затронет новая оплата?"],
+      "tools": ["Google Docs", "Google Drive", "GitHub", "Databases"]
+    }
+  },
+  {
+    "n": 66,
+    "symbol": "Bk",
+    "en": {
+      "name": "Backlog Refinement",
+      "line": "Cuts accepted requirements into tasks with statuses, ready for your task tracker.",
+      "about": "It takes the accepted requirements and stories, cuts them into tasks small enough to test, keeps the link from each task to its requirement and shows what is still unclear. You set priorities and statuses, then export the backlog as Markdown or CSV for your task tracker.",
+      "how": ["Choose the requirements or stories to break down", "It cuts them into testable tasks linked to their requirement", "You set priority and status, then export to the task tracker"],
+      "asks": ["Break the checkout stories into tasks for the next sprint", "Which backlog items have no acceptance criteria?", "Export the ready tasks as CSV for the tracker"],
+      "tools": ["Task tracker", "Google Sheets", "Google Docs"]
+    },
+    "ru": {
+      "name": "Проработка бэклога",
+      "line": "Нарезает принятые требования на задачи со статусами — для выгрузки в трекер задач.",
+      "about": "Берёт принятые требования и истории, режет их на задачи, которые можно проверить, сохраняет у каждой задачи ссылку на её требование и показывает, что осталось неясным. Вы ставите приоритеты и статусы и выгружаете бэклог в Markdown или CSV для своего трекера задач.",
+      "how": ["Выберите требования или истории для нарезки", "Он режет их на проверяемые задачи со ссылкой на требование", "Вы ставите приоритет и статус и выгружаете в трекер задач"],
+      "asks": ["Нарежь истории про оформление заказа на задачи к спринту", "В каких задачах нет критериев приёмки?", "Выгрузи готовые задачи в CSV для трекера"],
+      "tools": ["Task tracker", "Google Sheets", "Google Docs"]
+    }
+  },
+  {
+    "n": 67,
+    "symbol": "Rk",
+    "en": {
+      "name": "Risk Analysis",
+      "line": "Lists what can go wrong, how likely and how bad, who owns it and what is done about it.",
+      "about": "Describe a plan — a launch, a move, a big contract, a new supplier. It lists the risks, the assumptions the plan rests on and its dependencies, rates each risk, names an owner and proposes a measure. You decide which measures to take; they go to the task list with deadlines.",
+      "how": ["Describe the plan, the date and what it depends on", "It lists risks and assumptions, rates them and proposes measures", "You pick the measures; owners and deadlines go to tasks"],
+      "asks": ["What can go wrong with moving the warehouse in March?", "Which risks does the new supplier contract carry?", "What are we assuming about the launch that nobody checked?"],
+      "tools": ["Google Docs", "Google Sheets", "Google Drive", "Task tracker"]
+    },
+    "ru": {
+      "name": "Анализ рисков",
+      "line": "Показывает, что может пойти не так, насколько вероятно и больно, кто отвечает и что делаем.",
+      "about": "Опишите план — запуск, переезд, крупный договор, нового поставщика. Он выписывает риски, допущения, на которых держится план, и зависимости, оценивает каждый риск, называет ответственного и предлагает меру. Какие меры принять, решаете вы — они уходят в задачи со сроками.",
+      "how": ["Опишите план, срок и от чего он зависит", "Он выписывает риски и допущения, оценивает их и предлагает меры", "Вы выбираете меры, а ответственные и сроки уходят в задачи"],
+      "asks": ["Что может сорваться при переезде склада в марте?", "Какие риски несёт договор с новым поставщиком?", "Что мы предполагаем про запуск и никто не проверил?"],
+      "tools": ["Google Docs", "Google Sheets", "Google Drive", "Task tracker"]
+    }
+  },
+  {
+    "n": 68,
+    "symbol": "Da",
+    "en": {
+      "name": "Data Analysis",
+      "line": "Shows each product's metrics against target, pulled from your spreadsheets and databases.",
+      "about": "It connects to your Google Sheets and databases, pulls the metrics on a schedule or on request and shows each product as a card: value, target, change over the period and a chart. Measurements taken by hand go in with a date and a note. When a source stops answering, it says so.",
+      "how": ["Connect the spreadsheet or database and name the metrics", "It pulls the numbers on schedule and sets them against target", "You open a product and see what changed and when"],
+      "asks": ["Which product fell behind its target this month?", "Why did repeat orders drop after the price change?", "Compare margins by store for the last quarter"],
+      "tools": ["Google Sheets", "Databases", "Spreadsheets", "Stripe", "Web analytics"]
+    },
+    "ru": {
+      "name": "Анализ данных",
+      "line": "Показывает метрики каждого продукта против цели — из ваших таблиц и баз данных.",
+      "about": "Подключается к Google Sheets и базам данных, забирает метрики по расписанию или по кнопке и показывает каждый продукт карточкой: значение, цель, изменение за период и график. Ручные замеры добавляются с датой и заметкой. Если источник перестал отвечать, он так и пишет.",
+      "how": ["Подключите таблицу или базу и назовите метрики", "Он забирает цифры по расписанию и сравнивает с целью", "Вы открываете продукт и видите, что и когда изменилось"],
+      "asks": ["Какой продукт отстал от цели в этом месяце?", "Почему упали повторные заказы после смены цен?", "Сравни маржу по магазинам за прошлый квартал"],
+      "tools": ["Google Sheets", "Databases", "Spreadsheets", "Stripe", "Web analytics"]
+    }
+  },
+  {
+    "n": 69,
+    "symbol": "Ar",
+    "en": {
+      "name": "Analytical Report",
+      "line": "Writes the report for a period, with charts and the source behind every figure.",
+      "about": "Pick the period and the question. It gathers the measurements from your spreadsheets, databases and documents, writes a structured report with charts in Google Docs and links every figure to the row or passage it came from. You read, comment and send it on.",
+      "how": ["Choose the period, the reader and the question", "It gathers the figures and writes the report with charts", "You check the sources, edit and send it on"],
+      "asks": ["Write the monthly report for the owners", "Prepare the quarterly report for the bank", "Sum up the season for the franchise partners"],
+      "tools": ["Google Docs", "Google Sheets", "Databases", "Google Drive", "Gmail"]
+    },
+    "ru": {
+      "name": "Аналитический отчёт",
+      "line": "Пишет отчёт за период — с графиками и источником у каждой цифры.",
+      "about": "Выберите период и вопрос. Он собирает замеры из таблиц, баз данных и документов, пишет отчёт с графиками в Google Docs и связывает каждую цифру со строкой или фрагментом, откуда она взята. Вы читаете, комментируете и отправляете дальше.",
+      "how": ["Выберите период, читателя и вопрос", "Он собирает цифры и пишет отчёт с графиками", "Вы сверяете источники, правите и отправляете"],
+      "asks": ["Подготовь отчёт за месяц для собственников", "Собери квартальный отчёт для банка", "Подведи итоги сезона для партнёров по франшизе"],
+      "tools": ["Google Docs", "Google Sheets", "Databases", "Google Drive", "Gmail"]
+    }
+  },
+  {
+    "n": 70,
+    "symbol": "Di",
+    "en": {
+      "name": "Decision Intelligence",
+      "line": "Lays out the options against your criteria, then checks what the chosen one delivered.",
+      "about": "Name the decision and the options. It agrees the criteria and their weight with you, scores each option with the facts behind each score and shows what you give up with each. You decide; later it compares the measured result with what was expected.",
+      "how": ["Name the decision, the options and the deadline", "It scores each option on agreed criteria, with the facts behind it", "You decide; later it checks the result against the forecast"],
+      "asks": ["Should we open a second location or expand delivery?", "Which of the three CRM quotes should we take?", "Hire a full-time accountant or keep outsourcing?"],
+      "tools": ["Google Docs", "Google Sheets", "Google Drive", "Databases"]
+    },
+    "ru": {
+      "name": "Поддержка решений",
+      "line": "Сравнивает варианты по вашим критериям, а после выбора проверяет, что он дал.",
+      "about": "Назовите решение и варианты. Он согласует с вами критерии и их вес, оценивает каждый вариант, показывает факты за каждой оценкой и чем придётся пожертвовать. Решаете вы, а позже он сравнивает фактический результат с тем, что ожидали.",
+      "how": ["Назовите решение, варианты и срок", "Он оценивает варианты по согласованным критериям, с фактами", "Вы решаете, а позже он сверяет итог с прогнозом"],
+      "asks": ["Открыть вторую точку или расширить доставку?", "Какое из трёх предложений по CRM выбрать?", "Взять бухгалтера в штат или оставить аутсорс?"],
+      "tools": ["Google Docs", "Google Sheets", "Google Drive", "Databases"]
+    }
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "n": 21,
+    "symbol": "Md",
+    "en": {
+      "name": "Market Discovery",
+      "line": "Who already sells what in your category, at what price, and what nobody offers yet.",
+      "about": "Name a category, an idea or a city. It collects existing offers, prices and alternatives from websites and catalogs into Google Sheets, groups them and marks what nobody covers. Market size comes only with a source, and you decide which gap is worth testing.",
+      "how": ["Name the category, the city or the customer you have in mind", "It collects offers, prices and alternatives, each with a link", "You get a market map in Google Sheets and pick a gap to test"],
+      "asks": ["Who sells meal kits in our city, and at what price?", "What do people use instead of hiring a bookkeeper?", "How big is the market for trademark filing, with sources?"],
+      "tools": ["Google Sheets", "Google Docs", "Google Drive", "Apollo"]
+    },
+    "ru": {
+      "name": "Исследование рынка",
+      "line": "Кто уже продаёт в вашей категории, что и почём — и чего пока не предлагает никто.",
+      "about": "Назовите категорию, идею или город. Собирает с сайтов и из каталогов предложения, цены и альтернативы в Google Sheets, раскладывает их по типам и отмечает, чего нет ни у кого. Объём рынка — только со ссылкой на источник, а какую нишу проверять, решаете вы.",
+      "how": ["Назовите категорию, город или клиента, о котором думаете", "Собирает предложения, цены и альтернативы — у каждого ссылка", "Вы получаете карту рынка в Google Sheets и выбираете нишу для проверки"],
+      "asks": ["Кто продаёт наборы для готовки в нашем городе и почём?", "Чем люди обходятся, если не нанимают бухгалтера?", "Какой объём у рынка регистрации товарных знаков — с источниками?"],
+      "tools": ["Google Sheets", "Google Docs", "Google Drive", "Apollo"]
+    }
+  },
+  {
+    "n": 22,
+    "symbol": "Ca",
+    "en": {
+      "name": "Competitor Analysis",
+      "line": "Rivals' features, prices and changes side by side, each with a date and a link.",
+      "about": "Name your rivals or let it find them. It reads their websites, pricing pages and catalogs, lines up features and prices in Google Sheets and, if you ask, checks the same pages every week and reports what changed. You decide how to answer.",
+      "how": ["Name your rivals or the category", "It reads their sites and price lists and builds a comparison", "You get a dated table and, if you want, a weekly digest of changes"],
+      "asks": ["What's in the cheapest plan of our main rival?", "What changed on our competitors' websites this week?", "Compare our delivery terms with the three nearest rivals"],
+      "tools": ["Google Sheets", "Google Docs", "Slack", "Telegram"]
+    },
+    "ru": {
+      "name": "Анализ конкурентов",
+      "line": "Функции, цены и изменения у конкурентов рядом с вашими — с датой и ссылкой.",
+      "about": "Назовите конкурентов или попросите найти их. Читает их сайты, страницы с ценами и каталоги, сводит функции и цены в Google Sheets, а если нужно — проверяет те же страницы каждую неделю и сообщает, что поменялось. Как ответить, решаете вы.",
+      "how": ["Назовите конкурентов или категорию", "Читает их сайты и прайсы и строит сравнение", "Вы получаете таблицу с датами и, если нужно, еженедельную сводку изменений"],
+      "asks": ["Что входит в самый дешёвый тариф нашего главного конкурента?", "Что конкуренты поменяли на своих сайтах за эту неделю?", "Сравни наши условия доставки с тремя ближайшими конкурентами"],
+      "tools": ["Google Sheets", "Google Docs", "Slack", "Telegram"]
+    }
+  },
+  {
+    "n": 23,
+    "symbol": "Cd",
+    "en": {
+      "name": "Customer Discovery",
+      "line": "Segments, interview scripts and a pain map built from what customers actually said.",
+      "about": "It splits your customers into segments, writes an interview script about past behavior rather than opinions and rehearses it on synthetic respondents. After real calls on Google Meet it builds a pain map, each pain backed by quotes. You choose whom to call and what to build.",
+      "how": ["Describe the product or idea and who you think buys it", "It drafts segments and a script, then reads your call transcripts", "You get a pain map with quotes for each segment"],
+      "asks": ["Who should I interview before building this?", "Write an interview script for owners of small cafés", "What pains came up most in last month's customer calls?"],
+      "tools": ["Google Meet", "Google Docs", "Google Sheets", "Gmail", "Telegram"]
+    },
+    "ru": {
+      "name": "Исследование клиентов",
+      "line": "Сегменты, сценарии интервью и карта болей — по тому, что клиенты сказали на самом деле.",
+      "about": "Делит клиентов на сегменты, пишет сценарий интервью о прошлом опыте, а не о мнениях, и прогоняет его на синтетических респондентах. После настоящих созвонов в Google Meet строит карту болей — у каждой боли есть цитаты. С кем говорить и что делать, решаете вы.",
+      "how": ["Опишите продукт или идею и кто, по-вашему, его купит", "Готовит сегменты и сценарий, потом читает расшифровки ваших созвонов", "Вы получаете карту болей с цитатами по каждому сегменту"],
+      "asks": ["С кем поговорить, прежде чем это делать?", "Напиши сценарий интервью для владельцев небольших кафе", "Какие боли чаще всего звучали на созвонах с клиентами в прошлом месяце?"],
+      "tools": ["Google Meet", "Google Docs", "Google Sheets", "Gmail", "Telegram"]
+    }
+  },
+  {
+    "n": 24,
+    "symbol": "Pp",
+    "en": {
+      "name": "Product Positioning",
+      "line": "Who it's for, what it replaces and why you, written in your customers' words.",
+      "about": "It takes customer pains, the jobs they hire you for and what rivals promise, and writes a positioning statement: for whom, instead of what, why you, and the proof. Then it drafts key messages for each segment and a homepage headline. You choose what goes live.",
+      "how": ["Point it to customer notes, reviews and your rivals", "It writes the positioning and key messages for each segment", "You pick a version for the website, proposals and sales scripts"],
+      "asks": ["Why should a café owner choose us over the big chain?", "Rewrite our homepage headline for small clinics", "Turn our customers' words into three versions of a tagline"],
+      "tools": ["Google Docs", "Google Drive", "Google Meet", "Website"]
+    },
+    "ru": {
+      "name": "Позиционирование продукта",
+      "line": "Для кого вы, вместо чего и почему именно вы — словами ваших клиентов.",
+      "about": "Берёт боли клиентов, задачи, ради которых вас нанимают, и обещания конкурентов и пишет позиционирование: для кого, вместо чего, почему вы и чем это доказано. Потом предлагает ключевые сообщения для каждого сегмента и заголовок главной страницы. Что выйдет на сайт, выбираете вы.",
+      "how": ["Дайте заметки о клиентах, отзывы и список конкурентов", "Пишет позиционирование и ключевые сообщения для каждого сегмента", "Вы выбираете версию для сайта, КП и скриптов продаж"],
+      "asks": ["Почему владелец кафе должен выбрать нас, а не крупную сеть?", "Перепиши заголовок главной для небольших клиник", "Сделай из слов наших клиентов три варианта слогана"],
+      "tools": ["Google Docs", "Google Drive", "Google Meet", "Сайт"]
+    }
+  },
+  {
+    "n": 25,
+    "symbol": "Bm",
+    "en": {
+      "name": "Business Model",
+      "line": "How you earn, what it costs and which assumptions hold, checked against real payments.",
+      "about": "It lays out the model on one page: segments, value, channels, revenue and costs, with the assumptions behind every number. Unit economics go into Google Sheets, and once Stripe or your sales spreadsheet is connected, the plan is checked against fact. You decide what to change.",
+      "how": ["Describe how you sell now or what you plan", "It builds a canvas and unit economics with every assumption listed", "You see which assumptions hold against real payments"],
+      "asks": ["Do delivery orders make money after commissions?", "Should we sell a subscription instead of single courses?", "Which of our plans brings the most money per customer?"],
+      "tools": ["Google Sheets", "Google Docs", "Google Drive", "Stripe"]
+    },
+    "ru": {
+      "name": "Бизнес-модель",
+      "line": "Как вы зарабатываете, во что это обходится и какие допущения подтверждают реальные оплаты.",
+      "about": "Раскладывает модель на одной странице: сегменты, ценность, каналы, выручка и затраты — с допущениями за каждой цифрой. Юнит-экономика ложится в Google Sheets, а когда подключены Stripe или таблица продаж, план сверяется с фактом. Что менять, решаете вы.",
+      "how": ["Опишите, как вы продаёте сейчас или что планируете", "Строит канвас и юнит-экономику с перечнем всех допущений", "Вы видите, какие допущения подтверждаются реальными оплатами"],
+      "asks": ["Зарабатываем ли мы на доставке после комиссий?", "Продавать подписку вместо отдельных курсов?", "Какой тариф приносит больше всего денег на клиента?"],
+      "tools": ["Google Sheets", "Google Docs", "Google Drive", "Stripe"]
+    }
+  },
+  {
+    "n": 26,
+    "symbol": "Bb",
+    "en": {
+      "name": "Brand Book",
+      "line": "Voice, words, colors and type in one document your team and freelancers can follow.",
+      "about": "It reads what you already publish — the website, social posts, chats with clients — and drafts a brand book: who you are, how you speak, words you use and avoid, colors, type and examples. A person approves it, and new posts and replies are checked against it.",
+      "how": ["Share your website, posts and the logo you have", "It drafts voice, messages, colors, type and examples", "You approve it and send one link to every designer and writer"],
+      "asks": ["Write a tone of voice for our WhatsApp replies", "Make one-page brand rules for our franchisees", "Suggest names that cover doors as well as windows"],
+      "tools": ["Google Docs", "Google Drive", "Website", "VK", "Telegram"]
+    },
+    "ru": {
+      "name": "Брендбук",
+      "line": "Голос, слова, цвета и шрифты в одном документе для команды и фрилансеров.",
+      "about": "Читает то, что вы уже публикуете, — сайт, посты, переписку с клиентами — и готовит брендбук: кто вы, как говорите, какие слова используете и каких избегаете, цвета, шрифты, примеры. Человек его утверждает, и дальше по нему сверяются новые посты и ответы.",
+      "how": ["Дайте сайт, посты и логотип, который уже есть", "Готовит голос, сообщения, цвета, шрифты и примеры", "Вы утверждаете брендбук и отправляете одну ссылку всем дизайнерам и авторам"],
+      "asks": ["Напиши правила тона для наших ответов в WhatsApp", "Сделай брендбук на одну страницу для франчайзи", "Предложи названия, которые подходят не только для окон, но и для дверей"],
+      "tools": ["Google Docs", "Google Drive", "Сайт", "VK", "Telegram"]
+    }
+  },
+  {
+    "n": 27,
+    "symbol": "Gt",
+    "en": {
+      "name": "Go-to-Market Strategy",
+      "line": "Which segment first, which channels, what budget and what happens each week of the launch.",
+      "about": "It ranks segments by how badly they need you and how easy they are to reach, picks channels and a budget, and sets a stop rule for each test. The result is a week-by-week launch plan in Google Sheets with tasks in the tracker. You approve the budget before anything starts.",
+      "how": ["Describe the product, the price and who you think buys it", "It ranks segments and channels and sets a stop rule for each", "You get a week-by-week plan with owners and dates"],
+      "asks": ["Where do we find the first customers for this product?", "Plan the launch of our clinic's new service", "Which channel do we test first with this budget?"],
+      "tools": ["Google Sheets", "Google Docs", "Google Calendar", "Task tracker"]
+    },
+    "ru": {
+      "name": "Стратегия выхода на рынок",
+      "line": "Какой сегмент первым, какие каналы, какой бюджет и что происходит на каждой неделе запуска.",
+      "about": "Ранжирует сегменты по тому, насколько вы им нужны и легко ли до них добраться, выбирает каналы и бюджет и задаёт правило остановки для каждой проверки. Получается план запуска по неделям в Google Sheets с задачами в трекере. Бюджет вы утверждаете до старта.",
+      "how": ["Опишите продукт, цену и кто, по-вашему, его купит", "Ранжирует сегменты и каналы и задаёт правило остановки для каждого", "Вы получаете план по неделям с ответственными и датами"],
+      "asks": ["Где найти первых клиентов для этого продукта?", "Спланируй запуск новой услуги нашей клиники", "Какой канал проверить первым на этот бюджет?"],
+      "tools": ["Google Sheets", "Google Docs", "Google Calendar", "Трекер задач"]
+    }
+  },
+  {
+    "n": 28,
+    "symbol": "Cj",
+    "en": {
+      "name": "Customer Journey Map",
+      "line": "Every step from the first ad to a repeat purchase, and where customers get stuck.",
+      "about": "It follows the path customers take — ad, website, chat, call, payment, first use — through web analytics, the CRM and conversations in email and messengers. Each step gets its touchpoints, questions and drop-offs, with a list of fixes. You decide which fix goes first.",
+      "how": ["Name the journey, from first visit to purchase or beyond", "It joins analytics, CRM stages and chats into one map", "You get the steps where people get stuck and fixes to choose from"],
+      "asks": ["Where do people drop between the trial class and payment?", "Map what a new client goes through in the first month", "Why do shoppers leave at the delivery step?"],
+      "tools": ["Web analytics", "Website", "Gmail", "WhatsApp", "Telegram", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Карта пути клиента",
+      "line": "Каждый шаг от первой рекламы до повторной покупки — и где клиенты застревают.",
+      "about": "Прослеживает путь клиента — реклама, сайт, чат, звонок, оплата, первое использование — по веб-аналитике, CRM и переписке в почте и мессенджерах. У каждого шага свои точки контакта, вопросы и отвалы, к ним — список правок. Какую правку делать первой, решаете вы.",
+      "how": ["Назовите путь: от первого визита до покупки или дальше", "Сводит аналитику, этапы CRM и переписку в одну карту", "Вы видите шаги, где люди застревают, и выбираете правки"],
+      "asks": ["Где люди отваливаются между пробным занятием и оплатой?", "Покажи, через что проходит новый клиент в первый месяц", "Почему покупатели уходят на шаге доставки?"],
+      "tools": ["Веб-аналитика", "Сайт", "Gmail", "WhatsApp", "Telegram", "Google Sheets"]
+    }
+  },
+  {
+    "n": 29,
+    "symbol": "Ma",
+    "en": {
+      "name": "Marketing Analytics",
+      "line": "Spend, leads and sales by channel in one weekly report nobody builds by hand.",
+      "about": "It joins web analytics, ad spend, leads from the CRM and payments from Stripe, and shows what each channel cost and brought, down to sales, not just clicks. Every Monday a short report arrives in Slack or Telegram with what to keep and what to cut. You decide where the budget goes.",
+      "how": ["Connect web analytics, ad spend and the CRM", "It matches spend to leads and sales for each channel", "You get a weekly report and a list of what to keep or cut"],
+      "asks": ["Which ads brought paying customers last month?", "What did the webinar campaign cost per sale?", "Compare trade shows and online ads by orders, not leads"],
+      "tools": ["Web analytics", "Google Sheets", "Stripe", "Slack", "Telegram"]
+    },
+    "ru": {
+      "name": "Маркетинговая аналитика",
+      "line": "Расходы, заявки и продажи по каналам в еженедельном отчёте, который никто не собирает руками.",
+      "about": "Сводит веб-аналитику, расходы на рекламу, заявки из CRM и оплаты из Stripe и показывает, сколько стоил и что принёс каждый канал — до продаж, а не до кликов. По понедельникам в Slack или Telegram приходит короткий отчёт: что оставить, что урезать. Куда идёт бюджет, решаете вы.",
+      "how": ["Подключите веб-аналитику, расходы на рекламу и CRM", "Связывает расходы с заявками и продажами по каждому каналу", "Вы получаете отчёт раз в неделю и список: что оставить, что урезать"],
+      "asks": ["Какая реклама привела платящих клиентов в прошлом месяце?", "Во что нам обошлась одна продажа с вебинарной кампании?", "Сравни выставки и рекламу в интернете по заказам, а не по лидам"],
+      "tools": ["Веб-аналитика", "Google Sheets", "Stripe", "Slack", "Telegram"]
+    }
+  },
+  {
+    "n": 30,
+    "symbol": "Vc",
+    "en": {
+      "name": "Voice of Customer",
+      "line": "Reviews, tickets, chats and calls sorted into themes, each with quotes and a link.",
+      "about": "It reads reviews, support tickets, Telegram and WhatsApp chats, email and call transcripts, groups what customers say into themes and follows them month to month. Every theme carries verbatim quotes linked to the source. You decide which theme becomes a fix, a feature or a new message.",
+      "how": ["Connect the places where customers talk to you", "It groups feedback into themes with quotes and links", "You get a monthly digest and decide what to fix first"],
+      "asks": ["What do customers complain about most this month?", "What do one-star reviews since the update have in common?", "What do patients say about waiting times?"],
+      "tools": ["Gmail", "Telegram", "WhatsApp", "VK", "Google Meet", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Голос клиента",
+      "line": "Отзывы, обращения, чаты и звонки, разложенные по темам, — с цитатами и ссылками.",
+      "about": "Читает отзывы, обращения в поддержку, переписку в Telegram и WhatsApp, почту и расшифровки звонков, группирует сказанное клиентами по темам и следит за ними из месяца в месяц. У каждой темы дословные цитаты со ссылкой на источник. Что станет правкой, функцией или новым сообщением, решаете вы.",
+      "how": ["Подключите места, где клиенты с вами говорят", "Группирует обратную связь по темам с цитатами и ссылками", "Вы получаете сводку раз в месяц и решаете, что чинить первым"],
+      "asks": ["На что клиенты жалуются чаще всего в этом месяце?", "Что общего у отзывов на одну звезду после обновления?", "Что пациенты говорят о времени ожидания?"],
+      "tools": ["Gmail", "Telegram", "WhatsApp", "VK", "Google Meet", "Google Sheets"]
+    }
+  }
+]

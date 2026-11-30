@@ -1,0 +1,362 @@
+[
+  {
+    "n": 1,
+    "symbol": "Km",
+    "en": {
+      "name": "Knowledge Management",
+      "line": "Answers from your Drive and live in Google Meet, with the document behind each fact.",
+      "about": "Ask it the way you would ask a colleague. It searches documents, sheets and meeting notes in Google Drive and answers with a link to the exact passage. During a Google Meet call it catches the question and shows the answer on your screen only — what to tell the client is your call.",
+      "how": [
+        "Ask in your own words, or just talk on a Google Meet call",
+        "It searches Drive and past meeting notes, only where you have access",
+        "You get a short answer with a link to each source"
+      ],
+      "asks": [
+        "What payment terms did we agree with this supplier?",
+        "Which of our contracts can be ended with one month's notice?",
+        "Where is the latest wholesale price list?"
+      ],
+      "tools": ["Google Drive", "Google Docs", "Google Sheets", "Google Meet"]
+    },
+    "ru": {
+      "name": "Управление знаниями",
+      "line": "Ответы по вашему Google Drive и прямо на созвоне в Google Meet — у каждого факта источник.",
+      "about": "Спросите так, как спросили бы коллегу. Он ищет по документам, таблицам и заметкам встреч в Google Drive и отвечает со ссылкой на нужное место. Во время созвона в Google Meet ловит вопрос и показывает ответ только вам — что сказать клиенту, решаете вы.",
+      "how": [
+        "Задайте вопрос своими словами или просто говорите на созвоне в Google Meet",
+        "Он ищет в Google Drive и заметках прошлых встреч — только там, куда у вас есть доступ",
+        "Вы получаете короткий ответ со ссылками на источники"
+      ],
+      "asks": [
+        "Какие условия оплаты мы согласовали с этим поставщиком?",
+        "Какие наши договоры можно расторгнуть с уведомлением за месяц?",
+        "Где лежит актуальный оптовый прайс?"
+      ],
+      "tools": ["Google Drive", "Google Docs", "Google Sheets", "Google Meet"]
+    }
+  },
+  {
+    "n": 2,
+    "symbol": "Nt",
+    "en": {
+      "name": "Note Taking",
+      "line": "After each Google Meet call: decisions, tasks with owners, and the notes filed in Drive.",
+      "about": "When a Google Meet call ends, it writes up what was decided, who does what and by when. The notes go to a Google Doc in the right Drive folder, short to-dos to Google Keep and tasks to the task list. Anything meant for a client waits for you to read and approve it.",
+      "how": [
+        "Hold the call in Google Meet as usual",
+        "It writes down decisions and tasks, each with an owner and a date",
+        "Notes land in Docs and Drive, to-dos in Keep, tasks in the list"
+      ],
+      "asks": [
+        "What did we decide on today's call with the client?",
+        "Draft a follow-up from this morning's call for me to send",
+        "Which tasks from Tuesday's planning call are still open?"
+      ],
+      "tools": ["Google Meet", "Google Docs", "Google Drive", "Google Keep"]
+    },
+    "ru": {
+      "name": "Протоколы встреч",
+      "line": "После каждого созвона в Google Meet — решения, задачи с ответственными и протокол в Drive.",
+      "about": "Когда созвон в Google Meet заканчивается, он записывает, что решили, кто что делает и к какому сроку. Протокол ложится в Google Docs в нужную папку на Drive, короткие дела — в Google Keep, задачи — в общий список. Всё, что уходит клиенту, вы сначала читаете и подтверждаете.",
+      "how": [
+        "Проведите созвон в Google Meet как обычно",
+        "Он выписывает решения и задачи — у каждой есть ответственный и срок",
+        "Протокол — в Docs и Drive, мелкие дела — в Keep, задачи — в список"
+      ],
+      "asks": [
+        "Что решили сегодня на созвоне с клиентом?",
+        "Подготовь письмо по итогам утреннего созвона, я проверю и отправлю",
+        "Какие задачи со вторничной планёрки ещё не закрыты?"
+      ],
+      "tools": ["Google Meet", "Google Docs", "Google Drive", "Google Keep"]
+    }
+  },
+  {
+    "n": 3,
+    "symbol": "Gm",
+    "en": {
+      "name": "Goals Management",
+      "line": "Goals for each product and direction, with the projects behind them and a warning when they slip.",
+      "about": "It drafts goals and key results from your products, business directions and running projects, using the figures you keep in Google Sheets. You edit and approve them. Then each goal shows its projects, its progress and whether it is on track, at risk or overdue.",
+      "how": [
+        "List your products, directions and running projects",
+        "It drafts goals with key results; you edit and approve them",
+        "Each goal shows its projects, its progress and its status"
+      ],
+      "asks": [
+        "Which of our goals are at risk this quarter?",
+        "Which projects don't serve any goal?",
+        "Draft next quarter's goals for the wholesale direction"
+      ],
+      "tools": ["Google Sheets", "Google Docs"]
+    },
+    "ru": {
+      "name": "Управление целями",
+      "line": "Цели по каждому продукту и направлению — с проектами под ними и сигналом, если цель отстаёт.",
+      "about": "Он предлагает цели и ключевые результаты по вашим продуктам, направлениям и текущим проектам, опираясь на цифры из Google Sheets. Вы правите и утверждаете. Дальше у каждой цели видны её проекты, прогресс и статус: в графике, под угрозой или просрочена.",
+      "how": [
+        "Перечислите продукты, направления и текущие проекты",
+        "Он предлагает цели с ключевыми результатами, вы правите и утверждаете",
+        "У каждой цели видны её проекты, прогресс и статус"
+      ],
+      "asks": [
+        "Какие цели в этом квартале под угрозой?",
+        "Какие проекты не работают ни на одну цель?",
+        "Предложи цели на следующий квартал для оптового направления"
+      ],
+      "tools": ["Google Sheets", "Google Docs"]
+    }
+  },
+  {
+    "n": 4,
+    "symbol": "Tm",
+    "en": {
+      "name": "Task Management",
+      "line": "One task list tied to your goals, sorted by the Eisenhower Matrix and synced to Google Tasks.",
+      "about": "It keeps every task in one list and links each to the goal it serves. The Eisenhower Matrix shows what to do now, schedule, delegate or drop, and Pomodoro sessions keep you on one task at a time. The list syncs with Google Tasks on your phone and Google Sheets for the team.",
+      "how": [
+        "Add tasks yourself, or take them from other AI employees",
+        "It sorts them by goal and into the Eisenhower Matrix",
+        "Work in Pomodoro sessions; the list stays in sync with Tasks and Sheets"
+      ],
+      "asks": [
+        "What should I do first today?",
+        "Which tasks for the spring collection are still open?",
+        "Move everything not urgent and not important to next week"
+      ],
+      "tools": ["Google Tasks", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Управление задачами",
+      "line": "Один список задач под ваши цели — по матрице Эйзенхауэра и вместе с Google Tasks.",
+      "about": "Он держит все задачи в одном списке и привязывает каждую к цели, ради которой она делается. Матрица Эйзенхауэра показывает, что сделать сейчас, что запланировать, поручить или вычеркнуть, а помодоро помогает не прыгать между делами. Список синхронизируется с Google Tasks в телефоне и с Google Sheets для команды.",
+      "how": [
+        "Добавьте задачи сами или получите их от других ИИ-сотрудников",
+        "Он раскладывает их по целям и по матрице Эйзенхауэра",
+        "Работайте отрезками по помодоро — список обновится в Google Tasks и Sheets"
+      ],
+      "asks": [
+        "С чего мне начать сегодня?",
+        "Какие задачи по весенней коллекции ещё открыты?",
+        "Перенеси всё несрочное и неважное на следующую неделю"
+      ],
+      "tools": ["Google Tasks", "Google Sheets"]
+    }
+  },
+  {
+    "n": 5,
+    "symbol": "Ps",
+    "en": {
+      "name": "Process Management",
+      "line": "Your process as a Kanban board, with your own stages, assignees and a report on what is stuck.",
+      "about": "Set up the board with your own stages: orders, repairs, deals, hiring. Each card has an assignee, a goal and a product to filter by. Every day, week and month a report shows what moved, what is stuck and with whom, in your email, Slack or Telegram.",
+      "how": [
+        "Name your stages and who handles each one",
+        "Cards move along the board as the work moves",
+        "Daily, weekly and monthly reports show what is stuck and where"
+      ],
+      "asks": [
+        "Which orders have sat in one stage for over a week?",
+        "Show only the cards for the premium line",
+        "What did the repair team close this month?"
+      ],
+      "tools": ["Slack", "Telegram", "Gmail", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Управление процессами",
+      "line": "Ваш процесс на канбан-доске: свои этапы, исполнители и отчёт о том, где всё застряло.",
+      "about": "Настройте доску под свои этапы: заказы, ремонты, сделки, найм. У каждой карточки есть исполнитель, цель и продукт — по ним работают фильтры. Каждый день, неделю и месяц приходит отчёт на почту, в Slack или Telegram: что продвинулось, что застряло и у кого.",
+      "how": [
+        "Назовите этапы и ответственных за каждый",
+        "Карточки двигаются по доске вместе с работой",
+        "Отчёт за день, неделю и месяц показывает, где застряло"
+      ],
+      "asks": [
+        "Какие заказы больше недели стоят на одном этапе?",
+        "Покажи только карточки по премиальной линейке",
+        "Что ремонтный участок закрыл за месяц?"
+      ],
+      "tools": ["Slack", "Telegram", "Gmail", "Google Sheets"]
+    }
+  },
+  {
+    "n": 6,
+    "symbol": "Pj",
+    "en": {
+      "name": "Project Management",
+      "line": "Projects on a Gantt chart by goal and product, with each task, its owner and its deadline.",
+      "about": "Each project sits on a Gantt chart under the goal and product it serves, with its stages, tasks and dependencies. When one task slips, you see what moves with it. Filter by assignee to see who is overloaded, and get a daily, weekly or monthly report by email or in Slack.",
+      "how": [
+        "Add projects with their stages, tasks and deadlines",
+        "Link the tasks that depend on each other",
+        "See what shifts, filter by assignee and get regular reports"
+      ],
+      "asks": [
+        "What moves if the equipment arrives a week late?",
+        "Show the designer's tasks across all projects",
+        "Which projects for the new store are behind schedule?"
+      ],
+      "tools": ["Gmail", "Slack", "Telegram", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Управление проектами",
+      "line": "Проекты на диаграмме Ганта — по целям и продуктам, с задачами, исполнителями и сроками.",
+      "about": "Каждый проект стоит на диаграмме Ганта под своей целью и продуктом: этапы, задачи, зависимости. Если одна задача сдвигается, видно, что поедет вместе с ней. Фильтр по исполнителю показывает, кто перегружен, а отчёт за день, неделю или месяц приходит на почту или в Slack.",
+      "how": [
+        "Добавьте проекты с этапами, задачами и сроками",
+        "Свяжите задачи, которые зависят друг от друга",
+        "Смотрите сдвиги, фильтруйте по исполнителям, получайте отчёты"
+      ],
+      "asks": [
+        "Что сдвинется, если оборудование привезут на неделю позже?",
+        "Покажи задачи дизайнера во всех проектах",
+        "Какие проекты по новому магазину отстают от графика?"
+      ],
+      "tools": ["Gmail", "Slack", "Telegram", "Google Sheets"]
+    }
+  },
+  {
+    "n": 7,
+    "symbol": "Pd",
+    "en": {
+      "name": "Product Management",
+      "line": "Each product with its customers, their problems and a business model, kept in one place.",
+      "about": "For each product it writes down who buys it, what problem it solves and how it makes money, from your interviews, sales notes and figures in Google Drive and Sheets. It keeps a knowledge base per product and a strategy across all of them. Where the money goes is your decision.",
+      "how": [
+        "Name your products and add what you already know about them",
+        "It builds a card for each: customers, problems, solution, model",
+        "Reports show which product grows and which one stalls"
+      ],
+      "asks": [
+        "Who actually buys our corporate package?",
+        "Compare the business models of our two products",
+        "What do customers on the starter plan complain about most?"
+      ],
+      "tools": ["Google Drive", "Google Docs", "Google Sheets", "Google Meet"]
+    },
+    "ru": {
+      "name": "Управление продуктами",
+      "line": "У каждого продукта — клиенты, их проблемы и бизнес-модель, и всё это в одном месте.",
+      "about": "По каждому продукту он записывает, кто его покупает, какую проблему продукт решает и на чём зарабатывает, — из интервью, заметок продаж и цифр в Google Drive и Sheets. Он ведёт базу знаний по каждому продукту и стратегию по всем сразу. Куда вкладывать деньги, решаете вы.",
+      "how": [
+        "Назовите продукты и добавьте, что о них уже известно",
+        "Он собирает карточку: клиенты, проблемы, решение, модель",
+        "Отчёты показывают, какой продукт растёт, а какой стоит"
+      ],
+      "asks": [
+        "Кто на самом деле покупает наш корпоративный пакет?",
+        "Сравни бизнес-модели наших двух продуктов",
+        "На что чаще всего жалуются клиенты стартового тарифа?"
+      ],
+      "tools": ["Google Drive", "Google Docs", "Google Sheets", "Google Meet"]
+    }
+  },
+  {
+    "n": 8,
+    "symbol": "Cl",
+    "en": {
+      "name": "Calendar Management",
+      "line": "Meetings and tasks on one endless calendar, in sync with Google Calendar.",
+      "about": "Meetings, task deadlines and time blocked for work sit on one calendar that scrolls as far ahead as you need. It syncs both ways with Google Calendar, so your phone shows the same day. Clients book free slots on your booking page, and you choose which hours are open.",
+      "how": [
+        "Connect Google Calendar",
+        "Tasks appear next to meetings, with time blocked to do them",
+        "Clients book open slots, and changes sync both ways"
+      ],
+      "asks": [
+        "Where can I find three hours this week for the quarterly report?",
+        "Move my Thursday calls so the morning stays free",
+        "Which deadlines fall during my business trip?"
+      ],
+      "tools": ["Google Calendar", "Google Meet", "Google Tasks"]
+    },
+    "ru": {
+      "name": "Календарь",
+      "line": "Встречи и задачи в одном бесконечном календаре, синхронно с Google Calendar.",
+      "about": "Встречи, сроки задач и время на работу стоят в одном календаре, который листается вперёд сколько угодно. Он синхронизируется с Google Calendar в обе стороны, поэтому в телефоне тот же день. Клиенты записываются в свободные окна через страницу записи, а какие часы открыты, решаете вы.",
+      "how": [
+        "Подключите Google Calendar",
+        "Задачи встают рядом со встречами, под них бронируется время",
+        "Клиенты записываются в свободные окна, изменения видны везде"
+      ],
+      "asks": [
+        "Где на этой неделе найти три часа на квартальный отчёт?",
+        "Перенеси созвоны в четверг, чтобы утро было свободным",
+        "Какие сроки выпадают на мою командировку?"
+      ],
+      "tools": ["Google Calendar", "Google Meet", "Google Tasks"]
+    }
+  },
+  {
+    "n": 9,
+    "symbol": "Cm",
+    "en": {
+      "name": "Communication Management",
+      "line": "Email, Telegram, Slack and WhatsApp, turned into a morning report and a task list.",
+      "about": "It reads your email, Telegram, Slack and WhatsApp and every morning sends a report: who asked for what, what is still unanswered, what was promised and to whom. Requests become tasks with a link back to the message. What to answer and who takes each task is up to you.",
+      "how": [
+        "Connect your email, Telegram, Slack and WhatsApp",
+        "It finds requests, promises and messages nobody answered",
+        "Every morning you get a report and a task list with links"
+      ],
+      "asks": [
+        "Who has been waiting for my answer since yesterday?",
+        "What did clients ask for on WhatsApp this week?",
+        "Make tasks from everything the supplier sent by email"
+      ],
+      "tools": ["Gmail", "Telegram", "Slack", "WhatsApp"]
+    },
+    "ru": {
+      "name": "Почта и мессенджеры",
+      "line": "Почта, Telegram, Slack и WhatsApp — в одном утреннем отчёте и списке задач.",
+      "about": "Он читает почту, Telegram, Slack и WhatsApp и каждое утро присылает отчёт: кто что просил, что осталось без ответа, что и кому обещано. Просьбы становятся задачами со ссылкой на сообщение. Что отвечать и кому поручить задачу, решаете вы.",
+      "how": [
+        "Подключите почту, Telegram, Slack и WhatsApp",
+        "Он находит просьбы, обещания и сообщения без ответа",
+        "Каждое утро — отчёт и список задач со ссылками на переписку"
+      ],
+      "asks": [
+        "Кто со вчерашнего дня ждёт моего ответа?",
+        "Что клиенты просили в WhatsApp на этой неделе?",
+        "Сделай задачи из всего, что поставщик прислал на почту"
+      ],
+      "tools": ["Gmail", "Telegram", "Slack", "WhatsApp"]
+    }
+  },
+  {
+    "n": 10,
+    "symbol": "Te",
+    "en": {
+      "name": "Team Management",
+      "line": "Who does what: roles, the tasks that come with them, KPIs and OKRs, with regular reports.",
+      "about": "Each person, and each AI employee, has a profile with a role. The role brings its recurring tasks, KPIs for the processes it runs and OKRs for the projects it joins. Daily, weekly and monthly reports show each person's load and results; reviews and decisions stay with you.",
+      "how": [
+        "Add people and AI employees and give each a role",
+        "Each role brings its tasks, KPIs and OKRs",
+        "Reports show load and results by person and by role"
+      ],
+      "asks": [
+        "Who on the team is overloaded this week?",
+        "What are the shift manager's daily duties?",
+        "How did each recruiter do against their KPIs this month?"
+      ],
+      "tools": ["Google Sheets", "Slack", "Telegram"]
+    },
+    "ru": {
+      "name": "Управление командой",
+      "line": "Кто за что отвечает: роли, задачи по ролям, KPI и OKR — с регулярными отчётами.",
+      "about": "У каждого человека и каждого ИИ-сотрудника есть профиль с ролью. Роль приносит свои регулярные задачи, KPI по процессам и OKR по проектам. Отчёты за день, неделю и месяц показывают загрузку и результаты каждого, а выводы и решения остаются за вами.",
+      "how": [
+        "Добавьте людей и ИИ-сотрудников и назначьте каждому роль",
+        "Роль приносит свои задачи, KPI и OKR",
+        "Отчёты показывают загрузку и результаты по людям и ролям"
+      ],
+      "asks": [
+        "Кто в команде перегружен на этой неделе?",
+        "Какие ежедневные обязанности у менеджера смены?",
+        "Как каждый рекрутер выполнил KPI за месяц?"
+      ],
+      "tools": ["Google Sheets", "Slack", "Telegram"]
+    }
+  }
+]

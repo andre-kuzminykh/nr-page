@@ -1,0 +1,202 @@
+[
+  {
+    "n": 11,
+    "symbol": "Jd",
+    "en": {
+      "name": "Job Description",
+      "line": "A vacancy with duties, expected results and weighted criteria, from request to careers page.",
+      "about": "Describe the role in your own words or import an old vacancy. It drafts the duties, the results expected in the first months and the must-have and nice-to-have criteria with weights. You edit and approve, and only then the vacancy goes to your careers page and job sites.",
+      "how": ["Describe the role or import an old vacancy", "It drafts duties, expected results and weighted criteria", "You approve, and it publishes the vacancy with an apply form"],
+      "asks": ["Write a vacancy for a second sales manager", "Turn the head of production's notes into a job description", "Which criteria in the courier vacancy are must-haves?"],
+      "tools": ["Google Docs", "Google Drive", "Company website", "Job sites"]
+    },
+    "ru": {
+      "name": "Описание вакансии",
+      "line": "Текст вакансии с обязанностями, результатами и критериями отбора — от заявки до сайта.",
+      "about": "Расскажите о роли своими словами или загрузите старую вакансию. ИИ-сотрудник напишет обязанности, результаты на первые месяцы и критерии отбора — обязательные и желательные, с весами. Вы правите и утверждаете текст, и только после этого вакансия уходит на страницу карьеры и сайты вакансий.",
+      "how": ["Опишите роль или загрузите прошлую вакансию", "Получите обязанности, ожидаемые результаты и критерии с весами", "Утвердите — и вакансия выйдет на сайт с формой отклика"],
+      "asks": ["Напиши вакансию второго менеджера по продажам", "Сделай вакансию из заметок начальника производства", "Какие требования в вакансии курьера обязательные?"],
+      "tools": ["Google Docs", "Google Drive", "Сайт компании", "Сайты вакансий"]
+    }
+  },
+  {
+    "n": 12,
+    "symbol": "Cs",
+    "en": {
+      "name": "Candidates Search",
+      "line": "Finds people for a role in your own CV base and on job sites, with the reason for each match.",
+      "about": "It gathers the CVs you already have — from mail, Google Drive and spreadsheets — merges duplicates and searches them by the vacancy's criteria, then looks on job sites. Each candidate shows what matches and what is missing. You decide who gets a message.",
+      "how": ["Pick a vacancy or describe who you need", "It searches your own base first, then job sites, merging duplicates", "You get a shortlist with what matches and what is missing"],
+      "asks": ["Who in our base fits the warehouse supervisor role?", "Find a React developer who has worked in fintech", "Who applied for barista last spring and could start now?"],
+      "tools": ["Job sites", "Gmail", "Google Drive", "Google Sheets"]
+    },
+    "ru": {
+      "name": "Поиск кандидатов",
+      "line": "Ищет людей под вакансию в вашей базе резюме и на сайтах вакансий — и объясняет, чем подходят.",
+      "about": "Собирает резюме, которые у вас уже есть, — из почты, Google Drive и таблиц, склеивает дубли и ищет по критериям вакансии, а потом на сайтах вакансий. У каждого кандидата видно, что совпало и чего не хватает. Кому написать, решаете вы.",
+      "how": ["Выберите вакансию или опишите, кто нужен", "Поиск идёт сначала по вашей базе, потом по сайтам вакансий", "Получите короткий список: что совпало и чего не хватает"],
+      "asks": ["Кто из нашей базы подойдёт на старшего кладовщика?", "Найди React-разработчика с опытом в финтехе", "Кто откликался на бариста прошлой весной и может выйти сейчас?"],
+      "tools": ["Сайты вакансий", "Gmail", "Google Drive", "Google Sheets"]
+    }
+  },
+  {
+    "n": 13,
+    "symbol": "Cv",
+    "en": {
+      "name": "CV Screening",
+      "line": "Checks every CV against the vacancy's criteria and shows why a person fits or does not.",
+      "about": "It reads each CV against the criteria of the vacancy and marks every criterion as met, partly met, not met or not stated, quoting the line from the CV. Candidates sit side by side in one table. Who goes to interview and who gets a no is decided by a person.",
+      "how": ["Choose the vacancy and the CVs that came in", "It marks each criterion and quotes the CV line behind the mark", "You compare the finalists and pick who goes to interview"],
+      "asks": ["Screen the replies to the accountant vacancy", "Which driver applicants have a category C licence?", "Compare the three finalists for office manager"],
+      "tools": ["Gmail", "Google Drive", "Google Sheets", "Job sites"]
+    },
+    "ru": {
+      "name": "Разбор резюме",
+      "line": "Сверяет каждое резюме с критериями вакансии и показывает, почему человек подходит или нет.",
+      "about": "Читает резюме и по каждому критерию вакансии ставит отметку: выполнен, частично, не выполнен или не указан — с цитатой из резюме. Кандидаты стоят рядом, в одной таблице. Кого звать на собеседование, а кому отказать, решает человек.",
+      "how": ["Выберите вакансию и пришедшие резюме", "Получите отметку по каждому критерию с цитатой из резюме", "Сравните финалистов и решите, кого звать на собеседование"],
+      "asks": ["Разбери отклики на вакансию бухгалтера", "У кого из откликнувшихся водителей есть категория C?", "Сравни троих финалистов на офис-менеджера"],
+      "tools": ["Gmail", "Google Drive", "Google Sheets", "Сайты вакансий"]
+    }
+  },
+  {
+    "n": 14,
+    "symbol": "Iv",
+    "en": {
+      "name": "Candidate Interview",
+      "line": "Structured interviews: the same questions for everyone, a scorecard and a draft summary.",
+      "about": "It builds the interview from the vacancy's criteria: questions, what a strong answer sounds like, a scorecard. The candidate picks a slot from Google Calendar and joins Google Meet, or answers a short interview by link. You get a draft summary; the hiring decision stays with you.",
+      "how": ["Pick the vacancy and the interview stage", "It prepares questions and a scorecard, and sends the candidate slots", "After the call you check the draft summary and give your scores"],
+      "asks": ["Prepare a 30-minute interview for a chief accountant", "Send the three finalists a choice of slots on Thursday", "Sum up yesterday's interview against the scorecard"],
+      "tools": ["Google Meet", "Google Calendar", "Gmail", "Google Docs"]
+    },
+    "ru": {
+      "name": "Собеседования",
+      "line": "Структурное интервью: одни вопросы для всех, лист оценки и черновик итогов.",
+      "about": "Собирает интервью из критериев вакансии: вопросы, признаки сильного ответа, лист оценки. Кандидат сам выбирает время в Google Calendar и подключается к Google Meet или проходит короткое интервью по ссылке. После встречи вы получаете черновик итогов, а решение о найме остаётся за вами.",
+      "how": ["Выберите вакансию и этап собеседования", "Получите вопросы и лист оценки — кандидату уйдут свободные слоты", "После встречи проверьте черновик итогов и поставьте оценки"],
+      "asks": ["Подготовь получасовое интервью на главного бухгалтера", "Отправь троим финалистам слоты на четверг", "Сведи вчерашнее интервью в итоги по листу оценки"],
+      "tools": ["Google Meet", "Google Calendar", "Gmail", "Google Docs"]
+    }
+  },
+  {
+    "n": 15,
+    "symbol": "Ob",
+    "en": {
+      "name": "Employee Onboarding",
+      "line": "A plan for day one, week one and the first 90 days, with a buddy and access requested in time.",
+      "about": "From the role and the start date it builds a plan for day one, week one and 30, 60 and 90 days, names a buddy and requests accounts from the people who approve them. Reminders go to the newcomer, the buddy and the manager, and you see who is stuck and on what.",
+      "how": ["Add the new person, their role and start date", "It builds the plan, names a buddy and requests access for approval", "Everyone gets reminders; you see progress and what is stuck"],
+      "asks": ["Prepare onboarding for the new store manager starting Monday", "Which newcomers still have no accounts?", "Make an onboarding template for night-shift nurses"],
+      "tools": ["Google Calendar", "Google Docs", "Google Drive", "Slack", "Gmail"]
+    },
+    "ru": {
+      "name": "Адаптация новичков",
+      "line": "План на первый день, неделю и 90 дней — с наставником и доступами, заказанными заранее.",
+      "about": "По должности и дате выхода собирает план на первый день, первую неделю и на 30, 60 и 90 дней, назначает наставника и запрашивает доступы у тех, кто их выдаёт. Напоминания получают новичок, наставник и руководитель, а вы видите, у кого что застряло.",
+      "how": ["Добавьте новичка, должность и дату выхода", "Получите план, наставника и запросы доступов на согласование", "Следите за прогрессом — напоминания уходят всем участникам"],
+      "asks": ["Подготовь адаптацию нового управляющего магазином с понедельника", "У кого из новичков до сих пор нет доступов?", "Сделай шаблон адаптации для медсестёр ночной смены"],
+      "tools": ["Google Calendar", "Google Docs", "Google Drive", "Slack", "Gmail"]
+    }
+  },
+  {
+    "n": 16,
+    "symbol": "Es",
+    "en": {
+      "name": "Employee Support",
+      "line": "Answers employees' HR questions from your own policies, with the document and its date.",
+      "about": "Employees ask in Slack, Telegram or on the HR page: how much leave is left, how to hand in a sick note, when the bonus is paid. It answers from your policies with a link to the document and its date. Anything personal or unclear becomes a request to HR with a deadline.",
+      "how": ["An employee asks in Slack, Telegram or on the HR page", "It answers from your policies, citing the document and its date", "Anything personal or unclear goes to HR as a request with a deadline"],
+      "asks": ["How do I apply for parental leave here?", "What did people ask HR most often this month?", "Update the remote work answer to match the new policy"],
+      "tools": ["Slack", "Telegram", "Google Drive", "Google Docs", "Gmail"]
+    },
+    "ru": {
+      "name": "Поддержка сотрудников",
+      "line": "Отвечает сотрудникам на кадровые вопросы по вашим положениям — со ссылкой на документ и дату.",
+      "about": "Сотрудники спрашивают в Slack, Telegram или на странице HR: сколько осталось отпуска, как сдать больничный, когда премия. Ответ строится по вашим положениям, со ссылкой на документ и его дату. Если вопрос личный или ответа нет, в HR уходит заявка со сроком.",
+      "how": ["Сотрудник пишет в Slack, Telegram или на страницу HR", "Ответ приходит по положениям, со ссылкой на документ и дату", "Личное и неясное уходит в HR заявкой со сроком"],
+      "asks": ["Как у нас оформить отпуск по уходу за ребёнком?", "С чем чаще всего приходили в HR в этом месяце?", "Обнови ответ про удалёнку под новое положение"],
+      "tools": ["Slack", "Telegram", "Google Drive", "Google Docs", "Gmail"]
+    }
+  },
+  {
+    "n": 17,
+    "symbol": "Sh",
+    "en": {
+      "name": "Employee Schedule",
+      "line": "Shifts, leave and availability in one calendar, with gaps in cover visible in advance.",
+      "about": "It keeps each person's working pattern, leave balance and requests in one team calendar, synced with Google Calendar. Before approving leave, the manager sees what it does to cover, and an empty shift is flagged while there is still time to fill it.",
+      "how": ["Set working patterns, leave rules and who approves", "An employee asks for leave or a swap; it shows the effect on cover", "The manager approves, and the calendar and balances update"],
+      "asks": ["Who can cover Saturday's evening shift?", "Can two people from support take leave the same week in May?", "Show next month's schedule for the warehouse"],
+      "tools": ["Google Calendar", "Google Sheets", "Slack", "Telegram"]
+    },
+    "ru": {
+      "name": "Графики работы",
+      "line": "Смены, отпуска и занятость в одном календаре — дыры в графике видны заранее.",
+      "about": "Держит в одном календаре команды режим работы каждого, остатки отпуска и заявки, с синхронизацией в Google Calendar. Перед согласованием отпуска руководитель видит, как он скажется на графике, а пустая смена всплывает, пока её ещё можно закрыть.",
+      "how": ["Задайте режимы работы, правила отпусков и согласующих", "Сотрудник просит отпуск или замену — видно, как изменится график", "Руководитель согласует, календарь и остатки обновляются"],
+      "asks": ["Кто может закрыть вечернюю смену в субботу?", "Могут ли двое из поддержки уйти в отпуск в одну неделю мая?", "Покажи график склада на следующий месяц"],
+      "tools": ["Google Calendar", "Google Sheets", "Slack", "Telegram"]
+    }
+  },
+  {
+    "n": 18,
+    "symbol": "We",
+    "en": {
+      "name": "Employee Wellbeing",
+      "line": "Anonymous check-ins and overload signals, caught before someone hands in their notice.",
+      "about": "It runs short anonymous check-ins in Slack or Telegram and watches workload signals in schedules and the task tracker: overtime, weekend shifts, leave not taken. You see results by team, never who answered what, with a note on where to look first.",
+      "how": ["Choose the teams and how often to ask", "It runs anonymous check-ins and tracks overtime and missed leave", "You get team-level results and the places to look at first"],
+      "asks": ["Run a short anonymous check-in for the kitchen staff", "Which teams have had no leave for six months?", "What changed in the support team's answers since spring?"],
+      "tools": ["Slack", "Telegram", "Google Calendar", "Task tracker"]
+    },
+    "ru": {
+      "name": "Благополучие сотрудников",
+      "line": "Анонимные опросы и сигналы перегрузки — раньше, чем кто-то положит заявление на стол.",
+      "about": "Проводит короткие анонимные опросы в Slack или Telegram и следит за сигналами нагрузки в графиках и трекере задач: переработки, смены в выходные, неотгулянный отпуск. Вы видите итоги по командам, но не ответы конкретных людей, и подсказку, куда смотреть в первую очередь.",
+      "how": ["Выберите команды и частоту опросов", "Опросы идут анонимно, переработки и пропущенные отпуска на учёте", "Получите итоги по командам и места, куда стоит посмотреть"],
+      "asks": ["Проведи короткий анонимный опрос для кухни", "Какие команды не были в отпуске больше полугода?", "Что изменилось в ответах поддержки с весны?"],
+      "tools": ["Slack", "Telegram", "Google Calendar", "Трекер задач"]
+    }
+  },
+  {
+    "n": 19,
+    "symbol": "Ed",
+    "en": {
+      "name": "Employee Development",
+      "line": "A learning plan for each person, built from the skills the role needs and your own materials.",
+      "about": "It compares the skills a role needs with what the person shows today and builds a learning plan from your own library: documents in Google Drive, recorded talks, internal guides. It can turn your materials into a short course with a quiz. The manager agrees the plan with the employee.",
+      "how": ["Pick the person and the role they are growing into", "It finds the skill gaps and matches materials from your library", "You agree the plan; the steps go into the calendar and progress is tracked"],
+      "asks": ["Build a plan to get this cashier ready for shift lead", "Turn our sales scripts in Drive into a course with a quiz", "Who on the team can already run client workshops?"],
+      "tools": ["Google Drive", "Google Docs", "Google Calendar", "Google Meet"]
+    },
+    "ru": {
+      "name": "Развитие сотрудников",
+      "line": "План обучения для каждого — из навыков, нужных роли, и ваших собственных материалов.",
+      "about": "Сравнивает навыки, которые нужны роли, с тем, что человек умеет сейчас, и собирает план обучения из вашей библиотеки: документов в Google Drive, записей выступлений, внутренних инструкций. Из материалов может сделать короткий курс с тестом. План руководитель согласует с сотрудником.",
+      "how": ["Выберите сотрудника и роль, к которой он растёт", "Получите пробелы в навыках и материалы из библиотеки под них", "Согласуйте план — шаги встанут в календарь, прогресс на виду"],
+      "asks": ["Составь план, чтобы подготовить кассира к роли старшего смены", "Сделай курс с тестом из наших скриптов продаж в Drive", "Кто в команде уже может вести воркшопы для клиентов?"],
+      "tools": ["Google Drive", "Google Docs", "Google Calendar", "Google Meet"]
+    }
+  },
+  {
+    "n": 20,
+    "symbol": "Rv",
+    "en": {
+      "name": "Performance Review",
+      "line": "A review draft from goals, results and colleagues' feedback, with a source for every point.",
+      "about": "For the period you choose it gathers the person's goals, KPIs, closed tasks and feedback from colleagues, and drafts a review with a source behind every point. The manager edits it, adds their own view and decides the rating.",
+      "how": ["Choose the period and the people to review", "It gathers goals, results, tasks and feedback with their sources", "The manager edits the draft and decides the rating"],
+      "asks": ["Draft the half-year reviews for the account managers", "What did this designer deliver against her goals this quarter?", "Collect peer feedback on the warehouse leads"],
+      "tools": ["Google Sheets", "Google Docs", "Google Drive", "Task tracker"]
+    },
+    "ru": {
+      "name": "Оценка результатов",
+      "line": "Черновик оценки по целям, результатам и отзывам коллег — у каждого пункта есть источник.",
+      "about": "За выбранный период собирает цели сотрудника, KPI, закрытые задачи и отзывы коллег и пишет черновик оценки, где у каждого пункта есть источник. Руководитель правит текст, добавляет своё мнение и сам ставит итоговую оценку.",
+      "how": ["Выберите период и сотрудников для оценки", "Получите цели, результаты, задачи и отзывы — с источниками", "Руководитель правит черновик и ставит итоговую оценку"],
+      "asks": ["Подготовь черновики полугодовой оценки аккаунт-менеджеров", "Что дизайнер сделала по своим целям за квартал?", "Собери отзывы коллег о руководителях складов"],
+      "tools": ["Google Sheets", "Google Docs", "Google Drive", "Трекер задач"]
+    }
+  }
+]
