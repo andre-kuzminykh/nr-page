@@ -331,12 +331,10 @@ function CasePage({ d, path }: { d: CaseData; path: string }) {
         </section>
       )}
 
-      <section className="pg-sec pg-pricing pr" data-shown>
-        <h2 className="pg-h2">{L('Pricing', 'Цены')}</h2>
-        <PricingPlans />
-      </section>
       <p className="pg-sec cp-dept">
         {L('Department:', 'Отдел:')} <a href={loc('/#employees')}>{deptName(dept)}</a>
+        <span aria-hidden="true"> · </span>
+        <a href={loc('/#pricing')}>{L('Plans from $19 a month, with a free trial', 'Тарифы от $19 в месяц, с бесплатным периодом')}</a>
       </p>
     </Shell>
   )
