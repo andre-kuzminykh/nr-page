@@ -213,3 +213,13 @@ scripts/                          build-content, prerender, validate-*, simulate
   the chosen AI employee's interface enters in 3D. `prefers-reduced-motion` removes motion.
 - **Accessibility**: inactive blocks are `inert`, block changes are announced, arrow keys move inside the table, all
   controls are keyboard reachable with visible focus, each page has its language in `<html lang>`.
+
+## Versions and rollback
+
+| Version | Commit | What it is |
+|---|---|---|
+| Before the 30.11 redesign | `795f08e` (`main`; local tag `checkpoint/before-redesign-2026-11-30`) | The landing and the Knowledge Management page in English only, Management with 1 · Km, FAQ, pricing Own model / Solo / Team up to 10 / Scale. |
+| The 30.11 redesign | branch `claude/cool-carson-o7u53r` | EN \| RU, sizes for big screens, the AI Employees table, 1 000 cases and 100 AI-employee pages in both languages, workforce pricing, no FAQ, Write to us → Telegram and email. |
+
+To go back after the redesign is merged: revert its merge commit on `main` (GitHub → the pull request → Revert), or
+`git checkout 795f08e -- .` on a new branch and open a pull request. Every push to `main` redeploys the site.
