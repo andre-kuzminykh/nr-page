@@ -177,7 +177,15 @@ const browser = await chromium.launch(LAUNCH)
   for (let i = 1; i < SLIDES.length; i++) {
     let tries = 0
     while (tries < 4 && (await idx(page)) === i - 1) {
-      await swipe(560, 220)
+      // like a thumb: start on the block, not on a text field (a swipe that starts in a field belongs to it)
+      const y0 = await page.evaluate(() => {
+        for (const y of [700, 760, 620, 520, 420]) {
+          const el = document.elementFromPoint(195, y)
+          if (el && !el.closest('input, textarea, [data-no-swipe]')) return y
+        }
+        return 700
+      })
+      await swipe(y0, Math.max(80, y0 - 340))
       await sleep(1250)
       tries++
     }

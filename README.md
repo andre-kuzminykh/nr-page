@@ -158,8 +158,12 @@ npm run simulate           # simulated visitors: a laptop trackpad, a phone with
 
 The browser scripts need Playwright with Chromium and a running `npm run preview` (`BASE_URL=…` to point elsewhere).
 They stand in for the product, Knowledge Management and FormSubmit, so nothing leaves the machine. Reports:
-[`docs/validation/browser-report.md`](docs/validation/browser-report.md),
-[`docs/validation/user-walkthrough.md`](docs/validation/user-walkthrough.md); screenshots go to `validation/`.
+[`docs/validation/browser-report.md`](docs/validation/browser-report.md) (26 / 26) and
+[`docs/validation/user-walkthrough.md`](docs/validation/user-walkthrough.md) (24 / 24); their screenshots go to `validation/`.
+
+Screenshots of the site as it is: [`docs/screenshots`](docs/screenshots) — the six blocks at 1440×900, 390×844,
+1920×1080 and 2560×1440, in Russian, the Knowledge Management page, and the pages (an AI employee, a case, the search)
+in both languages; one contact sheet per size in [`docs/screenshots/sheets`](docs/screenshots/sheets).
 
 ## Product truth vs. website demo
 
