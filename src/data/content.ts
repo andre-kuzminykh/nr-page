@@ -52,8 +52,11 @@ const pickDefault = <T,>(m: { default: T }) => m.default
 export const loadFeatures = (l: Lang = lang()): Promise<Feature[]> =>
   (l === 'ru' ? import('./generated/features.ru.json') : import('./generated/features.en.json')).then(pickDefault) as Promise<Feature[]>
 
+/** Every case in full — only the dev server needs it (built pages carry their own case). */
 export const loadCases = (l: Lang = lang()): Promise<CaseItem[]> =>
-  (l === 'ru' ? import('./generated/cases.ru.json') : import('./generated/cases.en.json')).then(pickDefault) as Promise<CaseItem[]>
+  import.meta.env.DEV
+    ? ((l === 'ru' ? import('./generated/cases.ru.json') : import('./generated/cases.en.json')).then(pickDefault) as Promise<CaseItem[]>)
+    : Promise.resolve([])
 
 export const loadSearch = (l: Lang = lang()): Promise<SearchRow[]> =>
   (l === 'ru' ? import('./generated/search.ru.json') : import('./generated/search.en.json')).then(pickDefault) as Promise<SearchRow[]>

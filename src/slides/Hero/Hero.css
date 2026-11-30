@@ -122,3 +122,19 @@
     animation: none;
   }
 }
+
+/* phones: the line takes two lines at a readable size instead of shrinking to fit one (2026-11-30, the Russian
+   line is a quarter longer than the English one) */
+@media (max-width: 640px) {
+  .hero__line {
+    flex-wrap: wrap;
+    gap: 0 0.27em;
+    white-space: normal;
+    font-size: clamp(17px, 5.4vw, 23px);
+    line-height: 1.25;
+  }
+  .hero__run,
+  .hero__os {
+    white-space: nowrap;
+  }
+}

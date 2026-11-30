@@ -186,3 +186,8 @@
     gap: 4px 14px;
   }
 }
+
+/* “Управляйте ИИ-бизнесом” is about 11.6em wide: the Russian title fits the column the same way */
+html[lang='ru'] .fin__title {
+  font-size: min(clamp(34px, 13vh, 132px), calc(100cqi / 12.2));
+}
