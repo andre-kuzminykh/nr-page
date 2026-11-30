@@ -1,9 +1,12 @@
-import { ArrowUpRight } from 'lucide-react'
-import { useMemo, useState, type CSSProperties } from 'react'
+import { ArrowUpRight, Search } from 'lucide-react'
+import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react'
 import { useDeck, type SlideProps } from '../../components/SlideController/DeckContext'
-import { casesOf, type CaseStudy, type Topic } from '../../data/cases'
+import { casesUrl } from '../../config/links'
+import { loadFeatured, loadSearch } from '../../data/content'
+import type { CaseCardData } from '../../data/cases'
+import meta from '../../data/generated/meta.json'
+import { L, num } from '../../i18n/lang'
 import { CaseCard } from './CaseCard'
-import { CasesIndex } from './CasesIndex'
 import './Cases.css'
 
 const d = (ms: number) => ({ '--d': ms }) as CSSProperties
@@ -19,53 +22,91 @@ const MIN_FLOW = 3
  * `own` counts the cards of a row that are its own (the rest repeat): only those take focus, so
  * every case is reached once by Tab.
  */
-function rows(list: CaseStudy[]): { run: CaseStudy[]; own: number }[] {
+function rows(list: CaseCardData[]): { run: CaseCardData[]; own: number }[] {
   const split = list.length >= 12
   return Array.from({ length: ROWS }, (_, r) => {
     let run = split ? list.filter((_, i) => i % ROWS === r) : list.map((_, i) => list[(i + r * Math.ceil(list.length / 2)) % list.length])
     const own = split || r === 0 ? run.length : 0
-    while (run.length < MIN_RUN) run = run.concat(run)
+    while (run.length && run.length < MIN_RUN) run = run.concat(run)
     return { run, own }
   })
 }
 
 /**
- * Cases: they flow by in two rows, one each way — a picture and a title each. Pointing at a row
- * holds it; a case with a link opens it. “All cases” opens every case with a search. With a
- * `topic` (a feature's own page) only its cases are shown, and “All cases” opens filtered by it.
+ * Cases: they flow by in two rows, one each way — a picture and a title each; a card opens its case.
+ * Above them, a search: the visitor describes their own problem and lands on every case that matches.
+ * With `n` (an AI employee's page) only its cases flow by, and “All cases” opens the search filtered by it.
  */
-export function CasesSlide({ active, topic, title = 'Cases' }: SlideProps & { topic?: Topic; title?: string }) {
+export function CasesSlide({ active, n, title }: SlideProps & { n?: number; title?: string }) {
   const { reducedMotion } = useDeck()
-  const [all, setAll] = useState(false)
-  const list = casesOf(topic)
+  const [list, setList] = useState<CaseCardData[]>([])
+  const [q, setQ] = useState('')
+
+  useEffect(() => {
+    let alive = true
+    const got = n
+      ? loadSearch().then((all) => all.filter((r) => r[1] === n).map((r) => ({ id: r[0], n: r[1], industry: r[2], title: r[3] })))
+      : loadFeatured()
+    got.then((x) => alive && setList(x)).catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [n])
+
   const still = list.length < MIN_FLOW
   const runs = useMemo(() => (still ? [{ run: list, own: list.length }] : rows(list)), [list, still])
+  const all = n ? `${casesUrl()}?n=${n}` : casesUrl()
+
+  const search = (e: FormEvent) => {
+    e.preventDefault()
+    window.location.assign(casesUrl(q) + (n ? `&n=${n}` : ''))
+  }
 
   return (
     <div className={`slide__frame cs ${active && !reducedMotion ? 'is-live' : ''} ${still ? 'is-still' : ''}`}>
-      <h2 className="h2 cs__title">
-        <span className="mask" style={d(40)}>
-          <span>{title}</span>
-        </span>
-      </h2>
-
-      <div className="cs__rows">
-        {runs.map(({ run, own }, r) => (
-          <div key={r} className={`cs-row rv ${r % 2 ? 'is-back' : ''}`} style={{ '--d': 300 + r * 140, '--items': run.length } as CSSProperties}>
-            <div className="cs-track">
-              {(still ? [0] : [0, 1]).map((copy) => run.map((c, i) => <CaseCard key={`${copy}-${i}-${c.id}`} c={c} hidden={copy === 1 || i >= own} />))}
-            </div>
-          </div>
-        ))}
+      <div className="cs__head">
+        <h2 className="h2 cs__title">
+          <span className="mask" style={d(40)}>
+            <span>{title ?? L('Cases', 'Кейсы')}</span>
+          </span>
+        </h2>
+        <form className="cs-find rv" style={d(200)} onSubmit={search} role="search">
+          <Search size={16} strokeWidth={1.7} aria-hidden="true" />
+          <label className="sr-only" htmlFor="cs-find">
+            {L('Describe your problem', 'Опишите свою задачу')}
+          </label>
+          <input
+            id="cs-find"
+            type="search"
+            value={q}
+            maxLength={200}
+            enterKeyHint="search"
+            placeholder={L('Describe your problem — e.g. “leads go cold after the demo”', 'Опишите задачу — например, «клиенты пропадают после демо»')}
+            onChange={(e) => setQ(e.target.value)}
+          />
+          <button type="submit" className="cs-find__go">
+            {L('Find', 'Найти')}
+          </button>
+        </form>
       </div>
 
-      <button type="button" className="more cs-all rv" style={d(520)} onClick={() => setAll(true)}>
-        {topic ? `All ${topic} cases` : 'All cases'}
-        <span className="cs-all__n">{list.length}</span>
-        <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
-      </button>
+      {list.length > 0 && (
+        <div className="cs__rows">
+          {runs.map(({ run, own }, r) => (
+            <div key={r} className={`cs-row rv ${r % 2 ? 'is-back' : ''}`} style={{ '--d': 300 + r * 140, '--items': run.length } as CSSProperties}>
+              <div className="cs-track">
+                {(still ? [0] : [0, 1]).map((copy) => run.map((c, i) => <CaseCard key={`${copy}-${i}-${c.id}`} c={c} i={i + r} hidden={copy === 1 || i >= own} />))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
-      {all && <CasesIndex topic={topic} onClose={() => setAll(false)} />}
+      <a className="more cs-all rv" style={d(520)} href={all}>
+        {n ? L('All its cases', 'Все его кейсы') : L('All cases', 'Все кейсы')}
+        <span className="cs-all__n">{n ? list.length || '' : meta.cases ? num(meta.cases) : ''}</span>
+        <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+      </a>
     </div>
   )
 }

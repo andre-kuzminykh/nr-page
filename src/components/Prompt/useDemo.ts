@@ -52,6 +52,8 @@ export function useDemo(count: number, { live, shown, after }: { live: boolean; 
   const go = sent && !own
   return {
     k,
+    /** the visitor has the bar (typing their own) */
+    own,
     /** the step is sent and the visitor does not have the bar */
     go,
     next,

@@ -188,7 +188,9 @@ svg {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  zoom: var(--fit);
+  /* --fit shrinks a block that is too tall; --s grows everything on big screens (the clearance under the
+     menu and the sides grow with it, as the menu itself does) */
+  zoom: calc(var(--fit) * var(--s));
 }
 
 /* ---------- a quiet link: no background, a line draws under it and the arrow moves on hover ---------- */

@@ -9,3 +9,7 @@ dist
 
 # local preview server output
 preview.log
+
+# made by scripts/build-content.mjs and the pre-rendering build
+/src/data/generated/
+/.ssr/

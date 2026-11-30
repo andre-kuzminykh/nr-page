@@ -1,8 +1,10 @@
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import { GITHUB_URL, PLATFORM_URL } from '../../config/links'
+import { GITHUB_URL, platformHref } from '../../config/links'
 import { BrandIcon } from '../Brand/BrandIcon'
-import { DEPARTMENTS } from '../../data/departments'
+import { DEPARTMENTS, deptHeadline, deptName } from '../../data/departments'
+import { L } from '../../i18n/lang'
+import { LangSwitch } from './LangSwitch'
 import { SLIDES, isSlideOpen, type SlideMeta } from '../../data/slides'
 import { FAMILY } from '../Element/Element'
 import { useDeck } from '../SlideController/DeckContext'
@@ -19,19 +21,18 @@ export interface NavItem {
 }
 
 const ALL_ITEMS: NavItem[] = [
-  { key: 'platform', label: 'Platform', target: 'context' },
-  { key: 'employees', label: 'AI Employees', target: 'employees' },
+  { key: 'platform', label: L('Platform', 'Платформа'), target: 'context' },
+  { key: 'employees', label: L('AI Employees', 'ИИ-сотрудники'), target: 'employees' },
   {
     key: 'departments',
-    label: OPEN_DEPTS.length === 1 ? OPEN_DEPTS[0].name : 'Departments',
+    label: OPEN_DEPTS.length === 1 ? deptName(OPEN_DEPTS[0]) : L('Departments', 'Отделы'),
     target: OPEN_DEPTS[0]?.id ?? 'management',
   },
-  { key: 'custom', label: 'Use cases', target: 'custom' },
-  { key: 'cases', label: 'Cases', target: 'cases' },
-  { key: 'pricing', label: 'Pricing', target: 'pricing' },
-  { key: 'faq', label: 'FAQ', target: 'faq' },
+  { key: 'custom', label: L('Use cases', 'Сценарии'), target: 'custom' },
+  { key: 'cases', label: L('Cases', 'Кейсы'), target: 'cases' },
+  { key: 'pricing', label: L('Pricing', 'Цены'), target: 'pricing' },
   // the last block: the business task, and who stands behind Neuronium
-  { key: 'start', label: 'Contacts', target: 'start' },
+  { key: 'start', label: L('Contacts', 'Контакты'), target: 'start' },
 ]
 
 /** Only the sections that are open. */
@@ -54,7 +55,7 @@ interface TopNavProps {
   home?: string
 }
 
-export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI OS', href: PLATFORM_URL }, home }: TopNavProps) {
+export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: L('Open AI OS', 'Открыть ИИ-ОС'), href: platformHref() }, home }: TopNavProps) {
   const { index, goTo } = useDeck()
   const current = slides[index]
   const [ddOpen, setDdOpen] = useState(false)
@@ -125,14 +126,14 @@ export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI
     goTo(id)
   }
 
-  const deptLabel = current.department ? DEPARTMENTS.find((d) => d.id === current.department)?.name : null
+  const deptLabel = current.department ? deptName(current.department) : null
 
   return (
     <header className="nav">
       <a
         className="nav__brand"
         href={home ?? '#hero'}
-        aria-label="Neuronium — home"
+        aria-label={L('Neuronium — home', 'Нейроний — на главную')}
         onClick={(e) => {
           if (home) return
           e.preventDefault()
@@ -144,7 +145,7 @@ export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI
         </span>
       </a>
 
-      <div className="nav__menu" ref={menuRef} role="navigation" aria-label="Main">
+      <div className="nav__menu" ref={menuRef} role="navigation" aria-label={L('Main', 'Разделы')}>
         {items.map((item) =>
           item.key === 'departments' && DROPDOWN ? (
             <div key={item.key} className="nav__dd" ref={ddRef}>
@@ -156,11 +157,11 @@ export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI
                 aria-haspopup="true"
                 onClick={() => setDdOpen((o) => !o)}
               >
-                {deptLabel ?? 'Departments'}
+                {deptLabel ?? L('Departments', 'Отделы')}
                 <ChevronDown size={13} strokeWidth={1.8} className="nav__chev" aria-hidden="true" />
               </button>
               {ddOpen && (
-                <div className="nav__panel" role="menu" aria-label="Departments">
+                <div className="nav__panel" role="menu" aria-label={L('Departments', 'Отделы')}>
                   {OPEN_DEPTS.map((d) => {
                     const Icon = DEPARTMENT_ICON[d.id]
                     const k = DEPARTMENTS.indexOf(d)
@@ -174,8 +175,8 @@ export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI
                         onClick={() => jump(d.id)}
                       >
                         <Icon size={15} strokeWidth={1.6} aria-hidden="true" />
-                        <span className="nav__dept-name">{d.name}</span>
-                        <span className="nav__dept-line">{d.headline.join(' ')}</span>
+                        <span className="nav__dept-name">{deptName(d)}</span>
+                        <span className="nav__dept-line">{deptHeadline(d).join(' ')}</span>
                       </button>
                     )
                   })}
@@ -203,9 +204,10 @@ export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI
       </div>
 
       <div className="nav__end">
-      <a className="nav__oss" href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="Open source on GitHub">
+      <LangSwitch />
+      <a className="nav__oss" href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label={L('Open source on GitHub', 'Открытый код на GitHub')} title={L('Open source on GitHub', 'Открытый код на GitHub')}>
         <BrandIcon brand="github" size={15} />
-        <span>Open source</span>
+        <span>{L('Open source', 'Открытый код')}</span>
       </a>
       <a className="nav__cta" href={cta.href}>
         {cta.label}
@@ -217,7 +219,7 @@ export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI
         className="nav__burger"
         aria-expanded={sheetOpen}
         aria-controls="nav-sheet"
-        aria-label={sheetOpen ? 'Close menu' : 'Open menu'}
+        aria-label={sheetOpen ? L('Close menu', 'Закрыть меню') : L('Open menu', 'Открыть меню')}
         onClick={() => setSheetOpen((o) => !o)}
       >
         {sheetOpen ? <X size={20} strokeWidth={1.6} /> : <Menu size={20} strokeWidth={1.6} />}
@@ -225,8 +227,8 @@ export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI
       </div>
 
       {sheetOpen && (
-        <div id="nav-sheet" className="nav__sheet" role="dialog" aria-modal="true" aria-label="Menu">
-          <nav className="nav__sheet-main" aria-label="Main">
+        <div id="nav-sheet" className="nav__sheet" role="dialog" aria-modal="true" aria-label={L('Menu', 'Меню')}>
+          <nav className="nav__sheet-main" aria-label={L('Main', 'Разделы')}>
             {items.filter((it) => it.key !== 'departments' || !DROPDOWN).map((item, k) => (
               <button
                 key={item.key}
@@ -239,7 +241,7 @@ export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI
               </button>
             ))}
           </nav>
-          {DROPDOWN && <p className="nav__sheet-label">Departments</p>}
+          {DROPDOWN && <p className="nav__sheet-label">{L('Departments', 'Отделы')}</p>}
           <div className="nav__sheet-depts" hidden={!DROPDOWN}>
             {OPEN_DEPTS.map((d) => {
               const Icon = DEPARTMENT_ICON[d.id]
@@ -253,11 +255,12 @@ export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI
                   onClick={() => jump(d.id)}
                 >
                   <Icon size={15} strokeWidth={1.6} aria-hidden="true" />
-                  {d.name}
+                  {deptName(d)}
                 </button>
               )
             })}
           </div>
+          <LangSwitch />
           <a className="btn btn--primary nav__sheet-cta" href={cta.href}>
             {cta.label}
             <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />

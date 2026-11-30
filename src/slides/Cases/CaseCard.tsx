@@ -1,32 +1,30 @@
 import { ArrowUpRight } from 'lucide-react'
-import type { CaseStudy } from '../../data/cases'
+import { artOf, symbolOf, toneOf, type CaseCardData } from '../../data/cases'
+import { caseUrl } from '../../config/links'
 import { Art } from './Art'
 
 /**
- * One case: its picture, and its title under it. With a link it opens the case; without one it
- * says “Soon” when reached. `hidden` marks the copy that closes a flowing row's loop.
+ * One case: its picture, and its title under it; it opens the case's page. `hidden` marks the copy
+ * that closes a flowing row's loop (it is skipped by Tab and screen readers).
  */
-export function CaseCard({ c, hidden = false }: { c: CaseStudy; hidden?: boolean }) {
-  const inner = (
-    <>
-      <span className={`cs-pic cs-pic--${c.tone}`}>
+export function CaseCard({ c, i, hidden = false }: { c: CaseCardData; i: number; hidden?: boolean }) {
+  const art = artOf(c.n)
+  const quiet = hidden ? { 'aria-hidden': true, tabIndex: -1 } : {}
+  return (
+    <a className="cs-item" href={caseUrl(c.id)} {...quiet}>
+      <span className={`cs-pic cs-pic--${toneOf(i)}`}>
         <span className="cs-glow" />
-        {c.image ? <img className="cs-img" src={c.image} alt="" loading="lazy" decoding="async" /> : <Art art={c.art} />}
+        <Art art={art} sym={symbolOf(c.n)} />
+        <span className="cs-el mono" aria-hidden="true">
+          {c.n} · {symbolOf(c.n)}
+        </span>
       </span>
       <span className="cs-cap">
         <span className="cs-title">{c.title}</span>
-        <span className="cs-go">{c.href ? <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" /> : 'Soon'}</span>
+        <span className="cs-go">
+          <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+        </span>
       </span>
-    </>
-  )
-  const quiet = hidden ? { 'aria-hidden': true, tabIndex: -1 } : {}
-  return c.href ? (
-    <a className="cs-item" href={c.href} {...quiet}>
-      {inner}
     </a>
-  ) : (
-    <article className="cs-item is-soon" tabIndex={hidden ? -1 : 0} aria-hidden={hidden || undefined} aria-label={hidden ? undefined : `${c.title} — soon`}>
-      {inner}
-    </article>
   )
 }

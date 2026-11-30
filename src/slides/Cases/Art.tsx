@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react'
-import type { CaseStudy } from '../../data/cases'
+import type { Art as ArtKind } from '../../data/cases'
 
 const v = (vars: Record<string, number>) => vars as CSSProperties
 
 /** Knowledge: three sheets fan out behind one glass tile — every source, one answer. */
-function Knowledge() {
+function Knowledge({ sym }: { sym: string }) {
   return (
     <>
       {[-1, 0, 1].map((k) => (
@@ -25,7 +25,7 @@ function Knowledge() {
       <g className="ca-tile">
         <rect x="318" y="318" width="164" height="164" rx="36" fill="#07060b" stroke="url(#ca-g)" strokeWidth="2.5" />
         <text x="400" y="420" textAnchor="middle" fontSize="64" fontWeight="600" letterSpacing="-2" fill="#fff">
-          Km
+          {sym}
         </text>
       </g>
     </>
@@ -140,7 +140,7 @@ function Ring() {
 }
 
 /** A drawn picture for a case: a soft field of its colour and one quiet motif in the middle. */
-export function Art({ art }: { art: CaseStudy['art'] }) {
+export function Art({ art, sym = 'Km' }: { art: ArtKind; sym?: string }) {
   return (
     <svg className="ca" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <defs>
@@ -150,7 +150,7 @@ export function Art({ art }: { art: CaseStudy['art'] }) {
           <stop offset="1" stopColor="#ffa25c" />
         </linearGradient>
       </defs>
-      {art === 'knowledge' ? <Knowledge /> : art === 'calls' ? <Calls /> : art === 'report' ? <Sheet /> : art === 'graph' ? <Graph /> : art === 'ring' ? <Ring /> : <Leads />}
+      {art === 'knowledge' ? <Knowledge sym={sym} /> : art === 'calls' ? <Calls /> : art === 'report' ? <Sheet /> : art === 'graph' ? <Graph /> : art === 'ring' ? <Ring /> : <Leads />}
     </svg>
   )
 }

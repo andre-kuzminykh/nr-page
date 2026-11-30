@@ -1,22 +1,21 @@
 import type { SlideMeta } from '../data/slides'
+import { L } from '../i18n/lang'
 
 /**
  * The AI Knowledge Management page: its blocks, in order, with the light for each and the menu
- * section it belongs to. (No imports with values: the validation scripts read this file.)
+ * section it belongs to.
  */
 export const KM_SLIDES: SlideMeta[] = [
-  { id: 'overview', label: 'AI Knowledge Management', light: { x: 0.72, y: 0.4, radius: 0.58, energy: 1.05, spread: 1.0 } },
-  { id: 'how', label: 'How it works', nav: 'how', light: { x: 0.2, y: 0.5, radius: 0.5, energy: 0.8, spread: 1.05 } },
-  { id: 'cases', label: 'Use cases', nav: 'cases', light: { x: 0.24, y: 0.32, radius: 0.5, energy: 0.6, spread: 1.1 } },
-  { id: 'pricing', label: 'Pricing', nav: 'pricing', light: { x: 0.5, y: 1.08, radius: 0.55, energy: 0.6, spread: 1.15 } },
-  { id: 'faq', label: 'FAQ', nav: 'faq', light: { x: 0.14, y: 0.92, radius: 0.48, energy: 0.56, spread: 1.05 } },
-  { id: 'start', label: 'Ask your company', nav: 'start', light: { x: 0.5, y: 0.56, radius: 0.62, energy: 1.25, spread: 0.78 } },
+  { id: 'overview', label: L('AI Knowledge Management', 'ИИ-управление знаниями'), light: { x: 0.72, y: 0.4, radius: 0.58, energy: 1.05, spread: 1.0 } },
+  { id: 'how', label: L('How it works', 'Как это работает'), nav: 'how', light: { x: 0.2, y: 0.5, radius: 0.5, energy: 0.8, spread: 1.05 } },
+  { id: 'cases', label: L('Use cases', 'Сценарии'), nav: 'cases', light: { x: 0.24, y: 0.32, radius: 0.5, energy: 0.6, spread: 1.1 } },
+  { id: 'pricing', label: L('Pricing', 'Цены'), nav: 'pricing', light: { x: 0.5, y: 1.08, radius: 0.55, energy: 0.6, spread: 1.15 } },
+  { id: 'start', label: L('Ask your company', 'Спросите свою компанию'), nav: 'start', light: { x: 0.5, y: 0.56, radius: 0.62, energy: 1.25, spread: 0.78 } },
 ]
 
 export const KM_NAV = [
-  { key: 'how', label: 'How it works', target: 'how' },
-  { key: 'cases', label: 'Use cases', target: 'cases' },
-  { key: 'pricing', label: 'Pricing', target: 'pricing' },
-  { key: 'faq', label: 'FAQ', target: 'faq' },
-  { key: 'start', label: 'Contacts', target: 'start' },
+  { key: 'how', label: L('How it works', 'Как это работает'), target: 'how' },
+  { key: 'cases', label: L('Use cases', 'Сценарии'), target: 'cases' },
+  { key: 'pricing', label: L('Pricing', 'Цены'), target: 'pricing' },
+  { key: 'start', label: L('Contacts', 'Контакты'), target: 'start' },
 ]

@@ -1,157 +1,180 @@
 import { ArrowRight, Search, X } from 'lucide-react'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react'
 import { FAMILY } from '../../components/Element/Element'
+import { EmployeeUI } from '../../components/EmployeeUI/EmployeeUI'
+import { Prompt } from '../../components/Prompt/Prompt'
+import { useDemo } from '../../components/Prompt/useDemo'
 import { useDeck, type SlideProps } from '../../components/SlideController/DeckContext'
 import { DEPARTMENT_ICON } from '../../components/ui/icons'
-import { AI_EMPLOYEES, DEPARTMENTS, departmentById, employeeByN, rowOf, type DepartmentId } from '../../data/departments'
+import { employeeHref, employeeUrl } from '../../config/links'
+import { loadFeatures, type Feature } from '../../data/content'
+import { AI_EMPLOYEES, DEPARTMENTS, deptName, employeeByN, rowOf, type DepartmentId } from '../../data/departments'
 import { useInterval } from '../../hooks/useInterval'
-import { isEmployeeOpen } from '../../data/release.ts'
-import { isSlideOpen } from '../../data/slides'
-import { focusEmployee } from '../../lib/events'
+import { L } from '../../i18n/lang'
+import { onFocusEmployee } from '../../lib/events'
+import { ANSWER_MS, KnowledgeSearch } from '../Department/panels/knowledge'
 import './Employees.css'
 
 const d = (ms: number) => ({ '--d': ms }) as CSSProperties
-const normalize = (s: string) => s.toLowerCase().normalize('NFKD')
-/** Until someone interacts, the table walks through its departments one by one. */
-const TOUR: DepartmentId[] = DEPARTMENTS.map((dp) => dp.id)
-/** Wide screens show the card beside the table; narrower ones open it over the table, on tap only. */
-const WIDE = '(min-width: 1101px)'
-const PHONE = '(max-width: 700px)'
-const isWide = () => window.matchMedia?.(WIDE).matches ?? true
+/** Until someone picks an element, the block walks one AI employee of each department. */
+const TOUR = [1, 12, 22, 32, 44, 51, 61, 74, 87, 99]
+const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е')
 
-function useMedia(query: string) {
-  const [on, setOn] = useState(() => window.matchMedia?.(query).matches ?? false)
+/* ---------- the content of the 100, loaded once after the landing has drawn ---------- */
+let cache: Feature[] | null = null
+let pending: Promise<Feature[]> | null = null
+function useFeatures(): Feature[] | null {
+  const [f, setF] = useState<Feature[] | null>(cache)
   useEffect(() => {
-    const mq = window.matchMedia?.(query)
-    if (!mq) return
-    const set = () => setOn(mq.matches)
-    mq.addEventListener('change', set)
-    return () => mq.removeEventListener('change', set)
-  }, [query])
-  return on
+    if (cache) return
+    pending ??= loadFeatures().then((x) => (cache = x))
+    let alive = true
+    pending.then((x) => alive && setF(x)).catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [])
+  return f
 }
 
-function highlight(text: string, query: string): ReactNode {
-  if (!query) return text
-  const i = normalize(text).indexOf(normalize(query))
-  if (i < 0) return text
+/** The content of one AI employee, or what the table itself knows until the content has arrived. */
+function featureOf(all: Feature[] | null, n: number): Feature {
+  const found = all?.[n - 1]
+  if (found) return found
+  const e = employeeByN(n)
+  return { n, symbol: e.symbol, id: '', dept: e.department, name: e.name, line: e.description, about: e.description, how: [], asks: [], tools: [], ready: false }
+}
+
+/**
+ * The bar of an AI employee: its requests type themselves and are sent, then “Try it yourself”.
+ * On the tour it plays one request and hands over to the next AI employee.
+ */
+function EmployeeBar({ f, live, shown, tour, onNext }: { f: Feature; live: boolean; shown: boolean; tour: boolean; onNext: () => void }) {
+  const asks = f.asks.length ? f.asks : [L(`Help me with ${f.name.toLowerCase()}`, `Помоги с задачей: ${f.name.toLowerCase()}`)]
+  const demo = useDemo(tour ? 1 : asks.length, { live, shown, after: 1500 })
+  const next = useRef(onNext)
+  next.current = onNext
+  useEffect(() => {
+    if (tour && demo.bar.tryIt && !demo.own) next.current()
+  }, [tour, demo.bar.tryIt, demo.own])
   return (
-    <>
-      {text.slice(0, i)}
-      <mark>{text.slice(i, i + query.length)}</mark>
-      {text.slice(i + query.length)}
-    </>
+    <Prompt
+      {...demo.bar}
+      label={L(`A request to ${f.name}`, `Запрос: ${f.name}`)}
+      placeholder={L(`Ask ${f.name}`, `Запрос — ${f.name}`)}
+      href={employeeHref(f.n)}
+      text={asks[demo.k]}
+      live={live}
+      delay={500}
+    />
   )
 }
 
-/** 100 AI employees as one periodic table. Neuronium is element 0. */
+/**
+ * 100 AI employees as one periodic table — Neuronium is element 0 — and beside it the chosen one at work:
+ * its name, what it does in two lines, its piece of interface and its bar. The bar types the AI employee's
+ * own requests; what the visitor writes there opens the product at that AI employee. Until the visitor
+ * picks an element, the block walks one AI employee of each department. Search by name (English or
+ * Russian), symbol, number, department or tool. On a phone: the departments as chips, their ten elements,
+ * and the chosen one below.
+ */
 export function EmployeesSlide({ active, shown }: SlideProps) {
-  const { goTo, reducedMotion } = useDeck()
-  const wide = useMedia(WIDE)
-  // On phones the card takes the place of the copy and the search, so the table stays in full view.
-  const phone = useMedia(PHONE)
-  const inText = wide || phone
-  const [sel, setSel] = useState<number | null>(null)
-  const [tour, setTour] = useState(isWide)
+  const { reducedMotion } = useDeck()
+  const feats = useFeatures()
+  const live = active && !reducedMotion
+  const [sel, setSel] = useState(1)
+  const [tour, setTour] = useState(true)
+  const [, setAt] = useState(0)
   const [query, setQuery] = useState('')
-  const [dsel, setDsel] = useState<DepartmentId | null>(() => (isWide() ? TOUR[0] : null))
-  const [hover, setHover] = useState<{ n?: number; d?: DepartmentId } | null>(null)
-  const hoverOff = useRef(0)
-  const hoverOn = (h: { n?: number; d?: DepartmentId }) => (e: ReactPointerEvent) => {
-    // only beside the table: where the card sits above it, it would move the table under the pointer
-    if (e.pointerType !== 'mouse' || !wide) return
-    window.clearTimeout(hoverOff.current)
-    setHover(h)
-  }
-  const hoverOut = () => {
-    window.clearTimeout(hoverOff.current)
-    hoverOff.current = window.setTimeout(() => setHover(null), 140)
-  }
+  const [hover, setHover] = useState<number | null>(null)
+  const [round, setRound] = useState(0)
+  const [held, setHeld] = useState(false)
+  const hoverT = useRef(0)
   const cells = useRef<(HTMLButtonElement | null)[]>([])
-  const wrapRef = useRef<HTMLDivElement>(null)
-  const [pos, setPos] = useState<{ x: number; y: number; side: 'r' | 'l' } | null>(null)
 
+  // leaving the block starts the tour over next time
   useEffect(() => {
     if (!shown) {
-      setSel(null)
-      setTour(isWide())
+      setTour(true)
+      setAt(0)
+      setSel(TOUR[0])
       setQuery('')
-      setDsel(isWide() ? TOUR[0] : null)
+      setHover(null)
+      setRound(0)
     }
   }, [shown])
 
-  useInterval(
-    () => setDsel((cur) => TOUR[(TOUR.indexOf(cur ?? TOUR[0]) + 1) % TOUR.length]),
-    active && tour && !hover && !reducedMotion && !query ? 3600 : null,
+  useEffect(
+    () =>
+      onFocusEmployee((n) => {
+        setTour(false)
+        setSel(n)
+      }),
+    [],
   )
 
-  const q = query.trim()
+  const nextOnTour = useCallback(() => {
+    setAt((a) => {
+      const k = (a + 1) % TOUR.length
+      setSel(TOUR[k])
+      return k
+    })
+  }, [])
+
+  // Knowledge Management shows its own answers, one every ANSWER_MS; on the tour it hands over after one
+  const shownN = hover ?? sel
+  const isKm = shownN === 1
+  useInterval(() => setRound((r) => r + 1), isKm && live && !held ? ANSWER_MS : null)
+  useEffect(() => {
+    if (tour && isKm && round > 0) nextOnTour()
+    // only when a round ends on the tour
+  }, [round])
+
+  const pick = (n: number) => {
+    setTour(false)
+    setHover(null)
+    setSel(n)
+    setRound(0)
+  }
+
+  /* search: names in both languages, symbol, number, department, tools */
+  const q = norm(query.trim())
   const matches = useMemo(() => {
     if (!q) return null
-    const nq = normalize(q)
     return new Set(
-      AI_EMPLOYEES.filter(
-        (e) =>
-          normalize(e.name).includes(nq) ||
-          normalize(e.description).includes(nq) ||
-          normalize(e.symbol) === nq ||
-          normalize(departmentById(e.department).name).includes(nq) ||
-          String(e.n) === nq,
-      ).map((e) => e.n),
+      AI_EMPLOYEES.filter((e) => {
+        const f = featureOf(feats, e.n)
+        const hay = norm([e.name, f.name, e.description, f.line, deptName(e.department), e.department, f.tools.join(' ')].join(' '))
+        return hay.includes(q) || norm(e.symbol) === q || String(e.n) === q
+      }).map((e) => e.n),
     )
-  }, [q])
-
+  }, [q, feats])
   useEffect(() => {
-    if (matches) setDsel(null)
-    if (matches && matches.size && (sel === null || !matches.has(sel))) setSel(Math.min(...matches))
-    if (matches && !matches.size) setSel(null)
-  }, [q])
+    if (matches && matches.size && !matches.has(sel)) pick(Math.min(...matches))
+  }, [matches])
 
-  // Place the card next to the selected element, inside the table.
-  useLayoutEffect(() => {
-    const wrap = wrapRef.current
-    const cell = sel !== null ? cells.current[sel] : null
-    if (inText || !wrap || !cell) {
-      setPos(null)
-      return
-    }
-    const place = () => {
-      const w = wrap.getBoundingClientRect()
-      const c = cell.getBoundingClientRect()
-      const side = c.right - w.left + 300 < w.width ? 'r' : 'l'
-      const y = Math.max(0, Math.min(c.top - w.top - 8, w.height - 236))
-      setPos({ x: side === 'r' ? c.right - w.left + 12 : c.left - w.left - 12, y, side })
-    }
-    place()
-    window.addEventListener('resize', place)
-    return () => window.removeEventListener('resize', place)
-  }, [sel, inText])
-
-  const stopTour = () => setTour(false)
-
-  const select = (n: number) => {
-    stopTour()
-    setDsel(null)
-    setSel(n)
+  const onHover = (n: number) => (e: ReactPointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    window.clearTimeout(hoverT.current)
+    hoverT.current = window.setTimeout(() => setHover(n), 140)
   }
-
-  /** Picking a department lights its row and opens its card; picking it again closes it. */
-  const pickDept = (id: DepartmentId) => {
-    const touring = tour
-    stopTour()
-    setSel(null)
-    setDsel((cur) => (cur === id && !touring ? null : id))
-  }
-
-  const focusCell = (n: number) => {
-    select(n)
-    cells.current[n]?.focus()
+  const offHover = () => {
+    window.clearTimeout(hoverT.current)
+    hoverT.current = window.setTimeout(() => setHover(null), 220)
   }
 
   const onGridKey = (e: KeyboardEvent) => {
     const t = e.target as HTMLElement
     if (!t.dataset.n) return
-    setHover(null)
     const n = Number(t.dataset.n)
     const col = (n - 1) % 10
     let next: number | null = null
@@ -161,211 +184,187 @@ export function EmployeesSlide({ active, shown }: SlideProps) {
     if (e.key === 'ArrowUp') next = n - 10 >= 1 ? n - 10 : n
     if (e.key === 'Home') next = n - col
     if (e.key === 'End') next = n - col + 9
-    if (e.key === 'Escape') {
-      stopTour()
-      setSel(null)
-      setDsel(null)
-      return
-    }
     if (next === null) return
     e.preventDefault()
-    focusCell(next)
+    pick(next)
+    cells.current[next]?.focus()
   }
 
-  // the card follows the pointer first, then the selection
-  const showN = hover ? (hover.n ?? null) : sel
-  const showD = hover ? (hover.d ?? null) : dsel
-  const current = showN !== null ? employeeByN(showN) : null
-  const dept = current ? departmentById(current.department) : null
-  const DeptIcon = dept ? DEPARTMENT_ICON[dept.id] : null
+  const cur = employeeByN(shownN)
+  const f = featureOf(feats, shownN)
+  const row = rowOf(shownN)
+  const dept = DEPARTMENTS[row]
+  const DeptIcon = DEPARTMENT_ICON[dept.id]
+  const phoneDept: DepartmentId = DEPARTMENTS[rowOf(sel)].id
 
-  const selDept = !current && showD ? departmentById(showD) : null
-  const SelDeptIcon = selDept ? DEPARTMENT_ICON[selDept.id] : null
-  const close = () => {
-    stopTour()
-    setSel(null)
-    setDsel(null)
-  }
-
-  const card =
-    current && dept && DeptIcon ? (
-      <article
-        key={current.n}
-        className={`emp__card ${inText ? 'emp__card--side' : `emp__card--${pos?.side ?? 'r'}`}`}
-        style={{ '--x': `${pos?.x ?? 0}px`, '--y': `${pos?.y ?? 0}px`, '--fam': FAMILY[rowOf(current.n)] } as CSSProperties}
-        aria-live="polite"
-      >
-        <div className="emp__card-top">
-          <div className="emp__card-head">
-            <button type="button" className="emp__card-dept" onClick={() => pickDept(dept.id)}>
-              <DeptIcon size={12} strokeWidth={1.7} aria-hidden="true" />
-              {dept.name}
-            </button>
-            <p className="emp__card-no mono">
-              {current.n} · {current.symbol}
-            </p>
-            <h3 className="emp__card-name">{highlight(current.name, q)}</h3>
-          </div>
-          <button type="button" className="emp__card-x" onClick={close} aria-label="Close">
-            <X size={13} strokeWidth={1.8} />
-          </button>
-        </div>
-        <p className="emp__card-desc">{highlight(current.description, q)}</p>
-        {/* only AI employees that are already open on the site lead to their department */}
-        {isSlideOpen(dept.id) && isEmployeeOpen(current.n) && (
-          <div className="emp__card-foot">
+  const table = (
+    <div className="pt ae-pt" role="group" aria-label={L('Periodic table of 100 AI employees', 'Таблица 100 ИИ-сотрудников')} onKeyDown={onGridKey} data-own-keys>
+      <div className="pt__line pt__line--head rv" style={d(160)}>
+        <span className="pt__zero" title={L('Neuronium — the system they all run on', 'Нейроний — система, на которой работают все')}>
+          <span className="pt__n">0</span>
+          <span className="pt__sym">Nr</span>
+        </span>
+        <span className="pt__zero-text">
+          <b>Neuronium</b> · {L('element zero', 'нулевой элемент')}
+        </span>
+      </div>
+      {DEPARTMENTS.map((dp, r) => {
+        const Icon = DEPARTMENT_ICON[dp.id]
+        const rowMatches = matches ? dp.members.filter((m) => matches.has(m.n)).length : null
+        return (
+          <div key={dp.id} className={`pt__line ${rowOf(sel) === r ? 'is-row' : ''}`} style={{ '--fam': FAMILY[r] } as CSSProperties}>
             <button
               type="button"
-              className="text-link"
-              onClick={() => {
-                focusEmployee(current.n)
-                goTo(dept.id)
-              }}
+              className={`pt__label ${rowMatches === 0 ? 'is-dim' : ''} ${row === r ? 'is-active' : ''}`}
+              onClick={() => pick(dp.members[0].n)}
+              aria-label={L(`${dp.name}: 10 AI employees`, `${deptName(dp)}: 10 ИИ-сотрудников`)}
             >
-              Open {dept.name}
-              <ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" />
+              <Icon size={14} strokeWidth={1.6} aria-hidden="true" />
+              <span className="pt__label-name">{deptName(dp)}</span>
+              {rowMatches !== null && rowMatches > 0 && <span className="pt__label-count mono">{rowMatches}</span>}
             </button>
+            {dp.members.map((m, c) => {
+              const isSel = m.n === sel
+              const dim = matches ? !matches.has(m.n) : false
+              const mf = featureOf(feats, m.n)
+              return (
+                <button
+                  key={m.n}
+                  type="button"
+                  ref={(el) => {
+                    cells.current[m.n] = el
+                  }}
+                  data-n={m.n}
+                  data-name={mf.name}
+                  className={`pt__cell ${isSel ? 'is-sel' : ''} ${dim ? 'is-dim' : ''} ${matches && !dim ? 'is-match' : ''} ${tour && isSel ? 'is-tour' : ''}`}
+                  style={{ '--w': r + c, '--c': c } as CSSProperties}
+                  tabIndex={isSel ? 0 : -1}
+                  aria-pressed={isSel}
+                  aria-label={`${m.n}, ${m.symbol}: ${mf.name} — ${deptName(dp)}`}
+                  onClick={() => pick(m.n)}
+                  onPointerEnter={onHover(m.n)}
+                  onPointerLeave={offHover}
+                >
+                  <span className="pt__n">{m.n}</span>
+                  <span className="pt__sym">{m.symbol}</span>
+                </button>
+              )
+            })}
           </div>
-        )}
-      </article>
-    ) : selDept && SelDeptIcon ? (
-      <article
-        key={selDept.id}
-        className={`emp__card emp__card--dept ${inText ? 'emp__card--side' : `emp__card--dock ${DEPARTMENTS.indexOf(selDept) >= 5 ? 'is-top' : ''}`}`}
-        style={{ '--fam': FAMILY[DEPARTMENTS.indexOf(selDept)] } as CSSProperties}
-        aria-live="polite"
-      >
-        <p className="emp__card-dept">
-          <SelDeptIcon size={12} strokeWidth={1.7} aria-hidden="true" />
-          Department · 10 AI employees
-        </p>
-        <h3 className="emp__dept-name">{selDept.name}</h3>
-        <p className="emp__dept-line">{selDept.headline.join(' ')}</p>
-        <p className="emp__card-desc">{selDept.description}</p>
-        {isSlideOpen(selDept.id) && (
-          <div className="emp__card-foot">
-            <button type="button" className="text-link" onClick={() => goTo(selDept.id)}>
-              Open {selDept.name}
-              <ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" />
-            </button>
-          </div>
-        )}
-      </article>
-    ) : null
+        )
+      })}
+    </div>
+  )
 
   return (
-    <div className={`slide__frame emp ${phone && card ? 'has-card' : ''}`}>
-      <div className="emp__text">
-        <h2 className="h2 emp__title">
-          <span className="mask" style={d(40)}>
-            <span>100 AI employees.</span>
-          </span>
-          <span className="mask" style={d(120)}>
-            <span>Ready to work.</span>
-          </span>
-        </h2>
-        <p className="emp__copy rv" style={d(260)}>
-          Ten departments, ten AI employees in each — every one of them an element. Neuronium is element
-          zero: the system they all run on.
+    <div className="slide__frame ae" style={{ '--fam': FAMILY[row] } as CSSProperties}>
+      {/* ---------- the table ---------- */}
+      <div className="ae__nav">
+        <p className="ae__kicker mono rv" style={d(0)}>
+          {L('100 AI employees · 10 departments', '100 ИИ-сотрудников · 10 отделов')}
         </p>
-        <div className="emp__search rv" style={d(360)}>
+        <div className="emp__search ae__search rv" style={d(80)}>
           <Search size={15} strokeWidth={1.7} aria-hidden="true" />
           <input
             type="search"
             value={query}
-            onChange={(e) => {
-              stopTour()
-              setQuery(e.target.value)
-            }}
+            onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Escape') setQuery('')
+              if (e.key === 'Enter' && matches?.size) pick(Math.min(...matches))
             }}
-            placeholder="Search 100 AI employees"
-            aria-label="Search AI employees"
-            aria-describedby="emp-status"
+            placeholder={L('Find an AI employee: sales, Gmail, Sq…', 'Найти ИИ-сотрудника: продажи, Gmail, Sq…')}
+            aria-label={L('Search AI employees', 'Поиск ИИ-сотрудников')}
           />
-          {matches && (
-            <span className={`emp__count mono ${matches.size ? '' : 'is-none'}`} aria-hidden="true">
-              {matches.size}
-            </span>
-          )}
+          {matches && <span className={`emp__count mono ${matches.size ? '' : 'is-none'}`}>{matches.size}</span>}
           {query && (
-            <button type="button" className="emp__clear" onClick={() => setQuery('')} aria-label="Clear search">
+            <button type="button" className="emp__clear" onClick={() => setQuery('')} aria-label={L('Clear search', 'Очистить поиск')}>
               <X size={14} strokeWidth={1.8} />
             </button>
           )}
         </div>
-        <p id="emp-status" className="sr-only" aria-live="polite">
-          {matches ? (matches.size ? `${matches.size} match “${q}”` : `Nothing matches “${q}”`) : ''}
-        </p>
-        {(wide || (phone && card)) && (
-          <div className="emp__side rv" style={d(460)}>
-            {card}
-          </div>
-        )}
-      </div>
 
-      <div className="emp__table-wrap" ref={wrapRef}>
-        <div className={`pt ${dsel ? 'has-dept' : ''} ${tour ? 'is-tour' : ''}`} role="group" aria-label="Periodic table of 100 AI employees" onKeyDown={onGridKey} data-own-keys>
-          <div className="pt__line pt__line--head rv" style={d(200)}>
-            <span className="pt__zero" aria-label="Element 0: Nr, Neuronium">
-              <span className="pt__n">0</span>
-              <span className="pt__sym">Nr</span>
-            </span>
-          </div>
+        <div className="ae__table">{table}</div>
 
+        {/* phones: the departments as chips, then the chosen department's ten elements */}
+        <div className="ae__chips" role="group" aria-label={L('Departments', 'Отделы')}>
           {DEPARTMENTS.map((dp, r) => {
             const Icon = DEPARTMENT_ICON[dp.id]
-            const rowMatches = matches ? dp.members.filter((m) => matches.has(m.n)).length : null
+            const n = matches ? dp.members.filter((m) => matches.has(m.n)).length : null
             return (
-              <div key={dp.id} className={`pt__line ${dsel === dp.id ? 'is-row' : ''}`} style={{ '--fam': FAMILY[r] } as CSSProperties}>
-                <button
-                  type="button"
-                  className={`pt__label ${rowMatches === 0 ? 'is-dim' : ''} ${current?.department === dp.id ? 'is-active' : ''}`}
-                  onClick={() => pickDept(dp.id)}
-                  onDoubleClick={() => goTo(dp.id)}
-                  onPointerEnter={hoverOn({ d: dp.id })}
-                  onPointerLeave={hoverOut}
-                  aria-pressed={dsel === dp.id}
-                  aria-label={`${dp.name}: 10 AI employees`}
-                >
-                  <Icon size={14} strokeWidth={1.6} aria-hidden="true" />
-                  <span className="pt__label-name">{dp.name}</span>
-                  {rowMatches !== null && rowMatches > 0 && <span className="pt__label-count mono">{rowMatches}</span>}
-                </button>
-                {dp.members.map((m, c) => {
-                  const isSel = m.n === sel
-                  const dim = matches ? !matches.has(m.n) : false
-                  return (
-                    <button
-                      key={m.n}
-                      type="button"
-                      ref={(el) => {
-                        cells.current[m.n] = el
-                      }}
-                      data-n={m.n}
-                      data-name={m.name}
-                      className={`pt__cell ${isSel ? 'is-sel' : ''} ${dim ? 'is-dim' : ''} ${matches && !dim ? 'is-match' : ''}`}
-                      style={{ '--w': r + c, '--c': c } as CSSProperties}
-                      tabIndex={isSel || (sel === null && m.n === 1) ? 0 : -1}
-                      aria-pressed={isSel}
-                      aria-label={`${m.n}, ${m.symbol}: ${m.name} — ${dp.name}`}
-                      onClick={() => select(m.n)}
-                      onPointerEnter={hoverOn({ n: m.n })}
-                      onPointerLeave={hoverOut}
-                    >
-                      <span className="pt__n">{m.n}</span>
-                      <span className="pt__sym">{m.symbol}</span>
-                    </button>
-                  )
-                })}
-              </div>
+              <button
+                key={dp.id}
+                type="button"
+                className={`ae__chip ${phoneDept === dp.id ? 'is-on' : ''} ${n === 0 ? 'is-dim' : ''}`}
+                style={{ '--fam': FAMILY[r] } as CSSProperties}
+                aria-pressed={phoneDept === dp.id}
+                onClick={() => pick(dp.members[0].n)}
+              >
+                <Icon size={13} strokeWidth={1.7} aria-hidden="true" />
+                {deptName(dp)}
+                {n ? <span className="mono">{n}</span> : null}
+              </button>
             )
           })}
         </div>
-
-        {!inText && (pos || dsel) && card}
+        <div className="ae__row" style={{ '--fam': FAMILY[rowOf(sel)] } as CSSProperties}>
+          {DEPARTMENTS[rowOf(sel)].members.map((m, c) => (
+            <button
+              key={m.n}
+              type="button"
+              className={`pt__cell ${m.n === sel ? 'is-sel' : ''} ${matches && !matches.has(m.n) ? 'is-dim' : ''}`}
+              style={{ '--w': c, '--c': c } as CSSProperties}
+              aria-pressed={m.n === sel}
+              aria-label={`${m.n}, ${m.symbol}: ${featureOf(feats, m.n).name}`}
+              onClick={() => pick(m.n)}
+            >
+              <span className="pt__n">{m.n}</span>
+              <span className="pt__sym">{m.symbol}</span>
+            </button>
+          ))}
+        </div>
       </div>
+
+      {/* ---------- the chosen AI employee at work ---------- */}
+      <article className="ae__card" aria-live="polite" aria-label={f.name}>
+        <div className="ae__id rv" style={d(120)}>
+          <span className="ae__el" aria-hidden="true">
+            <span className="ae__el-n">{cur.n}</span>
+            <span className="ae__el-sym">{cur.symbol}</span>
+          </span>
+          <span className="ae__dept">
+            <DeptIcon size={13} strokeWidth={1.7} aria-hidden="true" />
+            {deptName(dept)}
+          </span>
+          <span className="ae__of mono">{L(`${cur.n} of 100`, `${cur.n} из 100`)}</span>
+        </div>
+        <h2 key={`t${shownN}`} className="ae__name">
+          {f.name}
+        </h2>
+        <p key={`l${shownN}`} className="ae__line">
+          {f.line}
+        </p>
+
+        <div className={`ae__work ${isKm ? 'is-km' : ''}`}>
+          {isKm ? (
+            <div className="ae__km">
+              <KnowledgeSearch sel={1} live={live} round={round} hold={setHeld} />
+            </div>
+          ) : (
+            <>
+              <EmployeeUI key={`p${shownN}`} n={shownN} live={live} />
+              <div className="ae__bar">
+                <EmployeeBar key={`b${shownN}-${tour ? 't' : 'o'}`} f={f} live={live && hover === null} shown={shown} tour={tour} onNext={nextOnTour} />
+              </div>
+            </>
+          )}
+        </div>
+
+        <a className="more ae__more" href={employeeUrl(shownN)}>
+          {L(`About ${f.name}`, `Подробнее: ${f.name}`)}
+          <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
+        </a>
+      </article>
     </div>
   )
 }

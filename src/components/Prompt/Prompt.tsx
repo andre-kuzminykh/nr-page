@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react'
 import { useId, useRef, useState, type FormEvent } from 'react'
+import { L } from '../../i18n/lang'
 import { Type } from '../Kit/Kit'
 import './Prompt.css'
 
@@ -25,6 +26,8 @@ export interface PromptProps {
   onTake?: () => void
   /** The visitor left it empty again. */
   onLeave?: () => void
+  /** What the visitor has typed so far (the AI Superagent's brain follows it). */
+  onInput?: (value: string) => void
   /** Sending it empty still goes (to `href('')`); otherwise an empty send just puts the caret in. */
   goEmpty?: boolean
   className?: string
@@ -47,6 +50,7 @@ export function Prompt({
   tryIt = false,
   onTake,
   onLeave,
+  onInput,
   goEmpty = false,
   className = '',
 }: PromptProps) {
@@ -94,7 +98,10 @@ export function Prompt({
         autoComplete="off"
         enterKeyHint="send"
         placeholder={demo || inviting ? '' : placeholder}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={(e) => {
+          setValue(e.target.value)
+          onInput?.(e.target.value)
+        }}
         onFocus={() => {
           if (own) return
           setOwn(true)
@@ -114,11 +121,11 @@ export function Prompt({
       )}
       {inviting && (
         <span className="prompt__try" aria-hidden="true">
-          <span>Try it yourself</span>
+          <span>{L('Try it yourself', 'Попробуйте сами')}</span>
           <i className="prompt__caret" />
         </span>
       )}
-      <button type="submit" className="prompt__go" aria-label="Send">
+      <button type="submit" className="prompt__go" aria-label={L('Send', 'Отправить')}>
         <ArrowUp size={17} strokeWidth={2} aria-hidden="true" />
       </button>
       <i className="prompt__scan" aria-hidden="true" />

@@ -9,6 +9,8 @@
  * Nothing is marked as released until it is confirmed — see README → "Availability".
  */
 
+import { L } from '../i18n/lang.ts'
+
 export type DepartmentId =
   | 'management'
   | 'hr'
@@ -298,3 +300,65 @@ export const AVAILABILITY_LABEL: Record<Availability, string> = {
   planned: 'Planned',
   scope: 'Product scope',
 }
+
+/** The departments in Russian: the name, the two-line headline and the line under it. */
+const DEPT_RU: Record<DepartmentId, { name: string; headline: [string, string]; description: string }> = {
+  management: {
+    name: 'Менеджмент',
+    headline: ['От целей и задач', 'до вашего календаря.'],
+    description: 'Цели, задачи, проекты, встречи и команда в одном реестре — вместе с вашими Google-инструментами.',
+  },
+  hr: {
+    name: 'HR',
+    headline: ['Нужные навыки.', 'Вырастить или нанять.'],
+    description: 'Опишите роль и навыки, найдите и проведите собеседования, введите в работу — и развивайте команду дальше.',
+  },
+  marketing: {
+    name: 'Маркетинг',
+    headline: ['От идеи бизнеса', 'до концепции продукта.'],
+    description: 'Изучите рынок, конкурентов и клиентов — и соберите позиционирование, бизнес-модель, бренд и выход на рынок.',
+  },
+  smm: {
+    name: 'SMM',
+    headline: ['Контент для каждой', 'соцсети.'],
+    description: 'Планируйте, пишите, рисуйте, снимайте и публикуйте — потом отвечайте на комментарии и учитесь у аудитории.',
+  },
+  sales: {
+    name: 'Продажи',
+    headline: ['Продажи по порядку.', 'От первого касания до оплаты.'],
+    description: 'Найдите нужные компании, напишите каждой лично, квалифицируйте, назначьте встречи — и видьте всю воронку.',
+  },
+  support: {
+    name: 'Поддержка',
+    headline: ['Поддержка', 'в каждом канале.'],
+    description: 'Ответы из проверенных знаний в почте, на сайте и в мессенджерах — и каждая проблема превращается в баг-репорт или запрос на доработку.',
+  },
+  analytics: {
+    name: 'Аналитика',
+    headline: ['Исследования, требования', 'и решения.'],
+    description: 'Глубокие исследования, анализ данных, требования к продукту и сравнение вариантов перед решением.',
+  },
+  design: {
+    name: 'Дизайн',
+    headline: ['От дизайн-системы', 'до проверенного прототипа.'],
+    description: 'Креатив, дизайн-система, лендинги, сценарии и интерфейсы — и проверка на пользователях до запуска.',
+  },
+  development: {
+    name: 'Разработка',
+    headline: ['Код написан,', 'проверен и отревьюен.'],
+    description: 'Фронтенд, бэкенд, базы данных, ИИ и интеграции — с тестами, отладкой, рефакторингом и ревью.',
+  },
+  engineering: {
+    name: 'Инжиниринг',
+    headline: ['Выпускайте спокойно.', 'Работайте без сбоев.'],
+    description: 'Доступы, инфраструктура, безопасность, CI/CD, резервные копии и мониторинг — и разбор инцидентов.',
+  },
+}
+
+/** A department's name, headline and line in the current language. */
+export const deptName = (d: Department | DepartmentId): string => {
+  const dep = typeof d === 'string' ? departmentById(d) : d
+  return L(dep.name, DEPT_RU[dep.id].name)
+}
+export const deptHeadline = (d: Department): [string, string] => L(d.headline, DEPT_RU[d.id].headline)
+export const deptDescription = (d: Department): string => L(d.description, DEPT_RU[d.id].description)

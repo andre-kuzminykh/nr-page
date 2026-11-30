@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import type { Figure, Scenario } from './content'
+import { L } from '../i18n/lang'
+import { STATUS_RU, type Figure, type Scenario } from './content'
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties
 
@@ -41,7 +42,7 @@ function FigureTile({ f, i, run }: { f: Figure; i: number; run: boolean }) {
 }
 
 /** One measure against plan, as a ring: the arc grows to the value, a tick marks where it should be by now. */
-export function Ring({ value, expected, label, run }: { value: number; expected: number; label: string; run: boolean }) {
+export function Ring({ value, expected, label, run, word = 'expected' }: { value: number; expected: number; label: string; run: boolean; word?: string }) {
   const n = useCount(value, run, 300, 1200)
   const r = 52
   const c = 2 * Math.PI * r
@@ -65,7 +66,7 @@ export function Ring({ value, expected, label, run }: { value: number; expected:
         <small>%</small>
       </span>
       <span className="kr-ring__l">
-        {label} · {expected}% expected
+        {label} · {expected}% {word}
       </span>
     </div>
   )
@@ -86,7 +87,7 @@ export function Report({ s, run }: { s: Scenario; run: boolean }) {
       </p>
       {(s.figures.length > 0 || s.chart) && (
         <div className={`kr-data ${ring ? 'has-ring' : ''}`} style={next()}>
-          {ring && <Ring {...ring} run={run} />}
+          {ring && <Ring {...ring} run={run} word={s.words.expected} />}
           {s.figures.length > 0 && (
             <div className="kr-figs">
               {s.figures.map((f, i) => (
@@ -118,7 +119,7 @@ export function Report({ s, run }: { s: Scenario; run: boolean }) {
           <ul>
             {s.findings.map((f) => (
               <li key={f.text}>
-                <span className={`kr-badge is-${f.status.toLowerCase()}`}>{f.status}</span>
+                <span className={`kr-badge is-${f.status.toLowerCase()}`}>{L(f.status, STATUS_RU[f.status])}</span>
                 <span className="kr-part__t">{f.text}</span>
                 <span className="kr-cites">
                   {f.cites.map((c) => (

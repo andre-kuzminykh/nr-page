@@ -3,18 +3,24 @@ import { Prompt } from '../../components/Prompt/Prompt'
 import { useDemo } from '../../components/Prompt/useDemo'
 import { useDeck, type SlideProps } from '../../components/SlideController/DeckContext'
 import { taskHref } from '../../config/links'
+import { L } from '../../i18n/lang'
 import './Hero.css'
 
 const d = (ms: number) => ({ '--d': ms }) as CSSProperties
 const WORD = 'NEURONIUM'
 /** Business tasks the bar types by itself before it says “Try it yourself”. */
-const TASKS = ['Plan the launch of our new product', 'Prepare the Monday review for the team', 'Find out why our market review is behind']
+const TASKS = () =>
+  L(
+    ['Plan the launch of our new product', 'Prepare the Monday review for the team', 'Find out why our market review is behind'],
+    ['Спланируй запуск нашего нового продукта', 'Подготовь понедельничный обзор для команды', 'Выясни, почему обзор рынка отстаёт от плана'],
+  )
 
 /** Main block: the name, very large — then what it is, and the bar to give it a business task. */
 export function HeroSlide({ active, shown }: SlideProps) {
   const { reducedMotion } = useDeck()
   const live = active && !reducedMotion
-  const demo = useDemo(TASKS.length, { live, shown, after: 1400 })
+  const tasks = TASKS()
+  const demo = useDemo(tasks.length, { live, shown, after: 1400 })
   const word = useRef<HTMLHeadingElement>(null)
   const line = useRef<HTMLParagraphElement>(null)
 
@@ -48,7 +54,7 @@ export function HeroSlide({ active, shown }: SlideProps) {
   return (
     <div className="slide__frame hero">
       <div className="hero__main">
-        <h1 ref={word} className="hero__word" aria-label="Neuronium">
+        <h1 ref={word} className="hero__word" aria-label={L('Neuronium', 'Нейроний')}>
           {WORD.split('').map((ch, i) => (
             <span key={i} className="hero__slot" aria-hidden="true">
               <span className="hero__ch" style={{ '--i': i } as CSSProperties}>
@@ -62,19 +68,19 @@ export function HeroSlide({ active, shown }: SlideProps) {
         </div>
         <p ref={line} className="hero__line">
           <span className="hero__run rv" style={d(560)}>
-            Run AI Business
+            {L('Run AI Business', 'Управляйте ИИ-бизнесом')}
           </span>
           <span className="hero__os rv" style={d(640)}>
-            with AI Operating System
+            {L('with AI Operating System', 'с ИИ-операционной системой')}
           </span>
         </p>
         <div className="hero__bar rv" style={d(780)}>
           <Prompt
             {...demo.bar}
-            label="Your business task"
-            placeholder="Describe your business task"
+            label={L('Your business task', 'Задача вашего бизнеса')}
+            placeholder={L('Describe your business task', 'Опишите задачу бизнеса')}
             href={taskHref}
-            text={TASKS[demo.k]}
+            text={tasks[demo.k]}
             live={live}
             delay={demo.k === 0 ? 1900 : 500}
           />

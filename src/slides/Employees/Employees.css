@@ -1,34 +1,28 @@
-.emp {
+/* =========================================================
+   AI Employees: the periodic table of the 100 and, beside it,
+   the chosen one at work — its name, two lines, its piece of
+   interface and its bar. Phones: department chips, its ten
+   elements, and the chosen one below.
+   ========================================================= */
+.ae {
   display: grid;
-  grid-template-columns: minmax(250px, 1fr) auto;
-  justify-content: space-between;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(28px, 4vw, 72px);
+  gap: clamp(28px, 4.2vw, 76px);
 }
 
-.emp__text {
+.ae__nav {
   display: flex;
   flex-direction: column;
-  align-self: start;
-  gap: clamp(14px, 2.4vh, 24px);
-  max-width: 28rem;
-  container-type: inline-size;
+  gap: clamp(10px, 1.6vh, 16px);
+  min-width: 0;
 }
 
-.emp__title {
-  /* “100 AI employees.” (7.6em) always fits the column */
-  font-size: min(clamp(30px, min(3.5vw, 5.8vh), 54px), calc(100cqi / 7.85));
-}
-
-.emp__title .mask {
-  white-space: nowrap;
-}
-
-.emp__copy {
-  font-size: var(--fs-lead);
-  line-height: 1.5;
+.ae__kicker {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--muted);
-  text-wrap: pretty;
 }
 
 .emp__search {
@@ -365,321 +359,290 @@
     0 14px 30px -12px var(--fam);
 }
 
-/* ---------- selected element card ---------- */
-.emp__card {
-  position: absolute;
-  top: var(--y);
-  left: var(--x);
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 288px;
-  padding: 14px;
-  border-radius: 16px;
-  border: 1px solid color-mix(in oklab, var(--fam) 45%, rgb(255 255 255 / 0.1));
-  background: rgb(12 10 18 / 0.97);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 30px 80px -30px color-mix(in oklab, var(--fam) 60%, rgb(0 0 0 / 0.8));
-  animation: emp-card 420ms var(--ease-out);
+
+/* the table, compact enough to sit beside the chosen one */
+.ae-pt {
+  --cell: clamp(30px, min(4.9vh, 3.05vw), 50px);
+  --gap: max(3px, calc(var(--cell) * 0.08));
+  --label: clamp(118px, 9.2vw, 142px);
 }
 
-/* On wide screens the card sits in the text column, so the table stays fully visible. */
-/* On wide screens the card sits in the text column, so the table stays fully visible.
-   It is set as type, not as a box: what the department or the AI employee does, large enough to read. */
-.emp__side {
-  min-height: 250px;
-}
-
-.emp__card--side {
-  position: relative;
-  top: auto;
-  left: auto;
-  width: 100%;
-  min-height: 250px;
-  padding: 18px 0 0;
-  gap: 10px;
-  border: 0;
-  border-top: 1px solid color-mix(in oklab, var(--fam) 55%, transparent);
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-.emp__card--side .emp__card-dept {
-  font-size: 11px;
-}
-
-.emp__card--side .emp__dept-name {
-  font-size: clamp(28px, 2.6vw, 38px);
-}
-
-.emp__card--side .emp__dept-line {
-  font-size: clamp(20px, 1.8vw, 26px);
-  line-height: 1.28;
-  letter-spacing: -0.015em;
-}
-
-.emp__card--side .emp__card-no {
+.ae-pt .pt__label {
   font-size: 12.5px;
+  margin-right: 2px;
+  padding: 0 8px 0 8px;
+  gap: 7px;
 }
 
-.emp__card--side .emp__card-name {
-  margin-top: 2px;
-  font-size: clamp(24px, 2.2vw, 32px);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+/* the row of the chosen one stays a little lit */
+.ae-pt .pt__line.is-row .pt__label {
+  color: #fff;
 }
 
-.emp__card--side .emp__card-desc {
-  font-size: clamp(15px, 1.22vw, 17.5px);
-  line-height: 1.55;
-  color: rgb(var(--fg-rgb) / 0.74);
+/* on the tour the chosen element breathes */
+.pt__cell.is-tour {
+  animation: ae-breathe 2.4s ease-in-out infinite;
 }
 
-.emp__card--side .emp__card-x {
-  position: absolute;
-  top: 12px;
-  right: 0;
-}
-
-.emp__card--side .emp__card-foot {
-  margin-top: auto;
-  justify-content: flex-end;
-}
-
-.emp__card--l {
-  transform: translateX(-100%);
-}
-
-@keyframes emp-card {
-  from {
-    opacity: 0;
-    translate: 0 8px;
+@keyframes ae-breathe {
+  50% {
+    box-shadow:
+      0 0 0 1.5px var(--fam),
+      0 0 0 4px rgb(0 0 0 / 0.6),
+      0 14px 40px -4px var(--fam);
   }
 }
 
-.emp__card-top {
+/* phones only */
+.ae__chips,
+.ae__row {
+  display: none;
+}
+
+/* ---------- the chosen one ---------- */
+.ae__card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.8vh, 18px);
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.ae__id {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.emp__card-head {
-  flex: 1;
-  min-width: 0;
+.ae__el {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 52px;
+  height: 52px;
+  padding: 6px 7px;
+  border-radius: 10px;
+  background: #000;
+  box-shadow:
+    0 0 0 1.5px var(--fam),
+    0 12px 32px -10px var(--fam);
+  line-height: 1;
+  transition: box-shadow 500ms var(--ease-out);
 }
 
-button.emp__card-dept:hover,
-button.emp__card-dept:focus-visible {
+.ae__el-n {
+  font-size: 9.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in oklab, var(--fam) 55%, #fff);
+}
+
+.ae__el-sym {
+  align-self: center;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: #fff;
 }
 
-.emp__card-dept {
+.ae__dept {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 520;
+  color: var(--fg);
+}
+
+.ae__dept svg {
+  color: var(--fam);
+}
+
+.ae__of {
+  margin-left: auto;
+  font-size: 10.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: color-mix(in oklab, var(--fam) 60%, #fff);
+  color: var(--muted);
 }
 
-.emp__card-name {
-  margin-top: 3px;
-  font-size: 16px;
+.ae__name {
+  font-size: min(clamp(30px, min(3.6vw, 5.8vh), 58px), 9.2cqi);
   font-weight: 560;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  animation: ae-swap 560ms var(--ease-out);
 }
 
-.emp__card-x {
-  align-self: flex-start;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  color: var(--muted);
+/* what it does: always two lines under the name */
+.ae__line {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.9em;
+  max-width: 40rem;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: rgb(var(--fg-rgb) / 0.74);
+  text-wrap: pretty;
+  animation: ae-swap 560ms var(--ease-out) 60ms backwards;
 }
 
-.emp__card-x:hover {
-  color: var(--fg);
-  background: rgb(255 255 255 / 0.08);
+@keyframes ae-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
-.emp__card-desc {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.emp__card-foot {
+.ae__work {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ae__bar {
+  max-width: 40rem;
+}
+
+.ae__work.is-km .ae__km {
+  min-height: calc(clamp(150px, 31vh, 330px) + 72px);
+  display: flex;
+  flex-direction: column;
   justify-content: flex-end;
-  gap: 10px;
 }
 
-.emp__avail {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+.ae__more {
+  align-self: flex-start;
 }
 
-.emp__avail-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  border: 1px solid var(--fg-60);
-}
-
-.emp__avail-dot--available {
-  border: 0;
-  background: #3ecf8e;
-}
-
-mark {
-  background: rgb(214 60 245 / 0.3);
-  color: inherit;
-  border-radius: 3px;
-  padding: 0 1px;
-}
-
-@media (max-width: 1180px) {
-  .emp {
-    grid-template-columns: minmax(220px, 1fr) auto;
-  }
-  .pt {
-    --cell: min(6vh, 4.9vw, 58px);
-    --label: 122px;
-  }
-}
-
+/* ---------- narrower screens ---------- */
 @media (max-width: 1100px) {
-  .emp {
+  .ae {
     grid-template-columns: 1fr;
-    justify-items: center;
     align-content: center;
-    gap: 18px;
+    gap: 22px;
   }
-  .emp__text {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 10px 28px;
-    max-width: none;
-    width: 100%;
+  .ae-pt {
+    --cell: min(4.4vh, calc((100vw - 2 * var(--gutter) - var(--label) - 40px) / 10), 50px);
   }
-  .emp__title {
-    grid-row: 1 / span 2;
-    font-size: clamp(28px, 4.6vw, 48px);
+  .ae__nav {
+    align-items: center;
   }
-  .emp__copy {
-    display: none;
+  .ae__search {
+    width: min(100%, 420px);
   }
-  .emp__search {
-    width: 300px;
-  }
-  .pt {
-    --cell: min(5.3vh, calc((100vw - 2 * var(--gutter) - var(--label) - 40px) / 10), 56px);
-    --gap: 4px;
+  .ae-ui.dept__stage {
+    --wh: clamp(140px, 22vh, 260px);
   }
 }
 
 @media (max-width: 700px) {
-  .emp {
-    justify-items: stretch;
+  .ae {
     align-content: start;
     align-content: safe center;
-    gap: 12px;
+    gap: 14px;
   }
-  .emp__text {
-    display: flex;
-    flex-direction: column;
+  .ae__nav {
     align-items: stretch;
+    gap: 10px;
   }
-  .emp__title {
-    font-size: clamp(27px, 7vw, 40px);
-  }
-  .emp__title .mask {
-    white-space: normal;
-  }
-  .emp__copy {
-    display: block;
-    font-size: 13.5px;
-  }
-  .emp__search {
+  .ae__search {
     width: 100%;
     height: 40px;
   }
-  .emp__status {
+  .ae__table {
     display: none;
   }
-  .pt {
-    --label: 20px;
-    --gap: 3px;
-    --cell: calc((100vw - 2 * var(--gutter) - 20px - 10 * 3px) / 10);
+  .ae__chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 2px var(--gutter);
+    scrollbar-width: none;
   }
-  .pt__label-name,
-  .pt__label-count,
-  .pt__cell::before {
+  .ae__chips::-webkit-scrollbar {
     display: none;
   }
-  .pt__label {
-    padding: 0;
-    justify-content: center;
+  .ae__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    font-size: 13px;
+    color: rgb(var(--fg-rgb) / 0.75);
+    white-space: nowrap;
   }
-  .pt__zero-text {
-    font-size: 8.5px;
-    padding-left: 6px;
+  .ae__chip svg {
+    color: var(--fam);
   }
-  .emp__card {
-    left: 0;
-    right: 0;
-    top: auto;
-    bottom: 0;
-    width: auto;
-    transform: none;
+  .ae__chip .mono {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--fam);
+    color: #fff;
   }
-}
-
-@media (max-width: 700px) {
-  .emp.has-card .emp__copy,
-  .emp.has-card .emp__search {
-    display: none;
+  .ae__chip.is-on {
+    color: #fff;
+    border-color: color-mix(in oklab, var(--fam) 70%, transparent);
+    background: color-mix(in oklab, var(--fam) 22%, transparent);
   }
-  .emp__side,
-  .emp__card--side {
-    min-height: 0;
-    padding-top: 12px;
+  .ae__chip.is-dim {
+    opacity: 0.4;
+  }
+  .ae__row {
+    --cell: calc((100vw - 2 * var(--gutter) - 4 * 6px) / 5);
+    display: grid;
+    grid-template-columns: repeat(5, var(--cell));
     gap: 6px;
   }
-  .emp__card--side .emp__dept-name {
-    font-size: 24px;
+  .ae__row .pt__cell {
+    height: min(var(--cell), 54px);
   }
-  .emp__card--side .emp__dept-line {
-    font-size: 16px;
+  .ae__row .pt__cell::before {
+    display: none;
   }
-  .emp__card--side .emp__card-name {
-    font-size: 21px;
+  .ae__el {
+    width: 42px;
+    height: 42px;
+    padding: 5px 6px;
   }
-  .emp__card--side .emp__card-desc {
-    font-size: 13.5px;
+  .ae__el-sym {
+    font-size: 17px;
+  }
+  .ae__name {
+    font-size: clamp(25px, 7.4vw, 34px);
+  }
+  .ae__line {
+    font-size: 14px;
+  }
+  .ae-ui.dept__stage {
+    --wh: clamp(120px, 24vh, 220px);
+  }
+  .ae__work.is-km .ae__km {
+    min-height: 0;
   }
 }
 
 @media (max-width: 700px) and (max-height: 720px) {
-  .emp__copy {
+  .ae-ui.dept__stage,
+  .ae__kicker {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt__cell.is-tour,
+  .ae__name,
+  .ae__line,
+  .ae-ui__in {
+    animation: none;
   }
 }

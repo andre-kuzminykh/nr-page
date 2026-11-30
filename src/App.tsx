@@ -4,12 +4,12 @@ import { Deck } from './components/Deck/Deck'
 import { TopNav } from './components/Nav/TopNav'
 import type { SlideProps } from './components/SlideController/DeckContext'
 import { SLIDES, type SlideMeta } from './data/slides'
+import { L } from './i18n/lang'
 import { CasesSlide } from './slides/Cases/CasesSlide'
 import { ContextSlide } from './slides/Context/ContextSlide'
 import { CustomSlide } from './slides/Custom/CustomSlide'
 import { DepartmentSlide } from './slides/Department/DepartmentSlide'
 import { EmployeesSlide } from './slides/Employees/EmployeesSlide'
-import { FaqSlide } from './slides/Faq/FaqSlide'
 import { FinalSlide } from './slides/Final/FinalSlide'
 import { HeroSlide } from './slides/Hero/HeroSlide'
 import { PricingSlide } from './slides/Pricing/PricingSlide'
@@ -21,7 +21,6 @@ const COMPONENTS: Record<string, ComponentType<SlideProps>> = {
   custom: CustomSlide,
   cases: CasesSlide,
   pricing: PricingSlide,
-  faq: FaqSlide,
   start: FinalSlide,
 }
 
@@ -31,12 +30,13 @@ const render = (s: SlideMeta, p: SlideProps) => {
   return <Component {...p} />
 }
 
-const title = (s: SlideMeta, i: number) => (i === 0 ? 'Neuronium — AI Operating System' : `${s.label} — Neuronium`)
+const title = (s: SlideMeta, i: number) =>
+  i === 0 ? L('Neuronium — AI Operating System', 'Нейроний — ИИ-операционная система') : `${s.label} — ${L('Neuronium', 'Нейроний')}`
 
 /** The landing: its blocks, in the deck. */
 export function App() {
   return (
-    <Deck slides={SLIDES} render={render} nav={<TopNav />} title={title} skip={{ to: 'context', label: 'Skip to the platform' }}>
+    <Deck slides={SLIDES} render={render} nav={<TopNav />} title={title} skip={{ to: 'context', label: L('Skip to the platform', 'К платформе') }}>
       <ContactWidget />
     </Deck>
   )

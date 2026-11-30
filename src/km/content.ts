@@ -4,10 +4,13 @@
  * product's demo workspace (its goals, tasks and people are samples).
  */
 
-import { WORKFORCE_HOUR } from '../data/pricing'
+import { lang } from '../i18n/lang'
 
 export type Tone = 'ok' | 'warn' | 'bad' | 'plain'
 export type Status = 'Calculated' | 'Confirmed' | 'Hypothesis'
+
+/** A finding's status as the report says it. */
+export const STATUS_RU: Record<Status, string> = { Calculated: 'Рассчитано', Confirmed: 'Подтверждено', Hypothesis: 'Гипотеза' }
 
 export interface Figure {
   value: number
@@ -54,7 +57,7 @@ export interface Scenario {
 
 const EN = { findings: 'Findings', limits: 'Limitations', sources: 'Sources', expected: 'expected' }
 
-export const SCENARIOS: Scenario[] = [
+const SCENARIOS_EN: Scenario[] = [
   {
     id: 'cause',
     template: 'Why is a goal at risk',
@@ -174,36 +177,129 @@ export const SCENARIOS: Scenario[] = [
   },
 ]
 
-/** The page's own questions. */
-export const KM_FAQ: { q: string; a: string }[] = [
+const RU = { findings: 'Выводы', limits: 'Ограничения', sources: 'Источники', expected: 'ожидалось' }
+const PREPARED_RU = 'Для: Оператор, владелец пространства · 7 ноября 2026'
+
+/** The same reports, asked in Russian (the product answers in the language of the question). */
+const SCENARIOS_RU: Scenario[] = [
   {
-    q: 'What is AI Knowledge Management?',
-    a: 'A report generator over your company’s knowledge. Ask in your own words or pick a template, and get a document: a summary, key figures, a chart against plan, findings, limitations and numbered sources.',
+    id: 'cause',
+    template: 'Почему цель под угрозой',
+    query: 'Почему обзор рынка ИИ на Кипре под угрозой?',
+    intent: 'cause',
+    walked: 46,
+    title: 'Отчёт о причинах — обзор рынка ИИ на Кипре',
+    prepared: PREPARED_RU,
+    summary: 'Обзор рынка ИИ на Кипре под угрозой: сделано 33% при ожидаемых 60% по прошедшему времени (−27 п. п.).',
+    figures: [
+      { value: -27, unit: ' п. п.', label: 'Отставание от плана', tone: 'bad' },
+      { value: 4, label: 'Дня до срока', tone: 'warn' },
+      { value: 7, label: 'Источников', tone: 'plain' },
+    ],
+    chart: [{ label: 'Сделано', value: 33, expected: 60 }],
+    findings: [
+      { status: 'Calculated', text: 'Под угрозой: сделано 33% при ожидаемых 60% по прошедшему времени — по правилам целей.', cites: ['c1', 'c2'] },
+      { status: 'Confirmed', text: 'Открытая работа по цели: «Черновик статьи», «Вычитка и публикация».', cites: ['c3', 'c4'] },
+    ],
+    limits: ['Нет записей о решениях: модуль «Идеи и решения» ещё не подключён.'],
+    sources: ['Цель · Обзор рынка ИИ на Кипре · прогресс', 'Правило · оценка цели', 'Задача · Черновик статьи', 'Задача · Вычитка и публикация'],
+    words: RU,
+    how: {
+      marks: ['Почему', 'обзор рынка ИИ на Кипре', 'под угрозой'],
+      walk: ['cyprus', 'draft', 'proof', 'sources'],
+      calc: { a: '33%', op: '−', b: '60%', result: '−27 п. п.' },
+    },
   },
-  { q: 'Which languages can I ask in?', a: 'English and Russian. The report comes in the language you asked in.' },
   {
-    q: 'Where do the numbers come from?',
-    a: 'From your company’s knowledge graph: goals, tasks, processes, people, bookings and money records. Counts follow named rules, and every confirmed claim links to its source.',
+    id: 'overview',
+    template: 'Обзор компании',
+    query: 'Отчёт о компании',
+    intent: 'overview',
+    walked: 58,
+    title: 'Отчёт о компании — Нейроний',
+    prepared: PREPARED_RU,
+    summary: '3 цели, в среднем 19%, две отстают от плана; 11 открытых задач; 4 человека.',
+    figures: [
+      { value: 19, unit: '%', label: 'Средний прогресс', tone: 'warn' },
+      { value: 2, label: 'Цели отстают', tone: 'bad' },
+      { value: 11, label: 'Открытых задач', tone: 'plain' },
+      { value: 4, label: 'Человека', tone: 'ok' },
+    ],
+    chart: [
+      { label: 'Запуск Нейрония 1.0', value: 25, expected: 29 },
+      { label: 'Обзор рынка ИИ на Кипре', value: 33, expected: 60 },
+    ],
+    findings: [
+      { status: 'Calculated', text: 'Цели: 3, в среднем 19%; две отстают от плана.', cites: ['c1'] },
+      { status: 'Confirmed', text: 'Работа: 11 открытых задач по процессам доски.', cites: ['c2', 'c3'] },
+    ],
+    limits: ['Ещё не подключены: пульс команды (HR), доля рынка, прибыль, баги, аптайм. Их модули появятся позже.'],
+    sources: ['Цели · все', 'Задачи · по статусам', 'Люди · пространство'],
+    words: RU,
   },
   {
-    q: 'What if the data is not there?',
-    a: 'The report says so. A missing module, record, link or measurement becomes a limitation with its reason. It never makes up a number.',
+    id: 'sum',
+    template: 'Работа в процессе',
+    query: 'Сколько задач сейчас в работе?',
+    intent: 'sum',
+    walked: 31,
+    title: 'Расчётный отчёт',
+    prepared: PREPARED_RU,
+    summary: 'Посчитаны 3 задачи со статусом «в работе».',
+    figures: [
+      { value: 3, label: 'Записи', tone: 'ok' },
+      { value: 3, label: 'Источника', tone: 'plain' },
+    ],
+    findings: [
+      { status: 'Calculated', text: 'В работе: Черновик статьи, ИИ-аудит кипрского банка, Демо портфеля фонда.', cites: ['c1', 'c2', 'c3'] },
+    ],
+    limits: [],
+    sources: ['Задача · Черновик статьи · статус', 'Задача · ИИ-аудит кипрского банка · статус', 'Задача · Демо портфеля фонда · статус'],
+    words: RU,
   },
   {
-    q: 'Who sees what?',
-    a: 'Rights are given to a person, a team or a role. Records outside a reader’s rights never enter their graph: they cannot be found, counted or quoted.',
+    id: 'gap',
+    template: 'Прибыль',
+    query: 'Какой была прибыль в прошлом месяце?',
+    intent: 'sum',
+    walked: 12,
+    title: 'Расчётный отчёт',
+    prepared: PREPARED_RU,
+    summary: 'Цифры нет: записи о прибыли и марже приходят из модуля «Финансы», а он ещё не подключён.',
+    figures: [],
+    findings: [],
+    limits: ['Записи о прибыли и марже приходят из модуля «Финансы», а он ещё не подключён. Число вместо них не выдумывается.'],
+    sources: [],
+    words: RU,
   },
   {
-    q: 'What can it answer today?',
-    a: 'Everything Management keeps: goals, tasks, directions, processes and their stages, people and roles, bookings, accruals and payments. The other entity types are recognised and answered with an honest gap until their module connects.',
-  },
-  { q: 'Can I print a report?', a: 'Yes. Every report has Print, and the printed copy leaves out shadows and frames.' },
-  {
-    q: 'How much does it cost?',
-    a: 'It comes with every plan: Own model at $19 a month, Solo from $59, Team from $290, each with a free trial. For more than 10 people, Scale is priced with you.',
-  },
-  {
-    q: 'What is an AI Workforce hour?',
-    a: `${WORKFORCE_HOUR} Solo comes with 300, 500 or 1\u00a0000 of them, Team with 3\u00a0000, 5\u00a0000 or 10\u00a0000, depending on the model level.`,
+    id: 'owe',
+    template: 'Что мы должны',
+    query: 'Сколько мы должны Лене Стоун?',
+    intent: 'sum',
+    walked: 12,
+    title: 'Расчётный отчёт — Лена Стоун',
+    prepared: PREPARED_RU,
+    summary: 'Сумма по 1 начислению, связанному с Леной Стоун: к оплате 300,00 EUR, пока ничего не оплачено.',
+    figures: [
+      { value: 300, unit: ' EUR', label: 'К оплате', tone: 'warn' },
+      { value: 0, unit: ' EUR', label: 'Оплачено', tone: 'plain' },
+      { value: 1, label: 'Начисление', tone: 'plain' },
+    ],
+    findings: [
+      { status: 'Calculated', text: 'К оплате: 300,00 EUR, сумма по валютам из 1 начисления.', cites: ['c1'] },
+      { status: 'Confirmed', text: 'Начисление основано на её бронировании как дизайнера.', cites: ['c1', 'c2'] },
+    ],
+    limits: [],
+    sources: ['Начисление · 300,00 EUR', 'Бронирование · Лена Стоун'],
+    words: RU,
+    how: {
+      marks: ['Сколько', 'должны', 'Лене Стоун'],
+      walk: ['ls', 'book', 'acc'],
+      calc: { a: '300,00', op: '−', b: '0,00', result: '300,00 EUR' },
+    },
   },
 ]
+
+/** The example reports in the page's language. */
+export const scenarios = (): Scenario[] => (lang() === 'ru' ? SCENARIOS_RU : SCENARIOS_EN)

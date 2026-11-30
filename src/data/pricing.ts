@@ -1,89 +1,96 @@
 /**
- * The plans on the Pricing block. Prices are per month, in US dollars.
- * Own model runs on the customer's own AI provider key. Solo and Team each come at three model
- * levels — Low, Medium, High — chosen inside the card; each level comes with its hours of AI
- * Workforce (High: 1 000 on Solo, 10 000 on Team; the lower levels in proportion to their price).
- * Team works in a shared workspace. Scale (more than 10 people) is priced with sales.
- * Own model, Solo and Team start with a free trial.
+ * The plans on the Pricing block — a monthly subscription, in US dollars, no decimals anywhere.
+ *
+ * Neuronium is bought in AI workforce: one unit is about one person's full-time routine work for a
+ * month (the owner's definition; the product measures it — andre-kuzminykh/nr · docs/WORKSPACES.md §10a).
+ * A month of N units costs the same everywhere the ecosystem sells it, andre.technology included:
+ *
+ *   price(N) = N × (20 − 10/3 · log10 N)   rounded: under $100 to the dollar, $100–999 to $5, from $1,000 to $10
+ *
+ * so one unit is $20, and the price per unit falls towards $10 as the team grows:
+ * 1 → $20 · 3 → $55 · 10 → $165 · 30 → $450 · 100 → $1,330.
+ *
+ * Own key runs on the customer's own AI provider key. Pro (a solo builder or a small team, up to 10 people)
+ * comes at 1, 3 or 10 units; Team (up to 100 people) at 10, 30 or 100. Enterprise (more than 100 people)
+ * is priced with sales. Own key, Pro and Team start with a free trial.
  */
-export type Tier = 'low' | 'medium' | 'high'
+import { L } from '../i18n/lang'
 
-export const TIERS: { id: Tier; label: string }[] = [
-  { id: 'low', label: 'Low' },
-  { id: 'medium', label: 'Medium' },
-  { id: 'high', label: 'High' },
-]
+/** The month's price of N units of AI workforce, in dollars. */
+export function workforcePrice(units: number): number {
+  const raw = units * (20 - (10 / 3) * Math.log10(units))
+  if (raw < 100) return Math.round(raw)
+  if (raw < 1000) return Math.round(raw / 5) * 5
+  return Math.round(raw / 10) * 10
+}
+
+export type PlanId = 'own' | 'pro' | 'team' | 'enterprise'
 
 export interface Plan {
-  id: 'own' | 'solo' | 'team' | 'scale'
+  id: PlanId
   name: string
   /** One line: who it is for. */
-  line: string
-  /** Per month, USD: one price, or one per model level; neither: priced with sales. */
+  line: () => string
+  /** A fixed price a month (Own key). */
   price?: number
-  prices?: Partial<Record<Tier, number>>
-  /** Hours of AI Workforce a month, by model level. */
-  hours?: Partial<Record<Tier, number>>
-  /** The level the card opens on. */
-  first?: Tier
-  /** What it includes; at a model level, its AI Workforce hours follow. `{ not }` is shown crossed out. */
-  includes: (string | { not: string })[]
+  /** The amounts of AI workforce chosen inside the card; the price follows workforcePrice. */
+  units?: number[]
+  /** The amount the card opens on. */
+  first?: number
+  /** What it includes. `{ not }` is shown crossed out. */
+  includes: () => (string | { not: string })[]
   cta: 'trial' | 'sales'
   featured?: boolean
 }
 
+const SUPERAGENT = () => L('AI Superagent', 'ИИ-суперагент')
+const EMPLOYEES = () => L('100 AI employees', '100 ИИ-сотрудников')
+const SHARED = () => L('Shared workspace', 'Общее рабочее пространство')
+
 export const PLANS: Plan[] = [
   {
     id: 'own',
-    name: 'Own model',
-    line: 'Bring your own Provider Key',
+    name: 'Own key',
+    line: () => L('Bring your own AI provider key', 'Со своим ключом ИИ-провайдера'),
     price: 19,
-    includes: ['AI Superagent', 'AI Management', { not: 'Shared workspace' }, 'Your AI Costs'],
+    includes: () => [SUPERAGENT(), EMPLOYEES(), L('Your AI costs, on your key', 'Расходы на ИИ — по вашему ключу'), { not: SHARED() }],
     cta: 'trial',
   },
   {
-    id: 'solo',
-    name: 'Solo',
-    line: 'For a solo builder',
-    prices: { low: 59, medium: 99, high: 190 },
-    hours: { low: 300, medium: 500, high: 1000 },
-    first: 'medium',
-    includes: ['AI Superagent', 'AI Management', { not: 'Shared workspace' }],
+    id: 'pro',
+    name: 'Pro',
+    line: () => L('For solo builders and small teams · up to 10 people', 'Для соло-предпринимателей и небольших команд · до 10 человек'),
+    units: [1, 3, 10],
+    first: 3,
+    includes: () => [SUPERAGENT(), EMPLOYEES(), SHARED()],
     cta: 'trial',
   },
   {
     id: 'team',
     name: 'Team',
-    line: 'Up to 10 people',
-    prices: { low: 290, medium: 490, high: 990 },
-    hours: { low: 3000, medium: 5000, high: 10000 },
-    first: 'medium',
-    includes: ['AI Superagent', 'AI Management', 'Shared workspace'],
+    line: () => L('For teams · up to 100 people', 'Для команд · до 100 человек'),
+    units: [10, 30, 100],
+    first: 30,
+    includes: () => [SUPERAGENT(), EMPLOYEES(), SHARED()],
     cta: 'trial',
     featured: true,
   },
   {
-    id: 'scale',
-    name: 'Scale',
-    line: 'More than 10 people',
-    includes: ['AI Superagent', 'AI Management', 'Shared workspace', 'Custom AI Workforce'],
+    id: 'enterprise',
+    name: 'Enterprise',
+    line: () => L('More than 100 people', 'Больше 100 человек'),
+    includes: () => [SUPERAGENT(), EMPLOYEES(), SHARED(), L('AI workforce to your size', 'Рабочие силы под ваш размер')],
     cta: 'sales',
   },
 ]
 
-/** The levels a plan comes at, in order. */
-export const tiersOf = (p: Plan): Tier[] => TIERS.map((t) => t.id).filter((t) => p.prices?.[t] !== undefined)
+/** “3 workforce units” / «3 рабочие силы». */
+export const unitsLabel = (n: number): string =>
+  L(`${n} workforce ${n === 1 ? 'unit' : 'units'}`, `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'рабочая сила' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'рабочие силы' : 'рабочих сил'}`)
 
-/** 10000 → “10 000” (the space does not break). */
-const thousands = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')
-
-/** What one AI Workforce hour is, in the product owner's words (the FAQ and the pricing list say it). */
-export const WORKFORCE_HOUR = 'About one hour of work by one person.'
-
-/** What a plan includes at a level: its own items, then its hours of AI Workforce (the level itself is the switch). */
-export const includesAt = (p: Plan, tier?: Tier): { label: string; off: boolean }[] => {
-  const hours = tier ? p.hours?.[tier] : undefined
-  return [...p.includes, ...(hours ? [`${thousands(hours)} AI Workforce hours`] : [])].map((x) =>
-    typeof x === 'string' ? { label: x, off: false } : { label: x.not, off: true },
+/** What one unit is, said once, plainly. */
+export const UNIT_MEANS = () =>
+  L(
+    'One workforce unit ≈ one person’s full-time routine work for a month.',
+    'Одна рабочая сила ≈ рутинная работа одного сотрудника на полной ставке за месяц.',
   )
-}

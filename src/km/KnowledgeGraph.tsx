@@ -1,3 +1,4 @@
+import { L } from '../i18n/lang'
 import type { CSSProperties } from 'react'
 
 export type Kind = 'goal' | 'task' | 'person' | 'process' | 'role' | 'booking' | 'money' | 'note'
@@ -13,17 +14,17 @@ interface Node {
 
 /** A slice of a company's knowledge graph (the product's demo workspace): records, joined by typed links. */
 const NODES: Node[] = [
-  { id: 'launch', name: 'Launch Neuronium 1.0', kind: 'goal', at: [230, 70], sm: [270, 290] },
-  { id: 'cyprus', name: 'Cyprus AI market review', kind: 'goal', at: [650, 70], sm: [190, 40] },
-  { id: 'demo', name: 'Fund portfolio demo', kind: 'task', at: [110, 190], sm: [270, 370] },
-  { id: 'am', name: 'Alex Mercer', kind: 'person', at: [330, 190], sm: [90, 290] },
-  { id: 'draft', name: 'Draft the article', kind: 'task', at: [560, 190], sm: [95, 120] },
-  { id: 'proof', name: 'Proofread & publish', kind: 'task', at: [790, 190], sm: [285, 120] },
-  { id: 'mk', name: 'Maria Kovacs', kind: 'person', at: [150, 310], sm: [85, 370] },
-  { id: 'book', name: 'Booking', kind: 'booking', at: [400, 310], sm: [110, 450] },
-  { id: 'sources', name: 'Collect market sources', kind: 'task', at: [680, 310], sm: [190, 200] },
-  { id: 'ls', name: 'Lena Stone', kind: 'person', at: [270, 430], sm: [290, 450] },
-  { id: 'acc', name: '300.00 EUR', kind: 'money', at: [560, 430], sm: [200, 530] },
+  { id: 'launch', name: L('Launch Neuronium 1.0', 'Запуск Нейрония 1.0'), kind: 'goal', at: [230, 70], sm: [270, 290] },
+  { id: 'cyprus', name: L('Cyprus AI market review', 'Обзор рынка ИИ на Кипре'), kind: 'goal', at: [650, 70], sm: [190, 40] },
+  { id: 'demo', name: L('Fund portfolio demo', 'Демо портфеля фонда'), kind: 'task', at: [110, 190], sm: [270, 370] },
+  { id: 'am', name: L('Alex Mercer', 'Алекс Мерсер'), kind: 'person', at: [330, 190], sm: [90, 290] },
+  { id: 'draft', name: L('Draft the article', 'Черновик статьи'), kind: 'task', at: [560, 190], sm: [95, 120] },
+  { id: 'proof', name: L('Proofread & publish', 'Вычитка и публикация'), kind: 'task', at: [790, 190], sm: [285, 120] },
+  { id: 'mk', name: L('Maria Kovacs', 'Мария Ковач'), kind: 'person', at: [150, 310], sm: [85, 370] },
+  { id: 'book', name: L('Booking', 'Бронирование'), kind: 'booking', at: [400, 310], sm: [110, 450] },
+  { id: 'sources', name: L('Collect market sources', 'Собрать источники'), kind: 'task', at: [680, 310], sm: [190, 200] },
+  { id: 'ls', name: L('Lena Stone', 'Лена Стоун'), kind: 'person', at: [270, 430], sm: [290, 450] },
+  { id: 'acc', name: L('300.00 EUR', '300,00 EUR'), kind: 'money', at: [560, 430], sm: [200, 530] },
 ]
 
 const EDGES: [string, string][] = [

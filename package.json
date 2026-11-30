@@ -5,11 +5,14 @@
   "description": "Neuronium — AI Operating System. Premium interactive landing.",
   "type": "module",
   "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "predev": "node scripts/build-content.mjs",
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/build-content.mjs && tsc -b && vite build && vite build --ssr src/pages/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc -b",
+    "typecheck": "node scripts/build-content.mjs && tsc -b",
     "validate:data": "node scripts/validate-data.mjs",
+    "validate:content": "node scripts/validate-content.mjs",
     "validate:api": "node scripts/validate-api.mjs",
     "validate:browser": "node scripts/validate-browser.mjs",
     "simulate": "node scripts/simulate-user.mjs"

@@ -3,6 +3,8 @@
    ========================================================= */
 :root {
   color-scheme: dark;
+  /* the size on big screens: 1 up to a 1440-pixel-wide window, then up to 1.35 (set in each page's <head>, see vite.config.ts) */
+  --s: 1;
   /* palette — fixed brand colours */
   --violet: #8b55f6;
   --violet-hi: #b493ff;

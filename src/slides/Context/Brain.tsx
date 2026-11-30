@@ -15,6 +15,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { L } from '../../i18n/lang'
 
 /*
  * The shared context as a brain: a graph of points and connections, side view, the front to the right.
@@ -55,6 +56,8 @@ interface ToolNode {
 
 /** The Superagent sits in the middle; the tools around it. */
 const CORE: ToolNode = { v: 26, icon: BrainCircuit, label: 'AI Superagent' }
+/** The core's name on screen, in the page's language (the ways find it by `label`). */
+const coreName = () => L('AI Superagent', 'ИИ-суперагент')
 const TOOLS: ToolNode[] = [
   // conversations and time — up and along the top to the front
   { v: 37, icon: Mail, label: 'Gmail' },
@@ -77,11 +80,48 @@ const NODES = [CORE, ...TOOLS]
  * Commands to the AI Superagent. Each one takes its own way from the core through the tools it
  * needs; together the three reach every tool of the context.
  */
-export const COMMANDS: { text: string; way: string[] }[] = [
-  { text: 'Find new leads and book demos', way: ['Apollo', 'Sheets', 'Gmail', 'Calendar'] },
-  { text: 'Sum up today’s calls for the team', way: ['Meet', 'Docs', 'Slack', 'Telegram'] },
-  { text: 'Collect feedback and ship the fix', way: ['WhatsApp', 'Drive', 'Code', 'APIs'] },
+export const COMMANDS: { text: () => string; way: string[] }[] = [
+  { text: () => L('Find new leads and book demos', 'Найди новых клиентов и назначь демо'), way: ['Apollo', 'Sheets', 'Gmail', 'Calendar'] },
+  { text: () => L('Sum up today’s calls for the team', 'Собери итоги сегодняшних созвонов для команды'), way: ['Meet', 'Docs', 'Slack', 'Telegram'] },
+  { text: () => L('Collect feedback and ship the fix', 'Собери отзывы и выкати исправление'), way: ['WhatsApp', 'Drive', 'Code', 'APIs'] },
 ]
+
+/**
+ * While the visitor writes their own task, the brain does not go dark: the AI Superagent keeps walking
+ * its context, and as soon as the task names a tool (or a thing that lives in one — a letter, a call,
+ * a table, a bug) its way goes through that tool. Words in English and Russian; at most four stops.
+ */
+const WORDS: [string, string[]][] = [
+  ['Gmail', ['mail', 'inbox', 'letter', 'почт', 'письм', 'рассылк']],
+  ['Calendar', ['calendar', 'schedule', 'book ', 'slot', 'календар', 'расписан', 'запиш']],
+  ['Meet', ['meet', 'call', 'zoom', 'созвон', 'звонк', 'звонок', 'встреч', 'митинг']],
+  ['Slack', ['slack', 'слак']],
+  ['Telegram', ['telegram', 'телеграм']],
+  ['WhatsApp', ['whatsapp', 'ватсап', 'вотсап']],
+  ['Drive', ['drive', 'file', 'folder', 'диск', 'файл', 'папк']],
+  ['Docs', ['doc', 'report', 'brief', 'отчёт', 'отчет', 'документ', 'бриф']],
+  ['Sheets', ['sheet', 'table', 'excel', 'budget', 'таблиц', 'бюджет']],
+  ['Apollo', ['lead', 'prospect', 'apollo', 'лид', 'клиент']],
+  ['Code', ['code', 'bug', 'fix', 'deploy', 'github', 'site', 'код', 'баг', 'ошибк', 'сайт']],
+  ['APIs', ['api', 'integrat', 'webhook', 'crm', 'интеграц', 'срм']],
+]
+export function wayOf(text: string): string[] | null {
+  const t = ` ${text.toLowerCase()} `
+  const hits: [number, string][] = []
+  for (const [tool, words] of WORDS) {
+    let at = Infinity
+    for (const w of words) {
+      const i = t.indexOf(w)
+      if (i >= 0 && i < at) at = i
+    }
+    if (at < Infinity) hits.push([at, tool])
+  }
+  if (!hits.length) return null
+  return hits
+    .sort((a, b) => a[0] - b[0])
+    .slice(0, 4)
+    .map((h) => h[1])
+}
 
 const POP = 200
 const GAP = 260
@@ -165,8 +205,8 @@ interface Leg {
 }
 
 /** The way of one command: the arrival time at each tool (Infinity: not on this way), its legs and timeline. */
-function plan(cmd: number) {
-  const way = [0, ...COMMANDS[cmd].way.map((label) => NODES.findIndex((n) => n.label === label))]
+function plan(stops: string[]) {
+  const way = [0, ...stops.map((label) => NODES.findIndex((n) => n.label === label))]
   const arr: number[] = new Array(NODES.length).fill(Infinity)
   arr[0] = POP
   const legs: Leg[] = []
@@ -247,6 +287,8 @@ export function Brain({
   cmd,
   go,
   onDone,
+  idle = false,
+  typed = '',
 }: {
   active: boolean
   shown: boolean
@@ -256,8 +298,17 @@ export function Brain({
   /** The command is sent: the agent runs its way once, then `onDone`. */
   go: boolean
   onDone: () => void
+  /** The visitor has the bar: the agent keeps walking, calmly, through what their task names. */
+  idle?: boolean
+  /** What the visitor has typed so far. */
+  typed?: string
 }) {
-  const P = useMemo(() => plan(cmd), [cmd])
+  // while the visitor writes, the way follows their words; with none yet, the commands' ways take turns
+  const [lap, setLap] = useState(0)
+  const own = idle ? wayOf(typed) : null
+  const stops = idle ? (own ?? COMMANDS[lap % COMMANDS.length].way) : COMMANDS[cmd].way
+  const key = stops.join('|')
+  const P = useMemo(() => plan(stops), [key])
   const done = useRef(onDone)
   done.current = onDone
   const [phone, setPhone] = useState(() => window.matchMedia?.('(max-width: 767px)').matches ?? false)
@@ -392,24 +443,29 @@ export function Brain({
       draw(P.W0 - 1, true)
       return
     }
-    if (!shown || !active || !go) {
+    if (!shown || !active || !(go || idle)) {
       draw(-1, true)
       return
     }
-    // the command is sent: its way runs once
+    // the command is sent: its way runs once. While the visitor writes, a way runs, rests and the next one comes.
     const t0 = performance.now()
+    let rest = 0
     const frame = (now: number) => {
       const T = now - t0
       draw(T, false)
       if (T - LEAD >= P.CL) {
-        done.current()
+        if (idle) rest = window.setTimeout(() => setLap((l) => l + 1), 650)
+        else done.current()
         return
       }
       raf = requestAnimationFrame(frame)
     }
     raf = requestAnimationFrame(frame)
-    return () => cancelAnimationFrame(raf)
-  }, [P, go, active, shown, still, R, K])
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(rest)
+    }
+  }, [P, go, idle, lap, active, shown, still, R, K])
 
   // the brain itself arrives once each time the block is shown
   useEffect(() => {
@@ -430,7 +486,10 @@ export function Brain({
       className="cb"
       viewBox="26 22 562 362"
       role="img"
-      aria-label={`Your business context: ${TOOLS.map((t) => t.label).join(', ')}. For “${COMMANDS[cmd].text}” the AI Superagent goes through ${COMMANDS[cmd].way.join(', ')}.`}
+      aria-label={L(
+        `Your business context: ${TOOLS.map((t) => t.label).join(', ')}. For “${COMMANDS[cmd].text()}” the AI Superagent goes through ${COMMANDS[cmd].way.join(', ')}.`,
+        `Контекст вашего бизнеса: ${TOOLS.map((t) => t.label).join(', ')}. Для задачи «${COMMANDS[cmd].text()}» ИИ-суперагент проходит через ${COMMANDS[cmd].way.join(', ')}.`,
+      )}
     >
       <defs>
         {/* the connections and the way follow the same colours as the points */}
@@ -554,7 +613,7 @@ export function Brain({
               <Icon x={-IS / 2} y={-IS / 2} width={IS} height={IS} color={hue(x, true)} strokeWidth={1.9} aria-hidden="true" />
             </g>
             <text className="cb-lab" x={lx} y={f1(R + (phone ? 21 : 17))} textAnchor={anchor}>
-              {n.label}
+              {i === 0 ? coreName() : n.label}
             </text>
           </g>
         )

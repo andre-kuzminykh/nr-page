@@ -2,17 +2,18 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Prompt } from '../components/Prompt/Prompt'
 import { TRY_MS } from '../components/Prompt/useDemo'
 import { kmHref } from '../config/links'
-import { SCENARIOS, type Scenario } from './content'
+import { L } from '../i18n/lang'
+import { scenarios, type Scenario } from './content'
 import { KnowledgeGraph } from './KnowledgeGraph'
 import { Report } from './Report'
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties
 
 /** The questions How it works plays, each with what happens at every step. */
-const FLOW = SCENARIOS.filter((s) => s.how)
+const FLOW = scenarios().filter((s) => s.how)
 
 /** What happens, step by step; each lights while it happens. */
-export const HOW_STEPS = ['Ask', 'Understand', 'Search', 'Count', 'Report']
+export const HOW_STEPS = L(['Ask', 'Understand', 'Search', 'Count', 'Report'], ['Вопрос', 'Понимание', 'Поиск', 'Расчёт', 'Отчёт'])
 
 type Phase = 'type' | 'understand' | 'search' | 'count' | 'report' | 'try'
 
@@ -135,8 +136,8 @@ export function HowDemo({ live, onStep }: { live: boolean; onStep?: (step: numbe
       </div>
       <Prompt
         key={`${k}-${round}`}
-        label="Ask Knowledge Management"
-        placeholder="Ask anything about your company"
+        label={L('Ask Knowledge Management', 'Вопрос к управлению знаниями')}
+        placeholder={L('Ask anything about your company', 'Спросите что угодно о своей компании')}
         href={kmHref}
         live={live && !own && phase === 'type'}
         text={s.query}

@@ -17,6 +17,8 @@
   height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
   padding: env(safe-area-inset-top, 0px) var(--gutter) 0;
   pointer-events: none;
+  /* big screens: the menu grows with the blocks (see --s) */
+  zoom: var(--s);
 }
 
 .nav > * {
@@ -395,6 +397,60 @@
     justify-content: center;
   }
   .nav__oss > span {
+    display: none;
+  }
+}
+
+/* ---------- EN | RU, as on andre.technology ---------- */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: var(--nav-btn, 40px);
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.lang a {
+  color: rgb(var(--fg-rgb) / 0.42);
+  text-decoration: none;
+  transition: color 250ms;
+}
+
+.lang a:hover,
+.lang a[aria-current='true'] {
+  color: var(--fg);
+}
+
+.lang > span {
+  color: rgb(var(--fg-rgb) / 0.22);
+}
+
+.nav__sheet .lang {
+  align-self: flex-start;
+  height: auto;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+/* the menu gets room for EN | RU: below 1280 px “Open source” is its mark alone */
+@media (max-width: 1279px) {
+  .nav__oss {
+    width: var(--nav-btn);
+    padding: 0;
+    justify-content: center;
+  }
+  .nav__oss > span {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav__end > .lang {
     display: none;
   }
 }

@@ -104,8 +104,7 @@
 
 /* the others step back while one is looked at */
 @media (hover: hover) {
-  .cs-row:hover .cs-item:not(:hover),
-  .cx__grid:hover .cs-item:not(:hover) {
+  .cs-row:hover .cs-item:not(:hover) {
     opacity: 0.55;
   }
 }
@@ -249,201 +248,6 @@
   stroke-dasharray: 14 12;
 }
 
-/* ---------- All cases ---------- */
-.cx {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  display: flex;
-  flex-direction: column;
-  background: rgb(9 8 13 / 0.985);
-  backdrop-filter: blur(26px);
-  -webkit-backdrop-filter: blur(26px);
-  animation: cx-in 420ms var(--ease-out);
-}
-
-@keyframes cx-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-.cx__head {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  width: 100%;
-  max-width: calc(var(--frame-max) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: calc(18px + env(safe-area-inset-top, 0px)) var(--gutter) 18px;
-}
-
-.cx__title {
-  margin-right: auto;
-  font-size: clamp(24px, 3vw, 38px);
-  font-weight: 540;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-
-.cx__count {
-  margin-left: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.4em;
-  letter-spacing: 0.08em;
-  color: rgb(255 255 255 / 0.5);
-  vertical-align: 0.6em;
-}
-
-.cx__search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: min(380px, 42vw);
-  height: 44px;
-  padding: 0 16px;
-  border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.04);
-  color: rgb(255 255 255 / 0.6);
-  transition:
-    border-color 200ms,
-    box-shadow 200ms;
-}
-
-.cx__search:focus-within {
-  border-color: rgb(224 106 216 / 0.7);
-  box-shadow: 0 0 0 4px rgb(214 60 245 / 0.14);
-}
-
-.cx__search input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  background: none;
-  font: inherit;
-  /* 16px keeps phones from zooming into the field */
-  font-size: 16px;
-  color: var(--fg);
-  caret-color: #e06ad8;
-}
-
-.cx__search input::placeholder {
-  color: rgb(255 255 255 / 0.4);
-}
-
-.cx__x {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: 50%;
-  color: var(--fg);
-  transition:
-    border-color 200ms,
-    background-color 200ms;
-}
-
-.cx__x:hover,
-.cx__x:focus-visible {
-  border-color: rgb(255 255 255 / 0.42);
-  background: rgb(255 255 255 / 0.06);
-}
-
-.cx__topics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  width: 100%;
-  max-width: calc(var(--frame-max) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 0 var(--gutter) 14px;
-}
-
-.cx__topic {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 34px;
-  padding: 0 14px;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 999px;
-  background: none;
-  color: rgb(255 255 255 / 0.7);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-  transition:
-    border-color 300ms ease,
-    background-color 300ms ease,
-    color 300ms ease;
-}
-
-.cx__topic span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: rgb(255 255 255 / 0.45);
-}
-
-.cx__topic:hover {
-  border-color: rgb(255 255 255 / 0.32);
-  color: #fff;
-}
-
-.cx__topic[aria-pressed='true'] {
-  border-color: transparent;
-  background: var(--fg);
-  color: var(--bg);
-}
-
-.cx__topic[aria-pressed='true'] span {
-  color: rgb(11 10 15 / 0.55);
-}
-
-.cx__topic:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-
-.cx__body {
-  flex: 1;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.cx__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: clamp(22px, 2.4vw, 34px) clamp(14px, 1.4vw, 22px);
-  max-width: calc(var(--frame-max) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 10px var(--gutter) calc(90px + env(safe-area-inset-bottom, 0px));
-}
-
-.cx__grid .cs-item {
-  width: auto;
-  animation: cx-card 600ms var(--ease-out) backwards;
-}
-
-@keyframes cx-card {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
-.cx__none {
-  padding: 60px var(--gutter);
-  text-align: center;
-  color: rgb(255 255 255 / 0.6);
-}
-
-/* ---------- smaller windows ---------- */
 @media (max-width: 1279px) {
   /* where the gutter is narrower than the “Write to us” button, the rows stop above it */
   .slide__frame.cs {
@@ -468,29 +272,105 @@
   .cs-title {
     font-size: 14px;
   }
-  .cx__head {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .cx__search {
-    order: 3;
-    width: 100%;
-  }
-  .cx__grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
-    gap: 20px 12px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs *,
-  .cx,
-  .cx * {
+  .cs * {
     animation: none !important;
     transition: none !important;
   }
   /* still rows: each can be scrolled through by hand */
   .cs-row {
     overflow-x: auto;
+  }
+}
+
+/* ---------- the title and the search for one's own problem (2026-11-30) ---------- */
+.cs__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(16px, 3vw, 48px);
+  flex-wrap: wrap;
+}
+
+.cs-find {
+  flex: 0 1 34rem;
+  min-width: min(100%, 22rem);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 6px 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--muted);
+  transition:
+    border-color 300ms,
+    box-shadow 300ms;
+}
+
+.cs-find:focus-within {
+  border-color: rgb(214 60 245 / 0.7);
+  box-shadow: 0 0 0 4px rgb(214 60 245 / 0.14);
+}
+
+.cs-find input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: none;
+  font-size: 15px;
+  color: var(--fg);
+}
+
+.cs-find input::placeholder {
+  color: rgb(var(--fg-rgb) / 0.48);
+}
+
+.cs-find input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.cs-find__go {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 13.5px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+/* the AI employee who solves it, in the picture's corner */
+.cs-el {
+  position: absolute;
+  left: 12px;
+  top: 11px;
+  z-index: 1;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(7 6 11 / 0.5);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgb(255 255 255 / 0.78);
+}
+
+@media (max-width: 860px) {
+  .cs__head {
+    gap: 12px;
+  }
+  .cs-find {
+    flex-basis: 100%;
+    height: 44px;
+  }
+  .cs-find input {
+    font-size: 14px;
   }
 }

@@ -1,0 +1,27 @@
+/* an AI employee's piece of interface: drawn as large as the box allows (useFitBox) */
+.ae-ui.dept__stage {
+  --wh: clamp(150px, 31vh, 330px);
+  order: 0;
+  min-height: 0;
+  height: var(--wh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: none;
+}
+
+.ae-ui__in {
+  width: max-content;
+  animation: dept-in 800ms var(--ease-out);
+}
+
+/* a panel is drawn at its design width, then zoomed to the box (useFitBox) */
+.ae-ui__in > .pn {
+  width: 520px;
+}
+
+.ae-ui__scene {
+  width: 860px;
+}
+

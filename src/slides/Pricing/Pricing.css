@@ -441,3 +441,48 @@
     margin-top: 6px;
   }
 }
+
+/* ---------- AI workforce (2026-11-30): the line and the list may take two lines; one note under the plans ---------- */
+.pr-plan__line {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  min-height: 2.9em;
+}
+
+.pr-plan__list li {
+  white-space: normal;
+  align-items: flex-start;
+  line-height: 1.35;
+}
+
+.pr-plan__list li svg {
+  margin-top: 0.12em;
+}
+
+/* the amount of AI workforce opens the list, a little brighter: it is what the price is for */
+.pr-plan__list li.is-unit {
+  font-weight: 550;
+  cursor: help;
+}
+
+.pr-tiers__l {
+  font-variant-numeric: tabular-nums;
+}
+
+.pr__note {
+  max-width: 60rem;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .pr-plan__line {
+    min-height: 0;
+  }
+  .pr__note {
+    font-size: 11px;
+  }
+}

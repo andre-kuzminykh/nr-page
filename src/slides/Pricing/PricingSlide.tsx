@@ -2,14 +2,16 @@ import { Check, MessageCircle, Sparkles, X } from 'lucide-react'
 import { useState, type CSSProperties, type KeyboardEvent } from 'react'
 import type { SlideProps } from '../../components/SlideController/DeckContext'
 import { SALES_URL, trialHref } from '../../config/links'
-import { PLANS, TIERS, WORKFORCE_HOUR, includesAt, tiersOf, type Plan, type Tier } from '../../data/pricing'
+import { PLANS, UNIT_MEANS, unitsLabel, workforcePrice, type Plan } from '../../data/pricing'
+import { L, num } from '../../i18n/lang'
 import { openContact } from '../../lib/events'
 import './Pricing.css'
 
 const d = (ms: number) => ({ '--d': ms }) as CSSProperties
+
 /**
- * A model level's mark: three bars of a meter, one lit for Low, two for Medium, all three for High.
- * The unlit bars stay faintly drawn, so every mark has the same width and sits right by its word.
+ * An amount's mark: three bars of a meter, one lit for the smallest amount, all three for the largest.
+ * The unlit bars stay faintly drawn, so every mark has the same width and sits right by its number.
  */
 function Level({ n }: { n: number }) {
   return (
@@ -21,70 +23,73 @@ function Level({ n }: { n: number }) {
   )
 }
 
-/** A plan: its name, its price at the chosen model level, who it is for, the levels, what it includes, one button. */
+/** A plan: its name, its price for the chosen amount of AI workforce, who it is for, the amounts, what it includes, one button. */
 function PlanCard({ p, k }: { p: Plan; k: number }) {
-  const tiers = tiersOf(p)
-  const [tier, setTier] = useState<Tier | undefined>(p.first ?? tiers[0])
-  const price = tier ? p.prices?.[tier] : p.price
-  const at = tier ? tiers.indexOf(tier) : 0
+  const amounts = p.units ?? []
+  const [units, setUnits] = useState<number | undefined>(p.first ?? amounts[0])
+  const price = units ? workforcePrice(units) : p.price
+  const at = units ? amounts.indexOf(units) : 0
 
-  // ← → move between the levels, as in any group of options
+  // ← → move between the amounts, as in any group of options
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
     if (!step) return
     e.preventDefault()
-    const next = tiers[(at + step + tiers.length) % tiers.length]
-    setTier(next)
-    e.currentTarget.querySelector<HTMLButtonElement>(`[data-tier="${next}"]`)?.focus()
+    const next = amounts[(at + step + amounts.length) % amounts.length]
+    setUnits(next)
+    e.currentTarget.querySelector<HTMLButtonElement>(`[data-units="${next}"]`)?.focus()
   }
+
+  const items: { label: string; off: boolean; unit?: boolean }[] = [
+    ...(units ? [{ label: unitsLabel(units), off: false, unit: true }] : []),
+    ...p.includes().map((x) => (typeof x === 'string' ? { label: x, off: false } : { label: x.not, off: true })),
+  ]
 
   return (
     <article className={`pr-plan rv ${p.featured ? 'is-featured' : ''}`} style={d(220 + k * 90)}>
       <h3 className="pr-plan__name">{p.name}</h3>
       <p className="pr-plan__price" aria-live="polite">
         {price === undefined ? (
-          <span className="pr-plan__num pr-plan__num--word">Contact us</span>
+          <span className="pr-plan__num pr-plan__num--word">{L('Contact us', 'По запросу')}</span>
         ) : (
           <>
             <span className="pr-plan__cur">$</span>
             <span key={price} className="pr-plan__num">
-              {price}
+              {num(price)}
             </span>
-            <span className="pr-plan__per">/ month</span>
+            <span className="pr-plan__per">{L('/ month', '/ мес')}</span>
           </>
         )}
       </p>
-      <p className="pr-plan__line">{p.line}</p>
+      <p className="pr-plan__line">{p.line()}</p>
 
-      {tiers.length ? (
+      {amounts.length ? (
         <div className="pr-level">
           <div
             className="pr-tiers"
             role="radiogroup"
-            aria-label={`${p.name}: model`}
-            style={{ '--n': tiers.length, '--i': at } as CSSProperties}
+            aria-label={`${p.name}: ${L('AI workforce', 'рабочие силы')}`}
+            style={{ '--n': amounts.length, '--i': at } as CSSProperties}
             onKeyDown={onKey}
             data-own-keys
           >
             <span className="pr-tiers__ink" aria-hidden="true" />
-            {tiers.map((t) => {
-              const label = TIERS.find((x) => x.id === t)!.label
-              return (
-                <button
-                  key={t}
-                  type="button"
-                  role="radio"
-                  data-tier={t}
-                  aria-checked={t === tier}
-                  tabIndex={t === tier ? 0 : -1}
-                  className={`pr-tiers__opt ${t === tier ? 'is-on' : ''}`}
-                  onClick={() => setTier(t)}
-                >
-                  <Level n={tiers.indexOf(t) + 1} />
-                  <span className="pr-tiers__l">{label}</span>
-                </button>
-              )
-            })}
+            {amounts.map((u, i) => (
+              <button
+                key={u}
+                type="button"
+                role="radio"
+                data-units={u}
+                aria-checked={u === units}
+                aria-label={unitsLabel(u)}
+                tabIndex={u === units ? 0 : -1}
+                className={`pr-tiers__opt ${u === units ? 'is-on' : ''}`}
+                onClick={() => setUnits(u)}
+              >
+                <Level n={i + 1} />
+                <span className="pr-tiers__l">{u}</span>
+              </button>
+            ))}
           </div>
         </div>
       ) : (
@@ -93,15 +98,15 @@ function PlanCard({ p, k }: { p: Plan; k: number }) {
       )}
 
       <ul className="pr-plan__list">
-        {includesAt(p, tier).map((item) =>
+        {items.map((item) =>
           item.off ? (
             <li key={item.label} className="is-off">
               <X size={14} strokeWidth={2.2} aria-hidden="true" />
-              <span className="sr-only">Not included: </span>
+              <span className="sr-only">{L('Not included: ', 'Не входит: ')}</span>
               {item.label}
             </li>
           ) : (
-            <li key={item.label} title={/AI Workforce hours$/.test(item.label) ? `One AI Workforce hour: ${WORKFORCE_HOUR.toLowerCase()}` : undefined}>
+            <li key={item.label} className={item.unit ? 'is-unit' : undefined} title={item.unit ? UNIT_MEANS() : undefined}>
               <Check size={14} strokeWidth={2.2} aria-hidden="true" />
               {item.label}
             </li>
@@ -110,41 +115,52 @@ function PlanCard({ p, k }: { p: Plan; k: number }) {
       </ul>
 
       {p.cta === 'trial' ? (
-        <a className="btn pr-plan__cta" href={trialHref(p.id, tier)}>
+        <a className="btn pr-plan__cta" href={trialHref(p.id, units)}>
           <Sparkles size={16} strokeWidth={1.8} aria-hidden="true" />
-          <span>Start Free Trial</span>
+          <span>{L('Start Free Trial', 'Попробовать бесплатно')}</span>
         </a>
       ) : SALES_URL ? (
         <a className="btn pr-plan__cta" href={SALES_URL}>
           <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
-          <span>Contact sales</span>
+          <span>{L('Contact sales', 'Связаться с нами')}</span>
         </a>
       ) : (
         // no sales page: the widget in the corner opens, already about this plan
-        <button type="button" className="btn pr-plan__cta" onClick={() => openContact(`${p.name} plan`)}>
+        <button type="button" className="btn pr-plan__cta" onClick={() => openContact(L(`${p.name} plan`, `Тариф ${p.name}`))}>
           <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
-          <span>Contact sales</span>
+          <span>{L('Contact sales', 'Связаться с нами')}</span>
         </button>
       )}
     </article>
   )
 }
 
-/** Own model; Solo and Team, each at the model level chosen inside the card; and Scale, priced with you. */
-export function PricingSlide(_: SlideProps) {
+/** The four plans, and what one unit of AI workforce is — on the landing and on every page. */
+export function PricingPlans() {
   return (
-    <div className="slide__frame pr">
-      <h2 className="h2 pr__title">
-        <span className="mask" style={d(40)}>
-          <span>Pricing</span>
-        </span>
-      </h2>
-
+    <>
       <div className="pr__plans">
         {PLANS.map((p, k) => (
           <PlanCard key={p.id} p={p} k={k} />
         ))}
       </div>
+      <p className="pr__note rv" style={d(620)}>
+        {UNIT_MEANS()} {L('Billed monthly.', 'Оплата помесячно.')}
+      </p>
+    </>
+  )
+}
+
+/** Own key; Pro and Team, each with the AI workforce chosen inside the card; and Enterprise, priced with you. */
+export function PricingSlide(_: SlideProps) {
+  return (
+    <div className="slide__frame pr">
+      <h2 className="h2 pr__title">
+        <span className="mask" style={d(40)}>
+          <span>{L('Pricing', 'Цены')}</span>
+        </span>
+      </h2>
+      <PricingPlans />
     </div>
   )
 }

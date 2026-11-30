@@ -1,19 +1,16 @@
 import { useState, type CSSProperties } from 'react'
-import aitLogo from '../assets/ait-logo.png'
-import { BrandIcon } from '../components/Brand/BrandIcon'
 import { Prompt } from '../components/Prompt/Prompt'
 import { useDemo } from '../components/Prompt/useDemo'
 import { useDeck, type SlideProps } from '../components/SlideController/DeckContext'
-import { COMPANY_URL, PRIVACY_URL, SOCIAL, TERMS_URL, kmHref } from '../config/links'
+import { kmHref } from '../config/links'
+import { L } from '../i18n/lang'
+import { SiteFoot } from '../slides/Final/FinalSlide'
 import '../slides/Final/Final.css'
-import { SCENARIOS } from './content'
+import { scenarios } from './content'
 import { HOW_STEPS, HowDemo } from './HowDemo'
 import './km.css'
 
 const d = (ms: number) => ({ '--d': ms }) as CSSProperties
-const ext = { target: '_blank', rel: 'noreferrer' } as const
-/** The year beside the name at the foot (the current one). */
-const YEAR = new Date().getFullYear()
 
 /** A block's title: its lines rise through their masks, as on the landing. */
 function Title({ lines, className = '' }: { lines: string[]; className?: string }) {
@@ -33,25 +30,28 @@ function Title({ lines, className = '' }: { lines: string[]; className?: string 
 export function KmOverview({ active, shown }: SlideProps) {
   const { reducedMotion } = useDeck()
   const live = active && !reducedMotion
-  const asks = SCENARIOS.map((s) => s.query)
+  const asks = scenarios().map((s) => s.query)
   const demo = useDemo(asks.length, { live, shown, after: 1400 })
   return (
     <div className="slide__frame kd kd--overview">
       <h1 className="kd-h1">
-        {['AI Knowledge', 'Management'].map((line, k) => (
+        {L(['AI Knowledge', 'Management'], ['ИИ-управление', 'знаниями']).map((line, k) => (
           <span key={k} className="mask" style={d(80 + k * 90)}>
             <span>{line}</span>
           </span>
         ))}
       </h1>
       <p className="kd-lead rv" style={d(380)}>
-        Ask about goals, tasks, people or money in plain words. Get a report with figures, findings and sources, ready to print.
+        {L(
+          'Ask about goals, tasks, people or money in plain words. Get a report with figures, findings and sources, ready to print.',
+          'Спрашивайте о целях, задачах, людях и деньгах простыми словами. Получайте отчёт с цифрами, выводами и источниками — готовый к печати.',
+        )}
       </p>
       <div className="kd-hero-bar rv" style={d(520)}>
         <Prompt
           {...demo.bar}
-          label="Ask Knowledge Management"
-          placeholder="Ask anything about your company"
+          label={L('Ask Knowledge Management', 'Вопрос к управлению знаниями')}
+          placeholder={L('Ask anything about your company', 'Спросите что угодно о своей компании')}
           href={kmHref}
           text={asks[demo.k]}
           live={live}
@@ -69,8 +69,8 @@ export function KmHow({ active, shown }: SlideProps) {
   return (
     <div className="slide__frame kd kd--how">
       <div className="kd-side">
-        <Title lines={['From a question', 'to a report']} />
-        <ol className="kh-steps rv" style={d(300)} aria-label="How it works">
+        <Title lines={L(['From a question', 'to a report'], ['От вопроса', 'к отчёту'])} />
+        <ol className="kh-steps rv" style={d(300)} aria-label={L('How it works', 'Как это работает')}>
           {HOW_STEPS.map((x, i) => (
             <li key={x} className={i === step ? 'is-now' : i < step ? 'is-done' : ''}>
               {x}
@@ -92,44 +92,24 @@ export function KmEnd(_: SlideProps) {
       <div className="fin__center">
         <h2 className="fin__title kd-end__title">
           <span className="mask" style={d(80)}>
-            <span>Ask your company</span>
+            <span>{L('Ask your company', 'Спросите свою компанию')}</span>
           </span>
         </h2>
         <p className="fin__sub rv" style={d(360)}>
-          with AI Knowledge Management
+          {L('with AI Knowledge Management', 'с ИИ-управлением знаниями')}
         </p>
         <div className="fin__bar rv" style={d(480)}>
-          <Prompt label="Ask Knowledge Management" placeholder="Why is a goal at risk? How much do we owe?" href={kmHref} live={false} goEmpty />
+          <Prompt
+            label={L('Ask Knowledge Management', 'Вопрос к управлению знаниями')}
+            placeholder={L('Why is a goal at risk? How much do we owe?', 'Почему цель под угрозой? Сколько мы должны?')}
+            href={kmHref}
+            live={false}
+            goEmpty
+          />
         </div>
       </div>
 
-      <footer className="fin__foot rv rv--fade" style={d(800)}>
-        <div className="fin__brand">
-          <a className="fin__by" href={COMPANY_URL} {...ext}>
-            <img src={aitLogo} alt="Andre AI Technologies" width={186} height={96} />
-          </a>
-          <span className="fin__tm">
-            Neuronium<sup>®</sup> {YEAR}
-          </span>
-        </div>
-        <ul className="fin__social" aria-label="Neuronium elsewhere">
-          {SOCIAL.map((s) => (
-            <li key={s.brand}>
-              <a className="fin__icon" href={s.href} aria-label={s.label} title={s.label} {...ext}>
-                <BrandIcon brand={s.brand} size={s.brand === 'github' ? 16 : 17} />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <nav className="fin__legal" aria-label="Legal">
-          <a href={TERMS_URL} {...ext}>
-            Terms of Use
-          </a>
-          <a href={PRIVACY_URL} {...ext}>
-            Privacy Policy
-          </a>
-        </nav>
-      </footer>
+      <SiteFoot className="rv rv--fade" style={d(800)} />
     </div>
   )
 }
