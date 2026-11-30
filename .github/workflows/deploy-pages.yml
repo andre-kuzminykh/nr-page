@@ -26,13 +26,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Pages serves files only, so “Write to us” hands the message to the visitor's mail app — unless the
-      # repository variable CONTACT_ENDPOINT names a form service (Settings → Secrets and variables → Actions →
-      # Variables), e.g. a Formspree address.
+      # “Write to us” emails the owner through FormSubmit; with the repository variable RELAY_URL (Settings →
+      # Secrets and variables → Actions → Variables) it also goes to the owner's Telegram through that relay.
+      # The build renders every case and AI employee page ahead of time, in English and Russian.
       - name: Build
         run: npm run build
         env:
-          VITE_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT || 'mailto' }}
+          VITE_RELAY_URL: ${{ vars.RELAY_URL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

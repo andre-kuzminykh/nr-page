@@ -21,6 +21,7 @@ import { kmAboutUrl } from '../../../config/links'
 import type { DepartmentStage, PanelRenderProps } from '../types'
 import { ANSWERS, ANSWER_MS, KnowledgeSearch } from './knowledge'
 import './management.css'
+import { L } from '../../../i18n/lang'
 
 /**
  * Management is one interface that keeps turning, AI employee by AI employee in order: knowledge → notes →
@@ -43,19 +44,19 @@ const VIEW_OF: Record<number, View> = {
 }
 
 const HEAD: Record<View, { icon: LucideIcon; title: string; meta: string }> = {
-  knowledge: { icon: Search, title: 'Knowledge', meta: 'Drive · Meet' },
-  notes: { icon: Video, title: 'Weekly review', meta: 'Google Meet' },
-  goals: { icon: Target, title: 'Goals', meta: 'This quarter' },
-  product: { icon: Package, title: 'Product', meta: '6 tasks' },
-  tasks: { icon: ListChecks, title: 'Tasks', meta: 'From the product' },
-  gantt: { icon: ChartGantt, title: 'Projects', meta: '6 weeks' },
-  calendar: { icon: CalendarDays, title: 'Calendar', meta: 'This week' },
-  board: { icon: SquareKanban, title: 'Board', meta: 'To do → Done' },
-  inbox: { icon: Inbox, title: 'Inbox', meta: 'Email · Telegram · WhatsApp' },
-  team: { icon: Users, title: 'Team', meta: 'Roles and load' },
+  knowledge: { icon: Search, title: L('Knowledge', 'Знания'), meta: 'Drive · Meet' },
+  notes: { icon: Video, title: L('Weekly review', 'Еженедельный обзор'), meta: 'Google Meet' },
+  goals: { icon: Target, title: L('Goals', 'Цели'), meta: L('This quarter', 'Этот квартал') },
+  product: { icon: Package, title: L('Product', 'Продукт'), meta: L('6 tasks', '6 задач') },
+  tasks: { icon: ListChecks, title: L('Tasks', 'Задачи'), meta: L('From the product', 'Из продукта') },
+  gantt: { icon: ChartGantt, title: L('Projects', 'Проекты'), meta: L('6 weeks', '6 недель') },
+  calendar: { icon: CalendarDays, title: L('Calendar', 'Календарь'), meta: L('This week', 'Эта неделя') },
+  board: { icon: SquareKanban, title: L('Board', 'Доска'), meta: L('To do → Done', 'К выполнению → Готово') },
+  inbox: { icon: Inbox, title: L('Inbox', 'Входящие'), meta: L('Email · Telegram · WhatsApp', 'Почта · Telegram · WhatsApp') },
+  team: { icon: Users, title: L('Team', 'Команда'), meta: L('Roles and load', 'Роли и загрузка') },
 }
 
-const PROJECTS = ['Mobile App', 'Website', 'Pilot']
+const PROJECTS = [L('Mobile App', 'Приложение'), L('Website', 'Сайт'), L('Pilot', 'Пилот')]
 
 interface Task {
   t: string
@@ -73,11 +74,11 @@ interface Task {
 
 const TASKS: Task[] = [
   { t: 'PRD v1', p: 0, who: 63, g: [0, 1.4], cal: [0, 0, 2], k: [2, 2, 2] },
-  { t: 'App prototype', p: 0, who: 78, g: [1.1, 1.7], cal: [1, 1, 3], k: [1, 2, 2] },
-  { t: 'Sheets import', p: 0, who: 86, g: [2.5, 2.2], cal: [2, 0, 3], k: [0, 1, 1] },
-  { t: 'Landing page', p: 1, who: 74, g: [0.5, 2], cal: [0, 3, 2], k: [1, 1, 2] },
-  { t: 'Pricing page', p: 1, who: 82, g: [2.8, 1.3], cal: [3, 2, 2], k: [0, 0, 1] },
-  { t: 'Pilot onboarding', p: 2, who: 49, g: [4.3, 1.6], cal: [4, 1, 2], k: [0, 0, 0] },
+  { t: L('App prototype', 'Прототип приложения'), p: 0, who: 78, g: [1.1, 1.7], cal: [1, 1, 3], k: [1, 2, 2] },
+  { t: L('Sheets import', 'Импорт из Sheets'), p: 0, who: 86, g: [2.5, 2.2], cal: [2, 0, 3], k: [0, 1, 1] },
+  { t: L('Landing page', 'Лендинг'), p: 1, who: 74, g: [0.5, 2], cal: [0, 3, 2], k: [1, 1, 2] },
+  { t: L('Pricing page', 'Страница цен'), p: 1, who: 82, g: [2.8, 1.3], cal: [3, 2, 2], k: [0, 0, 1] },
+  { t: L('Pilot onboarding', 'Запуск пилота'), p: 2, who: 49, g: [4.3, 1.6], cal: [4, 1, 2], k: [0, 0, 0] },
 ]
 
 const pct = (v: number) => `${v.toFixed(2)}%`
@@ -111,10 +112,10 @@ function place(view: View, i: number, step: number): { x: number; y: number; w: 
   }
 }
 
-const WEEKS = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6']
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+const WEEKS = [1, 2, 3, 4, 5, 6].map((w) => L(`W${w}`, `Н${w}`))
+const DAYS = [L('Mon', 'Пн'), L('Tue', 'Вт'), L('Wed', 'Ср'), L('Thu', 'Чт'), L('Fri', 'Пт')]
 const HOURS = ['9:00', '10:00', '11:00', '12:00', '14:00', '15:00']
-const COLS = ['To do', 'In progress', 'Done']
+const COLS = [L('To do', 'К выполнению'), L('In progress', 'В работе'), L('Done', 'Готово')]
 
 function ManagementScene({ sel, live }: PanelRenderProps) {
   const view = VIEW_OF[sel] ?? 'knowledge'
@@ -184,7 +185,7 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
                 </div>
               </div>
               <p className="mgx-label mgx-late" style={{ '--k': 0 } as CSSProperties}>
-                Found in
+                {L('Found in', 'Найдено в')}
               </p>
               {near.map(({ icon: I, app, title, note }, k) => (
                 <div key={title} className="mgx-doc mgx-late" style={{ '--k': k + 1 } as CSSProperties}>
@@ -203,16 +204,16 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
           <section className={hot('notes')} data-on={on('notes')} aria-hidden={view !== 'notes'}>
             <p className="mgx-call">
               <span className="mgx-rec" aria-hidden="true" />
-              Weekly review · 32 min
-              <span className="k-muted">· notes by</span>
+              {L('Weekly review · 32 min', 'Еженедельный обзор · 32 мин')}
+              <span className="k-muted">{L('· notes by', '· заметки:')}</span>
               <Sym n={2} />
             </p>
-            <p className="mgx-label">Decision</p>
+            <p className="mgx-label">{L('Decision', 'Решение')}</p>
             <p className="mgx-note mgx-note--d" style={{ '--k': 0 } as CSSProperties}>
-              Launch the Mobile App on Nov 20
+              {L('Launch the Mobile App on Nov 20', 'Запускаем мобильное приложение 20 ноября')}
             </p>
-            <p className="mgx-label">Tasks</p>
-            {['Landing page copy', 'Invite five pilot customers', 'Update the pricing page'].map((t, k) => (
+            <p className="mgx-label">{L('Tasks', 'Задачи')}</p>
+            {[L('Landing page copy', 'Тексты для лендинга'), L('Invite five pilot customers', 'Пригласить пять пилотных клиентов'), L('Update the pricing page', 'Обновить страницу цен')].map((t, k) => (
               <p key={t} className="mgx-note" style={{ '--k': k + 1 } as CSSProperties}>
                 <span className="mgx-box" aria-hidden="true" />
                 {t}
@@ -223,9 +224,9 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
           {/* ---------- 3 Goals ---------- */}
           <section className={hot('goals')} data-on={on('goals')} aria-hidden={view !== 'goals'}>
             {[
-              ['Launch the Mobile App MVP', 62],
-              ['Ten pilot customers', 40],
-              ['Client reports in under 15 minutes', 75],
+              [L('Launch the Mobile App MVP', 'Запустить MVP мобильного приложения'), 62],
+              [L('Ten pilot customers', 'Десять пилотных клиентов'), 40],
+              [L('Client reports in under 15 minutes', 'Отчёты клиентам быстрее 15 минут'), 75],
             ].map(([t, v], k) => (
               <div key={t as string} className="mgx-goal" style={{ '--k': k, '--v': `${v}%` } as CSSProperties}>
                 <p>
@@ -238,7 +239,7 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
               </div>
             ))}
             <p className="mgx-foot">
-              <Sym n={3} /> Set from the product and its customers
+              <Sym n={3} /> {L('Set from the product and its customers', 'Цели — из продукта и его клиентов')}
             </p>
           </section>
 
@@ -249,16 +250,16 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
                 <Package size={18} strokeWidth={1.6} />
               </span>
               <div>
-                <p className="mgx-product__name">Mobile App MVP</p>
-                <p className="k-muted">Client reports in minutes, for small agencies</p>
+                <p className="mgx-product__name">{L('Mobile App MVP', 'MVP мобильного приложения')}</p>
+                <p className="k-muted">{L('Client reports in minutes, for small agencies', 'Отчёты клиентам за минуты — для небольших агентств')}</p>
               </div>
               <Sym n={7} />
             </div>
             <dl className="mgx-spec">
               {[
-                ['Customers', 'Small agencies, 5–50 people'],
-                ['Job to be done', 'Monday client reports'],
-                ['Release', 'Nov 20'],
+                [L('Customers', 'Клиенты'), L('Small agencies, 5–50 people', 'Небольшие агентства, 5–50 человек')],
+                [L('Job to be done', 'Задача клиента'), L('Monday client reports', 'Отчёты клиентам по понедельникам')],
+                [L('Release', 'Релиз'), L('Nov 20', '20 ноября')],
               ].map(([k2, v], k) => (
                 <div key={k2} style={{ '--k': k } as CSSProperties}>
                   <dt>{k2}</dt>
@@ -271,7 +272,7 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
           {/* ---------- 4 Tasks (list) ---------- */}
           <section className={hot('tasks')} data-on={on('tasks')} aria-hidden={view !== 'tasks'}>
             <p className="mgx-row-head">
-              <span>6 tasks · Mobile App MVP</span>
+              <span>{L('6 tasks · Mobile App MVP', '6 задач · MVP мобильного приложения')}</span>
               <Sym n={4} />
             </p>
           </section>
@@ -329,9 +330,9 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
           {/* ---------- 9 Inbox ---------- */}
           <section className={hot('inbox')} data-on={on('inbox')} aria-hidden={view !== 'inbox'}>
             {[
-              [Mail, 'Brightline · CEO', 'Can we start the pilot next week?', 'Task: Pilot onboarding'],
-              [Send, 'Telegram · Product chat', 'Sheets import is merged', 'Moved to Done'],
-              [MessageCircle, 'WhatsApp · Northwind', 'Where is the October report?', 'Reply drafted'],
+              [Mail, 'Brightline · CEO', L('Can we start the pilot next week?', 'Можем начать пилот на следующей неделе?'), L('Task: Pilot onboarding', 'Задача: запуск пилота')],
+              [Send, L('Telegram · Product chat', 'Telegram · чат продукта'), L('Sheets import is merged', 'Импорт из Sheets влит'), L('Moved to Done', 'Перенесено в «Готово»')],
+              [MessageCircle, 'WhatsApp · Northwind', L('Where is the October report?', 'Где отчёт за октябрь?'), L('Reply drafted', 'Ответ подготовлен')],
             ].map(([Ic, from, msg, act], k) => {
               const I = Ic as LucideIcon
               return (
@@ -348,17 +349,17 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
               )
             })}
             <p className="mgx-foot">
-              <Sym n={9} /> Email, calendar and messengers in one place
+              <Sym n={9} /> {L('Email, calendar and messengers in one place', 'Почта, календарь и мессенджеры в одном месте')}
             </p>
           </section>
 
           {/* ---------- 10 Team ---------- */}
           <section className={hot('team')} data-on={on('team')} aria-hidden={view !== 'team'}>
             {[
-              ['Product lead', 'Launch plan', 72, 0],
-              ['Designer', 'App prototype', 58, 1],
-              ['Engineer', 'Sheets import', 86, 2],
-              ['Sales lead', 'Pilot onboarding', 44, 3],
+              [L('Product lead', 'Продакт-лид'), L('Launch plan', 'План запуска'), 72, 0],
+              [L('Designer', 'Дизайнер'), L('App prototype', 'Прототип приложения'), 58, 1],
+              [L('Engineer', 'Инженер'), L('Sheets import', 'Импорт из Sheets'), 86, 2],
+              [L('Sales lead', 'Руководитель продаж'), L('Pilot onboarding', 'Запуск пилота'), 44, 3],
             ].map(([role, focus, load, hue], k) => (
               <div key={role as string} className="mgx-person" style={{ '--k': k, '--v': `${load}%` } as CSSProperties}>
                 <Avatar name={role as string} hue={hue as number} />
@@ -372,7 +373,7 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
               </div>
             ))}
             <p className="mgx-foot">
-              <Sym n={10} /> Roles, skills and load across the team
+              <Sym n={10} /> {L('Roles, skills and load across the team', 'Роли, навыки и загрузка команды')}
             </p>
           </section>
 
@@ -412,7 +413,7 @@ export const management: DepartmentStage = {
     1: {
       ms: ANSWER_MS,
       render: (p) => <KnowledgeSearch key={p.round} {...p} />,
-      cta: { label: 'About Knowledge Management', href: kmAboutUrl() },
+      cta: { label: L('About Knowledge Management', 'Подробнее об управлении знаниями'), href: kmAboutUrl() },
     },
   },
 }

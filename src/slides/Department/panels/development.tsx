@@ -1,14 +1,15 @@
 import { Boxes, GitPullRequest, Plug } from 'lucide-react'
 import { Hot, Sym } from '../../../components/Kit/Kit'
 import type { DepartmentStage } from '../types'
+import { L } from '../../../i18n/lang'
 
 export const development: DepartmentStage = {
   layout: 'top-wide',
   panels: [
     {
-      title: 'Pull request 128',
+      title: L('Pull request 128', 'Pull request 128'),
       icon: GitPullRequest,
-      meta: 'Stream large exports',
+      meta: L('Stream large exports', 'Потоковая выгрузка больших отчётов'),
       members: [82, 87, 88, 89, 90],
       area: 'a',
       render: ({ sel }) => (
@@ -33,30 +34,30 @@ export const development: DepartmentStage = {
             </pre>
             {sel === 90 && (
               <p className="dv-review">
-                <Sym n={90} /> Add a retry for upload errors — the rest looks good.
+                <Sym n={90} /> {L('Add a retry for upload errors — the rest looks good.', 'Добавьте повтор при ошибках загрузки — остальное в порядке.')}
               </p>
             )}
-            {sel === 89 && <p className="dv-review">Extracted renderStream() — behaviour unchanged.</p>}
+            {sel === 89 && <p className="dv-review">{L('Extracted renderStream() — behaviour unchanged.', 'Вынес renderStream() — поведение не изменилось.')}</p>}
           </Hot>
           <div className="dv-checks">
             <Hot on={[87]} sel={sel}>
               <div className="k-row">
-                <span className="k-dot is-ok" /> <span className="k-grow">Tests</span> <span className="k-mono">128 passed</span>
+                <span className="k-dot is-ok" /> <span className="k-grow">{L('Tests', 'Тесты')}</span> <span className="k-mono">{L('128 passed', '128 прошли')}</span>
               </div>
               <div className="k-row">
-                <span className="k-dot is-ok" /> <span className="k-grow">New</span> <span className="k-mono">2 added</span>
+                <span className="k-dot is-ok" /> <span className="k-grow">{L('New', 'Новые')}</span> <span className="k-mono">{L('2 added', 'добавлено 2')}</span>
               </div>
             </Hot>
             <Hot on={[88]} sel={sel}>
-              <p className="k-label">Root cause</p>
-              <p className="dv-cause">The whole report was held in memory before upload.</p>
+              <p className="k-label">{L('Root cause', 'Причина')}</p>
+              <p className="dv-cause">{L('The whole report was held in memory before upload.', 'Весь отчёт держался в памяти до загрузки.')}</p>
             </Hot>
           </div>
         </div>
       ),
     },
     {
-      title: 'Codebase',
+      title: L('Codebase', 'Кодовая база'),
       icon: Boxes,
       meta: 'Brightline',
       members: [81, 83, 84],
@@ -86,17 +87,17 @@ export const development: DepartmentStage = {
       ),
     },
     {
-      title: 'AI and integrations',
+      title: L('AI and integrations', 'ИИ и интеграции'),
       icon: Plug,
-      meta: 'Events',
+      meta: L('Events', 'События'),
       members: [85, 86],
       area: 'c',
       render: ({ sel }) => (
         <>
           <Hot on={[85]} sel={sel}>
             <div className="k-row">
-              <span className="k-grow">Summary agent</span>
-              <span className="k-tag">AI feature</span>
+              <span className="k-grow">{L('Summary agent', 'Агент-резюме')}</span>
+              <span className="k-tag">{L('AI feature', 'ИИ-функция')}</span>
             </div>
             <div className="k-chips dv-gap">
               <span className="k-chip">sheets.read</span>

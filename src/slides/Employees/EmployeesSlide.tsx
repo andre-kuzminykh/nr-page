@@ -153,7 +153,7 @@ export function EmployeesSlide({ active, shown }: SlideProps) {
     return new Set(
       AI_EMPLOYEES.filter((e) => {
         const f = featureOf(feats, e.n)
-        const hay = norm([e.name, f.name, e.description, f.line, deptName(e.department), e.department, f.tools.join(' ')].join(' '))
+        const hay = norm([e.name, f.name, e.description, f.line, f.about, f.asks.join(' '), deptName(e.department), e.department, f.tools.join(' ')].join(' '))
         return hay.includes(q) || norm(e.symbol) === q || String(e.n) === q
       }).map((e) => e.n),
     )

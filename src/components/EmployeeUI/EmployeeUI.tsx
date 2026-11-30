@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { employeeByN } from '../../data/departments'
 import { STAGES } from '../../slides/Department/panels'
 import { Panel } from '../Kit/Kit'
@@ -38,10 +38,14 @@ export function EmployeeUI({ n, live, className = '' }: { n: number; live: boole
   const stage = STAGES[e.department]
   const panel = stage.panels.find((p) => p.members.includes(n))
   const { box, inner } = useFitBox(stage.scene ? 0.9 : 1.15)
+  // drawn in the browser only: the sample interfaces speak the page's language there (pages made ahead
+  // of time keep the box empty until then — it is a picture, hidden from screen readers)
+  const [here, setHere] = useState(false)
+  useEffect(() => setHere(true), [])
   return (
     <div className={`ae-ui dept__stage ${className}`} ref={box} aria-hidden="true" inert>
       <div className="ae-ui__in" ref={inner}>
-        {stage.scene ? (
+        {!here ? null : stage.scene ? (
           <div className="ae-ui__scene">{stage.scene({ sel: n, live })}</div>
         ) : panel ? (
           <Panel title={panel.title} icon={panel.icon} meta={panel.meta} focus>

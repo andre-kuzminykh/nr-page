@@ -5,6 +5,7 @@ import { Prompt } from '../../../components/Prompt/Prompt'
 import { kmHref } from '../../../config/links'
 import type { SoloRenderProps } from '../types'
 import './knowledge.css'
+import { L } from '../../../i18n/lang'
 
 export interface Source {
   /** What kind of thing it is: a document, a sheet, an email, a message, a recording, an event. */
@@ -25,30 +26,30 @@ export interface Answer {
 /** Questions to the company's knowledge, answered from what it already has (illustrative). */
 export const ANSWERS: Answer[] = [
   {
-    q: 'What did we agree on pilot pricing?',
-    a: 'The pilot price stays fixed for the first three months. It was agreed at the weekly review on Oct 12 and written into the pilot terms.',
+    q: L('What did we agree on pilot pricing?', 'О чём мы договорились по цене пилота?'),
+    a: L('The pilot price stays fixed for the first three months. It was agreed at the weekly review on Oct 12 and written into the pilot terms.', 'Цена пилота фиксирована на первые три месяца. Договорились на еженедельном обзоре 12 октября и записали в условия пилота.'),
     sources: [
-      { icon: FileText, title: 'Pricing notes', app: 'Drive', note: '“…fixed for three months…”' },
-      { icon: FilePlay, title: 'Weekly review · Oct 12', app: 'Meet', note: 'Transcript · 14:32' },
-      { icon: FileText, title: 'Pilot terms', app: 'Docs', note: 'Section 2 · Price' },
+      { icon: FileText, title: L('Pricing notes', 'Заметки о ценах'), app: 'Drive', note: L('“…fixed for three months…”', '«…фиксирована на три месяца…»') },
+      { icon: FilePlay, title: L('Weekly review · Oct 12', 'Еженедельный обзор · 12 окт'), app: 'Meet', note: L('Transcript · 14:32', 'Расшифровка · 14:32') },
+      { icon: FileText, title: L('Pilot terms', 'Условия пилота'), app: 'Docs', note: L('Section 2 · Price', 'Раздел 2 · Цена') },
     ],
   },
   {
-    q: 'Why is the Cyprus AI market review at risk?',
-    a: 'It is 33% done against 60% expected, with 4 days to the deadline. Two tasks under it are still open: Draft the article, and Proofread & publish.',
+    q: L('Why is the Cyprus AI market review at risk?', 'Почему обзор рынка ИИ на Кипре под угрозой?'),
+    a: L('It is 33% done against 60% expected, with 4 days to the deadline. Two tasks under it are still open: Draft the article, and Proofread & publish.', 'Сделано 33% при ожидаемых 60%, до срока 4 дня. Две задачи ещё открыты: «Черновик статьи» и «Вычитка и публикация».'),
     sources: [
-      { icon: Target, title: 'Cyprus AI market review', app: 'Goals', note: 'Progress · 33%' },
-      { icon: ListTodo, title: 'Draft the article', app: 'Tasks', note: 'In progress' },
-      { icon: ListTodo, title: 'Proofread & publish', app: 'Tasks', note: 'Open' },
+      { icon: Target, title: L('Cyprus AI market review', 'Обзор рынка ИИ на Кипре'), app: L('Goals', 'Цели'), note: L('Progress · 33%', 'Прогресс · 33%') },
+      { icon: ListTodo, title: L('Draft the article', 'Черновик статьи'), app: L('Tasks', 'Задачи'), note: L('In progress', 'В работе') },
+      { icon: ListTodo, title: L('Proofread & publish', 'Вычитка и публикация'), app: L('Tasks', 'Задачи'), note: L('Open', 'Открыта') },
     ],
   },
   {
-    q: 'How much do we owe Lena Stone?',
-    a: '300.00 EUR to pay, nothing paid yet. It comes from one accrual, for her booking as a designer.',
+    q: L('How much do we owe Lena Stone?', 'Сколько мы должны Лене Стоун?'),
+    a: L('300.00 EUR to pay, nothing paid yet. It comes from one accrual, for her booking as a designer.', 'К оплате 300,00 EUR, пока ничего не оплачено. Это одно начисление — за её бронирование как дизайнера.'),
     sources: [
-      { icon: Coins, title: 'Accrual · 300.00 EUR', app: 'Finance', note: 'To pay · 300.00 EUR' },
-      { icon: CalendarCheck, title: 'Booking · Lena Stone', app: 'Bookings', note: 'Designer' },
-      { icon: UserRound, title: 'Lena Stone', app: 'People', note: 'Executor' },
+      { icon: Coins, title: L('Accrual · 300.00 EUR', 'Начисление · 300,00 EUR'), app: L('Finance', 'Финансы'), note: L('To pay · 300.00 EUR', 'К оплате · 300,00 EUR') },
+      { icon: CalendarCheck, title: L('Booking · Lena Stone', 'Бронирование · Лена Стоун'), app: L('Bookings', 'Бронирования'), note: L('Designer', 'Дизайнер') },
+      { icon: UserRound, title: L('Lena Stone', 'Лена Стоун'), app: L('People', 'Люди'), note: L('Executor', 'Исполнитель') },
     ],
   },
 ]
@@ -93,7 +94,7 @@ export function KnowledgeSearch({ live, round, hold }: SoloRenderProps) {
               </span>
             ))}
           </p>
-          <ul className="kq-sources" aria-label="Sources">
+          <ul className="kq-sources" aria-label={L('Sources', 'Источники')}>
             {ans.sources.map((s, i) => {
               const Icon = s.icon
               return (
@@ -108,8 +109,8 @@ export function KnowledgeSearch({ live, round, hold }: SoloRenderProps) {
       </div>
 
       <Prompt
-        label="Ask Knowledge Management"
-        placeholder="Ask anything about your business"
+        label={L('Ask Knowledge Management', 'Вопрос к управлению знаниями')}
+        placeholder={L('Ask anything about your business', 'Спросите что угодно о своём бизнесе')}
         href={kmHref}
         text={ans.q}
         live={live}
