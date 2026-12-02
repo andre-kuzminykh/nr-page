@@ -54,7 +54,7 @@ on Russian pages.
 | # | Block | What it shows |
 |---|---|---|
 | 1 | Hero | **NEURONIUM** · “Run AI Business with AI Operating System”, and the bar: business tasks type themselves, then “Try it yourself”; a task goes to the platform as `?task=`. |
-| 2 | AI Superagent works in your business context | The brain of tools; three commands type themselves and the AI Superagent runs each one's way through the tools it needs. **While the visitor writes their own task, the brain keeps working**: the agent walks on calmly, and as soon as the task names a tool (or something that lives in one — a letter, a call, a table, a bug, in English or Russian) its way goes through that tool (`wayOf` in `Brain.tsx`). |
+| 2 | AI Superagent works in your business context | A brain in three dimensions (a canvas: the gyri drawn as lines over a dark body, a slow turn, the pointer leans it; `brain3d.ts` — the geometry, `Brain.tsx` — the drawing), and inside it the hidden graph of tools; three commands type themselves and the AI Superagent runs each one's way through the tools it needs. **While the visitor writes their own task, the brain keeps working**: the agent walks on calmly, and as soon as the task names a tool (or something that lives in one — a letter, a call, a table, a bug, in English or Russian) its way goes through that tool (`wayOf` in `Brain.tsx`). |
 | 3 | **AI Employees** | The periodic table of all 100, with search (names in both languages, symbol, number, department, tool, what it does). Beside it the chosen one at work: its element and department, its name, what it does in **two lines**, its piece of interface (its part of the department's interface, lit) and its bar, which types its own requests and opens the product at that AI employee (`?employee=<id>&task=`; Knowledge Management opens itself with `?q=`). Until the visitor picks an element, the block walks one AI employee of each department. Phones: department chips, the chosen department's ten elements, the chosen one below. |
 | 4 | Cases | Two rows of cases from the case base flow by; each opens its page. A search above them takes the visitor's own words and opens `/cases/?q=…`. |
 | 5 | Pricing | Own key, Pro, Team, Enterprise — see below. |
@@ -186,7 +186,7 @@ src/
     Contact/                      “Write to us”: FormSubmit + the relay
     LightField/ ProgressBar/ Kit/ Element/ Brand/
   slides/
-    Hero/ Context/ Employees/ Cases/ Pricing/ Final/   the landing's blocks (Context/Brain.tsx: the brain and its ways)
+    Hero/ Context/ Employees/ Cases/ Pricing/ Final/   the landing's blocks (Context/Brain.tsx: the brain and its ways; Context/brain3d.ts: its 3D geometry)
     Department/panels/            the departments' interfaces (used by block 3 and the pages; the department blocks are hidden)
   km/                             AI Knowledge Management: its blocks, its reports in both languages
   pages/                          the pages: data.ts (routes and what each page needs), Pages.tsx, entry-server.tsx, main.tsx

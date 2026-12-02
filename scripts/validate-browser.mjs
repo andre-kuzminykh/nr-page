@@ -204,8 +204,9 @@ async function landing(browser) {
   for (let t = 0; t < 16 && !brain.on.includes('Slack'); t++) {
     await sleep(500)
     brain = await page.evaluate(() => ({
-      way: [...document.querySelectorAll('.cb line[display="inline"]')].length,
-      on: [...document.querySelectorAll('.cb-n.is-on')].map((g) => g.querySelector('text')?.textContent),
+      // the brain draws its way on a canvas and counts the lit connections on itself
+      way: Number(document.querySelector('.cb')?.dataset.way || 0),
+      on: [...document.querySelectorAll('.cb-n.is-on .cb-lab')].map((l) => l.textContent),
     }))
   }
   check('Platform: while the visitor writes a task the brain keeps moving, and its way goes through the tool the task names (Slack)', brain.way > 0 && brain.on.includes('Slack'), JSON.stringify(brain))
