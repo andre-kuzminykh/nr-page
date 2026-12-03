@@ -14,52 +14,74 @@ import {
   Video,
   type LucideIcon,
 } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { L } from '../../i18n/lang'
-import { brain3d, CX, CY, route, type Brain3D } from './brain3d'
+import { brain3d, CX, CY, nearest, route, X0, X1 } from './brain3d'
 
 /*
- * The shared context as a brain — now a volume (brain3d.ts): the familiar side silhouette, two
- * hemispheres, a few hundred points and connections, turning slowly and leaning a little towards the
- * pointer. Depth is drawn plainly: the near side is brighter and finer, the far side recedes.
- * The tools are nodes on its near side. The AI Superagent sits inside and runs strictly along the
- * connections through the tools of the task: the connections on its way light up and thicken, each tool
- * swells as it arrives and shows its icon, its name appears and fades. Then a fast wave runs the whole
- * way again, the way fades out the way it came, and the next task comes.
+ * The shared context as a brain: a graph of points and connections — the old side picture, front to the
+ * right, now a volume (brain3d.ts): two hemispheres meeting along the outline, each a dome of points.
+ * The brain turns slowly to and fro and leans a little towards the pointer; near points and connections
+ * are larger and brighter, far ones smaller and dimmer, so the turn shows the depth. Colour by place, as
+ * before: violet through most of the brain, pink, orange at the front.
  *
- * Colours follow the one rule of the product's diagrams: grey is a system, violet is AI. A connection on
- * the way takes the colour of the block it leaves — out of the AI Superagent it is violet, from one tool
- * to the next it is grey. No gradients: the light only travels along the connections.
+ * The tools are nodes in it, on both hemispheres — near ones larger, far ones smaller. The AI Superagent
+ * sits between the hemispheres and runs strictly along the connections through the tools of the task:
+ * the connections on its way light up and thicken, the points around it catch its light, each tool swells
+ * as it arrives and shows its icon, its name appears and fades. Then a fast wave runs the whole way again,
+ * the way fades out the way it came, and the next task comes.
+ *
+ * Drawn on a canvas (the brain, the way, the tools' discs); the tools' icons and names are elements over it.
  */
 
+const BR = brain3d()
+const NP = BR.x.length
+
 interface ToolNode {
-  /** Where the tool sits on the side picture (the old picture's coordinates). */
+  /**
+   * Where the tool sits on the side picture (near its place on the old one); it takes the nearest point of its
+   * hemisphere. Picked so that no two tools meet in any turn of the brain (tools of one way — whose names can
+   * show together — stay further apart) and every way goes through both hemispheres.
+   */
   at: [number, number]
+  /** 1 — the near hemisphere, -1 — the far one */
+  side: 1 | -1
   icon: LucideIcon
   label: string
 }
 
-/** The Superagent sits inside; the tools around it on the near side. */
-const CORE: ToolNode = { at: [270, 223.4], icon: BrainCircuit, label: 'AI Superagent' }
+/** The Superagent sits between the hemispheres; the tools on both. */
+const CORE = { icon: BrainCircuit, label: 'AI Superagent' }
 /** The core's name on screen, in the page's language (the ways find it by `label`). */
 const coreName = () => L('AI Superagent', 'ИИ-суперагент')
 const TOOLS: ToolNode[] = [
-  // conversations and time — up and along the top to the front
-  { at: [189.8, 128.2], icon: Mail, label: 'Gmail' },
-  { at: [130.9, 78.1], icon: CalendarDays, label: 'Calendar' },
-  { at: [254, 41.3], icon: Video, label: 'Meet' },
-  { at: [382.4, 44.7], icon: Hash, label: 'Slack' },
-  { at: [494.8, 88.1], icon: Send, label: 'Telegram' },
-  { at: [564.3, 171.6], icon: MessageCircle, label: 'WhatsApp' },
-  // knowledge and data — down and along the bottom to the front
-  { at: [216.6, 265.1], icon: HardDrive, label: 'Drive' },
-  { at: [114.9, 305.2], icon: FileText, label: 'Docs' },
-  { at: [237.9, 360.3], icon: Sheet, label: 'Sheets' },
-  { at: [366.3, 345.3], icon: Database, label: 'Apollo' },
-  { at: [468, 288.5], icon: GitBranch, label: 'Code' },
-  { at: [558.9, 248.4], icon: Plug, label: 'APIs' },
+  // conversations and time — along the top, on the far hemisphere (the turn from above shows its top behind the near one)
+  { at: [218.7, 125.3], side: -1, icon: Mail, label: 'Gmail' },
+  { at: [112.9, 123.8], side: -1, icon: CalendarDays, label: 'Calendar' },
+  { at: [227.5, 75.3], side: -1, icon: Video, label: 'Meet' },
+  { at: [345.7, 68], side: -1, icon: Hash, label: 'Slack' },
+  { at: [456.6, 96.3], side: -1, icon: Send, label: 'Telegram' },
+  { at: [515.7, 144.8], side: -1, icon: MessageCircle, label: 'WhatsApp' },
+  // knowledge and data — along the bottom, on the near hemisphere
+  { at: [179.4, 257.9], side: 1, icon: HardDrive, label: 'Drive' },
+  { at: [126.7, 235.2], side: 1, icon: FileText, label: 'Docs' },
+  { at: [183.5, 309.9], side: 1, icon: Sheet, label: 'Sheets' },
+  { at: [347.6, 292.8], side: 1, icon: Database, label: 'Apollo' },
+  { at: [461.2, 261.8], side: 1, icon: GitBranch, label: 'Code' },
+  { at: [546.3, 194], side: 1, icon: Plug, label: 'APIs' },
 ]
-const NODES = [CORE, ...TOOLS]
+const NODES: { icon: LucideIcon; label: string }[] = [CORE, ...TOOLS]
+/** The point each node sits on. */
+const NV: number[] = (() => {
+  const taken = new Set([BR.core])
+  return [BR.core, ...TOOLS.map((t) => {
+    const v = nearest(BR, t.at[0], t.at[1], t.side, taken)
+    taken.add(v)
+    return v
+  })]
+})()
+/** A way goes round the other tools, not through them. */
+const TOOL_PTS = new Set(NV)
 
 /**
  * Commands to the AI Superagent. Each one takes its own way from the core through the tools it
@@ -108,29 +130,22 @@ export function wayOf(text: string): string[] | null {
     .map((h) => h[1])
 }
 
-/* the walk — the same pace as before */
+/* the walk: the same pace as before (the ways are a little longer in the volume, so the agent a little faster) */
 const POP = 200
 const GAP = 260
-const SPEED = 0.38 // units per ms along the connections
+const SPEED = 0.44 // model units per ms along the connections
 const WAVE = 3.4
 const FADE = 3
 const HOLD = 700
 const LEAD = 250
 
-/* the turn: a quarter-view from the front and above, swaying slowly; the pointer leans it a little */
-const YAW = 0.2
-const PITCH = 0.22
+/* the turn: a side view from a little above, swaying slowly to and fro; the pointer leans it a little */
 const SWAY = 0.24
 const SWAY_MS = 17000
-const LEAN = 0.12
-/** Camera distance, in brain units: enough perspective to read as depth, not as a fisheye. */
-const CAM = 1200
-
-/** Colours: grey — a system (the tools, the context itself), violet — AI. */
-const GREY = '222, 226, 236'
-const GREY_DIM = '176, 182, 198'
-const VIOLET = '180, 147, 255'
-const VIOLET_DEEP = '139, 85, 246'
+const PITCH = 0.2
+const LEAN = 0.1
+/** Camera distance, model units: enough perspective to read as depth, not as a fisheye. */
+const CAM = 1100
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v)
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
@@ -140,10 +155,35 @@ const backOut = (t: number) => {
   const u = t - 1
   return 1 + 2.70158 * u * u * u + 1.70158 * u * u
 }
-const hash = (i: number) => {
+const rnd = (i: number) => {
   const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453
   return x - Math.floor(x)
 }
+
+/**
+ * Colour by place, left to right: violet through most of the brain, then pink, and orange only near
+ * its front. [position 0–1, colour, light colour]
+ */
+const RAMP: [number, number[], number[]][] = [
+  [0, [138, 92, 255], [188, 160, 255]],
+  [0.5, [160, 113, 255], [200, 174, 255]],
+  [0.74, [220, 96, 216], [238, 162, 232]],
+  [0.92, [255, 138, 51], [255, 179, 122]],
+]
+/** "r, g, b" of the colour (or the light colour) at a place */
+function hue(x: number, light = false) {
+  const u = clamp((x - X0) / (X1 - X0), 0, 1)
+  let k = 0
+  while (k < RAMP.length - 2 && u > RAMP[k + 1][0]) k++
+  const [u0, a0, l0] = RAMP[k]
+  const [u1, a1, l1] = RAMP[k + 1]
+  const t = clamp((u - u0) / (u1 - u0), 0, 1)
+  const a = light ? l0 : a0
+  const b = light ? l1 : a1
+  return a.map((v, i) => Math.round(lerp(v, b[i], t))).join(', ')
+}
+
+const dist3 = (a: number, b: number) => Math.hypot(BR.x[b] - BR.x[a], BR.y[b] - BR.y[a], BR.z[b] - BR.z[a])
 
 interface Leg {
   from: number
@@ -152,69 +192,29 @@ interface Leg {
   len: number
   st: number
   du: number
-  /** The colour of the block it leaves. */
-  col: string
 }
-
-interface Plan {
-  /** Point number of each node. */
-  at: number[]
-  arr: number[]
-  legs: Leg[]
-  segs: { a: number; b: number; l0: number; len: number; leg: number; t1: number; tm: number }[]
-  mids: { p: number; leg: number; t: number }[]
-  W0: number
-  D0: number
-  CL: number
-}
-
-/** Each node's point on the near side, once. */
-let nodeAt: number[] | null = null
-function nodePoints(g: Brain3D) {
-  if (nodeAt) return nodeAt
-  const used = new Set<number>([g.core])
-  // pulled a little towards the middle: the tools sit on the side of the brain, not on its rim
-  nodeAt = NODES.map((n, i) => (i === 0 ? g.core : g.near(CX + (n.at[0] - CX) * 0.84, CY + (n.at[1] - CY) * 0.8, used)))
-  return nodeAt
-}
-
-const dist3 = (g: Brain3D, a: number, b: number) =>
-  Math.hypot(g.p[a * 3] - g.p[b * 3], g.p[a * 3 + 1] - g.p[b * 3 + 1], g.p[a * 3 + 2] - g.p[b * 3 + 2])
 
 /** The way of one command: the arrival time at each tool (Infinity: not on this way), its legs and timeline. */
-function plan(stops: string[]): Plan {
-  const g = brain3d()
-  const at = nodePoints(g)
-  const way = [0, ...stops.map((label) => NODES.findIndex((n) => n.label === label)).filter((k) => k > 0)]
+function plan(stops: string[]) {
+  const way = [0, ...stops.map((label) => NODES.findIndex((n) => n.label === label)).filter((i) => i > 0)]
   const arr: number[] = new Array(NODES.length).fill(Infinity)
   arr[0] = POP
   const legs: Leg[] = []
-  const taken = new Set<string>()
   for (let k = 1; k < way.length; k++) {
     const a = way[k - 1]
     const b = way[k]
-    // the way goes round the other tools and the core: not through them, nor right over them on the side
-    const avoid = new Set<number>()
-    at.forEach((p, k) => {
-      if (k === a || k === b) return
-      for (let q = 0; q < g.p.length / 3; q++)
-        if (Math.hypot(g.p[q * 3] - g.p[p * 3], g.p[q * 3 + 1] - g.p[p * 3 + 1]) < 30) avoid.add(q)
-    })
-    avoid.delete(at[a])
-    avoid.delete(at[b])
-    const pts = route(g, at[a], at[b], avoid, taken)
-    for (let j = 1; j < pts.length; j++) taken.add(pts[j - 1] < pts[j] ? `${pts[j - 1]},${pts[j]}` : `${pts[j]},${pts[j - 1]}`)
+    const pts = route(BR, NV[a], NV[b], TOOL_PTS)
     let len = 0
-    for (let j = 1; j < pts.length; j++) len += dist3(g, pts[j - 1], pts[j])
+    for (let j = 1; j < pts.length; j++) len += dist3(pts[j - 1], pts[j])
     const du = Math.max(600, len / SPEED)
     const st = arr[a] + GAP
-    legs.push({ from: a, to: b, pts, len, st, du, col: a === 0 ? VIOLET : GREY })
+    legs.push({ from: a, to: b, pts, len, st, du })
     arr[b] = st + du
   }
-  const segs: Plan['segs'] = []
-  const mids: Plan['mids'] = []
-  const legT = (Lg: Leg, l: number) => {
-    const f = clamp(l / Lg.len, 0, 1)
+  const segs: { a: number; b: number; l0: number; len: number; leg: number; t1: number; tm: number; col: string; colW: string }[] = []
+  const mids: { p: number; l: number; leg: number; t: number; col: string }[] = []
+  const legT = (L: Leg, l: number) => {
+    const f = clamp(l / L.len, 0, 1)
     let lo = 0
     let hi = 1
     for (let q = 0; q < 24; q++) {
@@ -222,17 +222,22 @@ function plan(stops: string[]): Plan {
       if (ease(m) < f) lo = m
       else hi = m
     }
-    return Lg.st + ((lo + hi) / 2) * Lg.du
+    return L.st + ((lo + hi) / 2) * L.du
   }
-  legs.forEach((Lg, li) => {
+  legs.forEach((L, li) => {
     let acc = 0
-    for (let k = 1; k < Lg.pts.length; k++) {
-      const a = Lg.pts[k - 1]
-      const b = Lg.pts[k]
-      const len = dist3(g, a, b)
-      segs.push({ a, b, l0: acc, len, leg: li, t1: legT(Lg, acc + len), tm: legT(Lg, acc + len / 2) })
+    for (let k = 1; k < L.pts.length; k++) {
+      const a = L.pts[k - 1]
+      const b = L.pts[k]
+      const len = dist3(a, b)
+      const col = hue((BR.x[a] + BR.x[b]) / 2, true)
+      const colW = col
+        .split(', ')
+        .map((v) => Math.round((+v + 255) / 2))
+        .join(', ')
+      segs.push({ a, b, l0: acc, len, leg: li, t1: legT(L, acc + len), tm: legT(L, acc + len / 2), col, colW })
       acc += len
-      if (k < Lg.pts.length - 1) mids.push({ p: b, leg: li, t: legT(Lg, acc) })
+      if (k < L.pts.length - 1) mids.push({ p: b, l: acc, leg: li, t: legT(L, acc), col: hue(BR.x[b]) })
     }
   })
   const last = Math.max(...arr.filter(Number.isFinite))
@@ -240,10 +245,74 @@ function plan(stops: string[]): Plan {
   const W0 = last + 450
   const D0 = W0 + run / WAVE + HOLD
   const CL = D0 + run / FADE + 600
-  return { at, arr, legs, segs, mids, W0, D0, CL }
+  return { arr, legs, segs, mids, W0, D0, CL }
+}
+type Plan = ReturnType<typeof plan>
+
+const legDone = (L: Leg, c: number) => L.len * ease(clamp((c - L.st) / L.du, 0, 1))
+/** Where along a leg the agent is: the segment and the share of it. */
+function legAt(L: Leg, l: number): [number, number, number] {
+  for (let k = 1; k < L.pts.length; k++) {
+    const s = dist3(L.pts[k - 1], L.pts[k])
+    if (l <= s || k === L.pts.length - 1) return [L.pts[k - 1], L.pts[k], clamp(l / s, 0, 1)]
+    l -= s
+  }
+  return [L.pts[0], L.pts[0], 0]
 }
 
-const legDone = (Lg: Leg, c: number) => Lg.len * ease(clamp((c - Lg.st) / Lg.du, 0, 1))
+/* the brain's points and connections: when each arrives (a wave from the back of the head to the front) */
+const PT_D = Array.from({ length: NP }, (_, n) => 0.28 + ((BR.x[n] - X0) / (X1 - X0)) * 0.9 + rnd(n + 99) * 0.15 + (BR.side[n] < 0 ? 0.12 : 0))
+const ED_D = Array.from({ length: BR.e.length / 2 }, (_, k) => {
+  const a = BR.e[2 * k]
+  const b = BR.e[2 * k + 1]
+  return 0.2 + ((Math.min(BR.x[a], BR.x[b]) - X0) / (X1 - X0)) * 0.9 + rnd(k * 2) * 0.15 + (BR.side[a] < 0 || BR.side[b] < 0 ? 0.12 : 0)
+})
+const ARRIVED = Math.max(...PT_D, ...ED_D) + 0.6
+/** Each point twinkles at its own pace. */
+const TW = Array.from({ length: NP }, (_, n) => [2600 + rnd(n + 7) * 1600, rnd(n + 3) * 6.28])
+/** Connections in colour bands, so the brain is drawn in a few strokes. */
+const NB = 9
+const ED_B = Array.from({ length: BR.e.length / 2 }, (_, k) => {
+  const u = clamp(((BR.x[BR.e[2 * k]] + BR.x[BR.e[2 * k + 1]]) / 2 - X0) / (X1 - X0), 0, 1)
+  return Math.min(NB - 1, Math.floor(u * NB))
+})
+const PT_B = Array.from({ length: NP }, (_, n) => Math.min(NB - 1, Math.floor(clamp((BR.x[n] - X0) / (X1 - X0), 0, 1) * NB)))
+const BAND = Array.from({ length: NB }, (_, b) => hue(X0 + ((b + 0.5) / NB) * (X1 - X0)))
+/** Depth in steps: far → near. */
+const ND = 6
+
+/** A soft dot of a colour band, drawn once: the far points, out of focus. */
+function softDot(rgb: string) {
+  const c = document.createElement('canvas')
+  c.width = c.height = 32
+  const g = c.getContext('2d')
+  if (!g) return c
+  const r = g.createRadialGradient(16, 16, 0, 16, 16, 16)
+  r.addColorStop(0, `rgba(${rgb}, 1)`)
+  r.addColorStop(0.35, `rgba(${rgb}, 0.6)`)
+  r.addColorStop(1, `rgba(${rgb}, 0)`)
+  g.fillStyle = r
+  g.fillRect(0, 0, 32, 32)
+  return c
+}
+
+/** A soft light, drawn once: white in the middle, lavender, fading to orange. */
+function glowSprite() {
+  const c = document.createElement('canvas')
+  c.width = c.height = 96
+  const g = c.getContext('2d')
+  if (!g) return c
+  const r = g.createRadialGradient(48, 48, 0, 48, 48, 48)
+  r.addColorStop(0, 'rgba(255,255,255,1)')
+  r.addColorStop(0.3, 'rgba(230,184,255,0.85)')
+  r.addColorStop(0.65, 'rgba(200,120,240,0.25)')
+  r.addColorStop(1, 'rgba(249,115,22,0)')
+  g.fillStyle = r
+  g.fillRect(0, 0, 96, 96)
+  return c
+}
+
+type Mode = 'off' | 'go' | 'idle' | 'rest' | 'still'
 
 export function Brain({
   active,
@@ -273,195 +342,108 @@ export function Brain({
   const own = idle ? wayOf(typed) : null
   const stops = idle ? (own ?? COMMANDS[lap % COMMANDS.length].way) : COMMANDS[cmd].way
   const key = stops.join('|')
-  // the brain is built once (some tens of milliseconds): while the page is idle, or at once when it is wanted
-  const [ready, setReady] = useState(false)
-  useEffect(() => {
-    if (ready) return
-    if (shown || still) {
-      setReady(true)
-      return
-    }
-    const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void }
-    if (w.requestIdleCallback) {
-      const id = w.requestIdleCallback(() => setReady(true), { timeout: 4000 })
-      return () => w.cancelIdleCallback?.(id)
-    }
-    const id = window.setTimeout(() => setReady(true), 1500)
-    return () => window.clearTimeout(id)
-  }, [ready, shown, still])
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const P = useMemo(() => (ready ? plan(stops) : null), [key, ready])
+  const P = useMemo(() => plan(stops), [key])
+  const done = useRef(onDone)
+  done.current = onDone
 
-  const wrap = useRef<HTMLDivElement>(null)
+  const box = useRef<HTMLDivElement>(null)
   const cvs = useRef<HTMLCanvasElement>(null)
   const nodeEls = useRef<(HTMLDivElement | null)[]>([])
-  /** What the drawing loop reads: the current way and its clock, and what to do when it ends. */
-  const walk = useRef<{ P: Plan; t0: number; run: boolean; fixed: boolean; fin: boolean } | null>(null)
-  const ends = useRef({ onDone, idle })
-  ends.current = { onDone, idle }
-  const redraw = useRef<() => void>(() => {})
-  /** The pause between two ways while the visitor writes. */
-  const rest = useRef(0)
+  /** What the drawing loop reads: the way, its clock and what to do when it ends. */
+  const S = useRef<{
+    P: Plan
+    t0: number
+    mode: Mode
+    shown: boolean
+    arrive: number
+    end: (() => void) | null
+    kick: () => void
+  }>({ P, t0: 0, mode: 'off', shown, arrive: -1, end: null, kick: () => {} })
 
-  // the way: starts when the command is sent (or the visitor writes); a fixed picture without motion
+  // the way: starts again when the command, the visitor's words or the lap change
   useEffect(() => {
-    window.clearTimeout(rest.current)
-    if (!P) walk.current = null
-    else if (still) walk.current = { P, t0: 0, run: false, fixed: true, fin: true }
-    else if (!shown || !active || !(go || idle)) walk.current = null
-    else walk.current = { P, t0: performance.now(), run: true, fixed: false, fin: false }
-    redraw.current()
-    return () => window.clearTimeout(rest.current)
+    const s = S.current
+    s.P = P
+    s.shown = shown
+    s.mode = still ? 'still' : !shown || !active || !(go || idle) ? 'off' : idle ? 'idle' : 'go'
+    s.t0 = performance.now()
+    let rest = 0
+    s.end = () => {
+      s.end = null
+      const was = s.mode
+      s.mode = 'rest'
+      if (was === 'idle') rest = window.setTimeout(() => setLap((l) => l + 1), 650)
+      else if (was === 'go') done.current()
+    }
+    s.kick()
+    return () => {
+      window.clearTimeout(rest)
+      s.end = null
+    }
   }, [P, go, idle, lap, active, shown, still])
 
-  // the drawing: one canvas, one loop while the block is on screen
+  // the brain itself arrives once each time the block is shown
   useEffect(() => {
-    const box = wrap.current
-    const canvas = cvs.current
-    if (!box || !canvas || !P) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-    const g = brain3d()
-    const N = g.p.length / 3
-    // the gyri: short runs of points; each run is drawn at the depth of its middle
-    const NL = g.lines.length / 3
-    const NR = g.runs.length - 1
-    const lx = new Float32Array(NL)
-    const ly = new Float32Array(NL)
-    const ld = new Float32Array(NL)
-    // the body: its own points (dense by the rim — a round outline at every turn); its outline — in every
-    // direction from the middle, the farthest of them
-    const NBP = g.body.length / 3
-    const bx = new Float32Array(NBP)
-    const by = new Float32Array(NBP)
-    const bd = new Float32Array(NBP)
-    const NBIN = 120
-    const bR = new Float32Array(NBIN)
-    const bI = new Int32Array(NBIN)
-    const rdel = new Float32Array(NR)
-    for (let r = 0; r < NR; r++) {
-      const m = (g.runs[r] + g.runs[r + 1]) >> 1
-      rdel[r] = 250 + ((g.lines[m * 3] - g.x0) / (g.x1 - g.x0)) * 1000 + hash(r + 7) * 250
-    }
-    // the runs are drawn in a few steps of brightness: one stroke per step, not one per run
-    const NB = 20
-    const cnt = new Int32Array(NB + 1)
-    const bk = new Int16Array(NR)
-    const order = new Int32Array(NR)
-    const sx = new Float32Array(N)
-    const sy = new Float32Array(N)
-    const sd = new Float32Array(N) // depth: 0 far … 1 near
-    const ss = new Float32Array(N) // perspective scale
-    // when each point and connection arrives (the brain draws itself from the back of the head to the front)
-    const delay = new Float32Array(N)
-    for (let n = 0; n < N; n++) delay[n] = 200 + ((g.p[n * 3] - g.x0) / (g.x1 - g.x0)) * 900 + hash(n + 99) * 150
-    const labW = NODES.map(() => 0)
-    // a name keeps its side (under its tool or above it) while it shows; when it goes, it still takes room for a while
-    const labUp = NODES.map(() => false)
-    const labOn = NODES.map(() => false)
-    const labOff = NODES.map(() => -1e9)
+    const s = S.current
+    if (!shown) s.arrive = -1
+    else if (active && s.arrive < 0) s.arrive = performance.now()
+    s.kick()
+  }, [active, shown])
 
+  useEffect(() => {
+    const root = box.current
+    const canvas = cvs.current
+    const ctx = canvas?.getContext('2d')
+    if (!root || !canvas || !ctx) return
+    const s = S.current
+    const sprite = glowSprite()
+    const soft = BAND.map(softDot)
+
+    // the projected brain: canvas pixels, depth 0 (far) … 1 (near), perspective
+    const PX = new Float32Array(NP)
+    const PY = new Float32Array(NP)
+    const PD = new Float32Array(NP)
+    const PF = new Float32Array(NP)
     let W = 0
     let H = 0
-    let M = 0 // the canvas reaches past the box on every side: halos and ripples are not cut
-    let K = 1 // brain units → px
+    let M = 0
+    let dpr = 1
+    let k = 1
     let ox = 0
     let oy = 0
     let phone = false
-    let light = false // one column: the brain lies on the block's light
-    let dpr = 1
-    let lwG = 1 // the width of the gyri's lines
-    let lwW = 1 // and of the way
-    let focus = 0 // 1 while the agent works
-    let raf = 0
-    let born = 0
-    let wayCount = -1
-    const lean = { x: 0, y: 0, tx: 0, ty: 0 }
-
     const project = (yaw: number, pitch: number) => {
-      const cy = Math.cos(yaw)
-      const sy_ = Math.sin(yaw)
+      const cyw = Math.cos(yaw)
+      const syw = Math.sin(yaw)
       const cp = Math.cos(pitch)
       const sp = Math.sin(pitch)
-      for (let n = 0; n < N; n++) {
-        const X = g.p[n * 3]
-        const Y = g.p[n * 3 + 1]
-        const Z = g.p[n * 3 + 2]
-        const x1 = X * cy - Z * sy_
-        const z1 = X * sy_ + Z * cy
-        const y2 = Y * cp - z1 * sp
-        const z2 = Y * sp + z1 * cp
-        const s = CAM / (CAM - z2)
-        ss[n] = s
-        sx[n] = ox + x1 * s * K
-        sy[n] = oy - y2 * s * K
-        sd[n] = clamp((z2 + 240) / 480, 0, 1)
-      }
-      const flat = (src: Float32Array, n0: number, X_: Float32Array, Y_: Float32Array, D_: Float32Array) => {
-        for (let n = 0; n < n0; n++) {
-          const X = src[n * 3]
-          const Y = src[n * 3 + 1]
-          const Z = src[n * 3 + 2]
-          const x1 = X * cy - Z * sy_
-          const z1 = X * sy_ + Z * cy
-          const y2 = Y * cp - z1 * sp
-          const z2 = Y * sp + z1 * cp
-          const s = CAM / (CAM - z2)
-          X_[n] = ox + x1 * s * K
-          Y_[n] = oy - y2 * s * K
-          D_[n] = clamp((z2 + 240) / 480, 0, 1)
-        }
-      }
-      flat(g.lines, NL, lx, ly, ld)
-      flat(g.body, NBP, bx, by, bd)
-    }
-
-    /** The gyri: every run at the brightness of its depth, a few strokes in all; `top` — the brightest step. */
-    const gyriLines = (alpha: (r: number, d: number) => number, top: number) => {
-      cnt.fill(0)
-      for (let r = 0; r < NR; r++) {
-        const m = (g.runs[r] + g.runs[r + 1]) >> 1
-        const a = alpha(r, ld[m])
-        const b = a < top / NB / 2 ? -1 : Math.min(NB, Math.round((a / top) * NB))
-        bk[r] = b
-        if (b >= 0) cnt[b]++
-      }
-      let acc = 0
-      for (let b = 0; b <= NB; b++) {
-        const c0 = cnt[b]
-        cnt[b] = acc
-        acc += c0
-      }
-      for (let r = 0; r < NR; r++) if (bk[r] >= 0) order[cnt[bk[r]]++] = r
-      let i = 0
-      for (let b = 0; b <= NB; b++) {
-        const end = cnt[b]
-        if (i >= end) continue
-        const f = b / NB
-        ctx.strokeStyle = `rgba(${GREY}, ${(f * top).toFixed(3)})`
-        // the near lines a little thicker than the far ones
-        ctx.lineWidth = (0.5 + 0.55 * f) * lwG
-        ctx.beginPath()
-        for (; i < end; i++) {
-          const r = order[i]
-          const p0 = g.runs[r]
-          ctx.moveTo(lx[p0], ly[p0])
-          for (let q = p0 + 1; q < g.runs[r + 1]; q++) ctx.lineTo(lx[q], ly[q])
-        }
-        ctx.stroke()
+      for (let i = 0; i < NP; i++) {
+        const x = BR.x[i] - CX
+        const y = BR.y[i] - CY
+        const z = BR.z[i]
+        const x1 = x * cyw + z * syw
+        const z1 = -x * syw + z * cyw
+        const y2 = y * cp + z1 * sp
+        const z2 = -y * sp + z1 * cp
+        const f = CAM / (CAM - z2)
+        PX[i] = ox + x1 * f * k
+        PY[i] = oy + y2 * f * k
+        PF[i] = f
+        PD[i] = clamp((z2 / BR.zMax + 1) / 2, 0, 1)
       }
     }
 
-    // size: the canvas follows the box (and the zoom the block is drawn at), sharp on dense screens
+    // size: the canvas follows the box (and the zoom the block is drawn at), sharp on dense screens, with a margin
+    // around it for the light; the brain fits the box at its middle turn
+    const labW: number[] = []
     const size = () => {
-      const r = box.getBoundingClientRect()
-      W = box.offsetWidth
-      H = box.offsetHeight
+      const r = root.getBoundingClientRect()
+      W = root.offsetWidth
+      H = root.offsetHeight
       if (!W || !H) return
       const zoom = r.width / W || 1
       phone = window.matchMedia?.('(max-width: 767px)').matches ?? false
-      light = window.matchMedia?.('(max-width: 860px)').matches ?? false
-      M = Math.round(Math.max(28, W * 0.06))
+      M = Math.round(Math.max(28, W * 0.07))
       dpr = Math.min(2, (window.devicePixelRatio || 1) * zoom)
       canvas.width = Math.round((W + 2 * M) * dpr)
       canvas.height = Math.round((H + 2 * M) * dpr)
@@ -469,439 +451,451 @@ export function Brain({
       canvas.style.height = `${H + 2 * M}px`
       canvas.style.left = `${-M}px`
       canvas.style.top = `${-M}px`
-      // fit: the brain stays inside the box at every turn it can take
       ox = 0
       oy = 0
-      K = 1
+      k = 1
+      project(0, PITCH)
       let x0 = Infinity
       let x1 = -Infinity
       let y0 = Infinity
       let y1 = -Infinity
-      for (const dy of [-SWAY - LEAN, 0, SWAY + LEAN])
-        for (const dp of [-LEAN * 0.5, LEAN * 0.5]) {
-          project(YAW + dy, PITCH + dp)
-          for (let n = 0; n < N; n++) {
-            x0 = Math.min(x0, sx[n])
-            x1 = Math.max(x1, sx[n])
-            y0 = Math.min(y0, sy[n])
-            y1 = Math.max(y1, sy[n])
-          }
-        }
-      K = Math.min((W * 0.96) / (x1 - x0), (H * 0.9) / (y1 - y0))
-      project(YAW, PITCH)
-      let bx0 = Infinity
-      let bx1 = -Infinity
-      let by0 = Infinity
-      let by1 = -Infinity
-      for (let n = 0; n < N; n++) {
-        bx0 = Math.min(bx0, sx[n])
-        bx1 = Math.max(bx1, sx[n])
-        by0 = Math.min(by0, sy[n])
-        by1 = Math.max(by1, sy[n])
+      for (let n = 0; n < NP; n++) {
+        x0 = Math.min(x0, PX[n])
+        x1 = Math.max(x1, PX[n])
+        y0 = Math.min(y0, PY[n])
+        y1 = Math.max(y1, PY[n])
       }
-      ox = M + W / 2 - (bx0 + bx1) / 2
-      oy = M + H / 2 - (by0 + by1) / 2
+      k = Math.min(W / (x1 - x0 + 34), H / (y1 - y0 + 40))
+      ox = M + W / 2 - ((x0 + x1) / 2) * k
+      oy = M + H / 2 - ((y0 + y1) / 2) * k
       nodeEls.current.forEach((el, i) => {
-        const lab = el?.querySelector<HTMLElement>('.cb-lab')
-        labW[i] = lab ? lab.offsetWidth : 0
+        labW[i] = el?.querySelector<HTMLElement>('.cb-lab')?.offsetWidth ?? 0
       })
     }
 
-    const R0 = () => (phone ? 11 : clamp(K * 12.5, 12, 17))
+    // the pointer leans the brain a little (a mouse or a pen; not a finger)
+    const lean = { x: 0, y: 0, tx: 0, ty: 0 }
+    const fine = window.matchMedia?.('(pointer: fine)').matches ?? false
+    const onMove = (e: PointerEvent) => {
+      if (!fine || e.pointerType === 'touch') return
+      const r = root.getBoundingClientRect()
+      lean.tx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * 0.75), -1, 1)
+      lean.ty = clamp((e.clientY - (r.top + r.height / 2)) / (r.height * 0.9), -1, 1)
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+
+    // the tools: what was written to each, so only changes reach the page
+    const last: Record<string, string>[] = NODES.map(() => ({}))
+    const put = (i: number, el: HTMLElement, prop: string, v: string) => {
+      if (last[i][prop] === v) return
+      last[i][prop] = v
+      if (prop.startsWith('--')) el.style.setProperty(prop, v)
+      else (el.style as unknown as Record<string, string>)[prop] = v
+    }
+    let lastWay = -1
+    // the names: which side of its tool each shows on, picked when it appears (away from the brain's middle,
+    // unless another tool or name is there) and kept while it shows
+    const NN = NODES.length
+    const nx = new Float32Array(NN)
+    const ny = new Float32Array(NN)
+    const nr = new Float32Array(NN)
+    const vis = new Uint8Array(NN)
+    const want = new Uint8Array(NN)
+    const named = new Uint8Array(NN)
+    /** 0 — below the tool, 1 — above, 2 — to the right, 3 — to the left */
+    const side = new Uint8Array(NN)
+    const SIDES = ['', 'is-up', 'is-right', 'is-left']
+    const labRect = (i: number, at: number): [number, number, number, number] => {
+      const lw = labW[i] || 0
+      const lh = phone ? 15 : 14
+      if (at >= 2) {
+        const x0 = at === 2 ? nx[i] + nr[i] + 8 : nx[i] - nr[i] - 8 - lw
+        return [x0, ny[i] - lh / 2, x0 + lw, ny[i] + lh / 2]
+      }
+      const cx = clamp(nx[i], lw / 2 + 2, W - lw / 2 - 2)
+      const y0 = at === 1 ? ny[i] - nr[i] - 7 - lh : ny[i] + nr[i] + 7
+      return [cx - lw / 2, y0, cx + lw / 2, y0 + lh]
+    }
+    const overlap = (a: number[], b: number[]) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]))
+    const cost = (i: number, at: number) => {
+      const r = labRect(i, at)
+      let c = 0
+      for (let j = 0; j < NN; j++) {
+        if (j === i || !vis[j]) continue
+        const d = nr[j] + 4
+        c += overlap(r, [nx[j] - d, ny[j] - d, nx[j] + d, ny[j] + d])
+        if (named[j]) {
+          const q = labRect(j, side[j])
+          c += overlap(r, [q[0] - 6, q[1] - 3, q[2] + 6, q[3] + 3])
+        }
+      }
+      return c + 40 * (Math.max(0, -r[1]) + Math.max(0, r[3] - H - 6) + Math.max(0, -r[0]) + Math.max(0, r[2] - W))
+    }
 
     const draw = (now: number) => {
       if (!W) return
-      const wk = walk.current
-      const fixed = !!wk?.fixed
-      const T = born ? now - born : 1e9
-      // the turn
-      lean.x += (lean.tx - lean.x) * 0.045
-      lean.y += (lean.ty - lean.y) * 0.045
-      const yaw = fixed ? YAW : YAW + SWAY * Math.sin((now / SWAY_MS) * 2 * Math.PI) + LEAN * lean.x
-      const pitch = fixed ? PITCH : PITCH + 0.035 * Math.sin((now / SWAY_MS) * 2 * Math.PI * 0.7 + 1) + LEAN * 0.5 * lean.y
+      const P = s.P
+      const fixed = s.mode === 'still'
+      // the way's clock
+      let c = -1
+      let wc = -1e9
+      let dc = -1e9
+      if (fixed) c = P.W0 - 1
+      else if (s.mode === 'go' || s.mode === 'idle') {
+        c = now - s.t0 - LEAD
+        if (c < 0) c = -1
+        if (c >= P.CL) {
+          s.end?.()
+          c = -1
+        } else {
+          if (c > P.W0) wc = P.arr[0] + (c - P.W0) * WAVE
+          if (c > P.D0) dc = P.arr[0] + (c - P.D0) * FADE
+        }
+      }
+      // the arrival: 0 before the block is shown … then each point and connection in its turn
+      const ta = fixed ? 1e9 : s.arrive < 0 ? -1 : (now - s.arrive) / 1000
+      const arriving = ta < ARRIVED
+      // the turn: slowly to and fro, a little towards the pointer; as it arrives, the brain turns into place
+      lean.x += (lean.tx - lean.x) * 0.04
+      lean.y += (lean.ty - lean.y) * 0.04
+      const ph = (now / SWAY_MS) * 2 * Math.PI
+      const turnIn = fixed ? 0 : -0.5 * (1 - out3(clamp(ta / 2.6, 0, 1)))
+      const yaw = fixed ? -0.12 : SWAY * Math.sin(ph) + LEAN * lean.x + turnIn
+      const pitch = fixed ? PITCH : PITCH + 0.05 * Math.sin(ph * 0.61 + 1) + LEAN * 0.6 * lean.y - 0.4 * turnIn
       project(yaw, pitch)
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, W + 2 * M, H + 2 * M)
       ctx.lineCap = 'round'
-      const lw = phone ? 1.15 : 1
-      lwG = phone ? 1.05 : clamp(K, 0.8, 1.5)
-      lwW = phone ? 1.05 : clamp(K * 0.95, 0.85, 1.35)
-      const arrive = (n: number, len: number) => (fixed ? 1 : clamp((T - delay[n]) / len, 0, 1))
+      ctx.lineJoin = 'round'
+      // on a phone the brain is small and lies over the block's light: lines and points a little heavier
+      const lw = phone ? 1.2 : clamp(k * 0.9, 0.85, 1.45)
+      const pw = phone ? 0.95 : clamp(k * 0.85, 0.85, 1.35)
 
-      // the body: the brain as one shape, a shade darker than what lies behind it — on a bright background
-      // (one column, where the block's light lies under the brain) the brain stands in front of it. It comes
-      // in with the lines, from the back of the head to the front.
-      const wave = fixed ? 2 : (T - 250) / 1000
-      if (wave > 0) {
-        const mx = bx[0]
-        const my = by[0]
-        bR.fill(0)
-        bI.fill(-1)
-        for (let j = 1; j < NBP; j++) {
-          const dx = bx[j] - mx
-          const dy = by[j] - my
-          const r2 = dx * dx + dy * dy
-          const k = Math.min(NBIN - 1, ((Math.atan2(dy, dx) / 6.2832 + 0.5) * NBIN) | 0)
-          if (r2 > bR[k]) {
-            bR[k] = r2
-            bI[k] = j
+      // the connections: far ones thin and faint, near ones finer and brighter — a few strokes, by colour and depth
+      for (let d = 0; d < ND; d++) {
+        const f = (d + 0.5) / ND
+        ctx.lineWidth = (0.5 + 0.75 * f) * lw
+        for (let b = 0; b < NB; b++) {
+          let any = false
+          for (let e = 0; e < ED_B.length; e++) {
+            if (ED_B[e] !== b) continue
+            const a = BR.e[2 * e]
+            const q = BR.e[2 * e + 1]
+            const dd = (PD[a] + PD[q]) / 2
+            if (Math.min(ND - 1, (dd * ND) | 0) !== d) continue
+            let u = 1
+            if (arriving) {
+              u = clamp((ta - ED_D[e]) / 0.6, 0, 1)
+              if (u <= 0) continue
+              u = out3(u)
+            }
+            if (!any) {
+              ctx.beginPath()
+              any = true
+            }
+            // the connection grows from its back end
+            const [p0, p1] = BR.x[a] <= BR.x[q] ? [a, q] : [q, a]
+            ctx.moveTo(PX[p0], PY[p0])
+            ctx.lineTo(lerp(PX[p0], PX[p1], u), lerp(PY[p0], PY[p1], u))
+          }
+          if (any) {
+            ctx.strokeStyle = `rgba(${BAND[b]}, ${(phone ? 0.24 + 0.56 * f : 0.12 + 0.46 * f).toFixed(3)})`
+            ctx.stroke()
           }
         }
-        let xb = Infinity
-        let xf = -Infinity
-        let first = true
-        ctx.beginPath()
-        for (let k = 0; k < NBIN; k++) {
-          const j = bI[k]
-          if (j < 0) continue
-          if (first) ctx.moveTo(bx[j], by[j])
-          else ctx.lineTo(bx[j], by[j])
-          first = false
-          if (bx[j] < xb) xb = bx[j]
-          if (bx[j] > xf) xf = bx[j]
-        }
-        ctx.closePath()
-        const A = light ? 0.42 : 0.3
-        if (wave >= 1.5) ctx.fillStyle = `rgba(10, 8, 16, ${A})`
-        else {
-          const gr = ctx.createLinearGradient(xb, 0, xf, 0)
-          gr.addColorStop(clamp(wave - 0.5, 0, 1), `rgba(10, 8, 16, ${(A * Math.min(1, wave / 0.5)).toFixed(3)})`)
-          gr.addColorStop(clamp(wave, 0, 1), 'rgba(10, 8, 16, 0)')
-          ctx.fillStyle = gr
-        }
-        ctx.fill()
       }
-      // the connections: fine, grey, fainter towards the back
-      for (let i = 0; i < g.e.length; i += 2) {
-        const a = g.e[i]
-        const b = g.e[i + 1]
-        const al = Math.min(arrive(a, 700), arrive(b, 700))
-        if (al <= 0) continue
-        const d = (sd[a] + sd[b]) / 2
-        ctx.strokeStyle = `rgba(${GREY_DIM}, ${((0.006 + 0.2 * d ** 3) * al).toFixed(3)})`
-        ctx.lineWidth = (0.4 + 0.6 * d * d) * lw
+
+      // the agent's light: where it is now (and where the wave is), in the volume
+      const lights: [number, number, number, number, number][] = []
+      for (const L of P.legs) {
+        for (const [tt, wave] of [
+          [c, 0],
+          [wc, 1],
+        ]) {
+          if (tt < L.st || tt > L.st + L.du) continue
+          const [a, b, u] = legAt(L, legDone(L, tt))
+          const fade = Math.min(1, Math.min((tt - L.st) / L.du, 1 - (tt - L.st) / L.du) * 8)
+          lights.push([lerp(BR.x[a], BR.x[b], u), lerp(BR.y[a], BR.y[b], u), lerp(BR.z[a], BR.z[b], u), fade, wave])
+        }
+      }
+
+      // the points: far ones small and dim, near ones larger and brighter; they twinkle; the agent lights those around it
+      for (let d = 0; d < ND; d++) {
+        const f = (d + 0.5) / ND
+        for (let b = 0; b < NB; b++) {
+          let any = false
+          for (let n = 0; n < NP - 1; n++) {
+            if (PT_B[n] !== b || Math.min(ND - 1, (PD[n] * ND) | 0) !== d) continue
+            let u = 1
+            if (arriving) {
+              u = clamp((ta - PT_D[n]) / 0.45, 0, 1)
+              if (u <= 0) continue
+              u = backOut(u)
+            }
+            const tw = fixed ? 1 : 1 + 0.14 * Math.sin(now / TW[n][0] + TW[n][1])
+            const r = BR.r[n] * (0.5 + 0.7 * PD[n]) * PF[n] * pw * tw * u
+            // the far points are out of focus: a soft dot instead of a sharp one
+            if (PD[n] < 0.34) {
+              const sr = r * 2.6
+              ctx.globalAlpha = 0.3 + 0.9 * PD[n]
+              ctx.drawImage(soft[b], PX[n] - sr, PY[n] - sr, 2 * sr, 2 * sr)
+              ctx.globalAlpha = 1
+              continue
+            }
+            if (!any) {
+              ctx.beginPath()
+              any = true
+            }
+            ctx.moveTo(PX[n] + r, PY[n])
+            ctx.arc(PX[n], PY[n], r, 0, 6.2832)
+          }
+          if (any) {
+            ctx.fillStyle = `rgba(${BAND[b]}, ${(0.38 + 0.62 * f).toFixed(3)})`
+            ctx.fill()
+          }
+        }
+      }
+      if (lights.length) {
+        ctx.globalCompositeOperation = 'lighter'
+        for (let n = 0; n < NP - 1; n++) {
+          let g = 0
+          for (const [lx, ly, lz, fade, wave] of lights) {
+            const dd = (BR.x[n] - lx) ** 2 + (BR.y[n] - ly) ** 2 + (BR.z[n] - lz) ** 2
+            g = Math.max(g, fade * (wave ? 0.6 : 1) * Math.exp(-dd / 2600))
+          }
+          if (g < 0.03) continue
+          const r = (7 + 7 * g) * (0.6 + 0.5 * PD[n]) * pw
+          ctx.globalAlpha = 0.55 * g
+          ctx.drawImage(sprite, PX[n] - r, PY[n] - r, 2 * r, 2 * r)
+        }
+        ctx.globalAlpha = 1
+        ctx.globalCompositeOperation = 'source-over'
+      }
+
+      // the way: drawn behind the agent, brighter and thicker as it passes, wiped by the fade; near parts thicker
+      const K = phone ? 0.92 : clamp(k * 0.85, 0.9, 1.3)
+      let lit = 0
+      for (const e of P.segs) {
+        const L = P.legs[e.leg]
+        const p = clamp((legDone(L, c) - e.l0) / e.len, 0, 1)
+        const q = clamp((legDone(L, dc) - e.l0) / e.len, 0, 1)
+        if (p - q < 0.004) continue
+        lit++
+        const heat = c < e.t1 ? 1 : Math.exp(-(c - e.t1) / 700)
+        const w = Math.exp(-(((wc - e.tm) / 380) ** 2))
+        const dd = (PD[e.a] + PD[e.b]) / 2
+        const cw = (1.3 + 1.6 * heat + 1.3 * w) * K * (0.62 + 0.55 * dd)
+        const al = 0.6 + 0.4 * dd
+        const xa = lerp(PX[e.a], PX[e.b], q)
+        const ya = lerp(PY[e.a], PY[e.b], q)
+        const xb = lerp(PX[e.a], PX[e.b], p)
+        const yb = lerp(PY[e.a], PY[e.b], p)
+        ctx.globalCompositeOperation = 'lighter'
+        ctx.strokeStyle = `rgba(${e.col}, ${((0.1 + 0.26 * heat + 0.3 * w) * al).toFixed(3)})`
+        ctx.lineWidth = cw * 3.6
         ctx.beginPath()
-        ctx.moveTo(sx[a], sy[a])
-        ctx.lineTo(sx[b], sy[b])
+        ctx.moveTo(xa, ya)
+        ctx.lineTo(xb, yb)
+        ctx.stroke()
+        ctx.globalCompositeOperation = 'source-over'
+        // over the block's light on a phone the way is whiter, to stand out from the brain
+        ctx.strokeStyle = `rgba(${phone ? e.colW : e.col}, ${((0.8 + 0.2 * Math.max(heat, w)) * al).toFixed(3)})`
+        ctx.lineWidth = cw
         ctx.stroke()
       }
-      // the surface: the outlines of the gyri — what makes the volume read as a brain
-      ctx.lineJoin = 'round'
-      // while the agent works, the brain steps back a little: its way reads first
-      let ft = 0
-      if (wk?.fixed) ft = 1
-      else if (wk?.run) {
-        const cc = now - wk.t0 - LEAD
-        ft = cc >= 0 && cc < wk.P.D0 ? 1 : 0
+      if (lit !== lastWay) {
+        lastWay = lit
+        root.dataset.way = String(lit)
       }
-      focus = fixed ? ft : focus + (ft - focus) * 0.04
-      const dim = 1 - 0.3 * focus
-      const gTop = light ? 0.78 : 0.62
-      gyriLines((r, d) => (0.03 + (gTop - 0.03) * d ** 2.6) * dim * (fixed ? 1 : clamp((T - rdel[r]) / 800, 0, 1)), gTop)
-      // the points: small, sharp, the near ones larger; a slow shimmer
-      for (let n = 0; n < N; n++) {
-        if (n === g.core) continue
-        const al = arrive(n, 450)
-        if (al <= 0) continue
-        const d = sd[n]
-        const tw = fixed ? 1 : 0.86 + 0.14 * Math.sin(now / (1300 + hash(n) * 900) + n * 2.1)
-        ctx.fillStyle = `rgba(${GREY}, ${((0.05 + 0.75 * d * d) * al * tw * (1 - 0.3 * focus)).toFixed(3)})`
+      // points on the way flash as the agent passes and stay brighter than the rest
+      for (const m of P.mids) {
+        const t = c - m.t
+        if (t < 0 || dc >= m.t) continue
+        const sh = t < 140 ? t / 140 : Math.exp(-(t - 140) / 420)
+        const w = Math.exp(-(((wc - m.t) / 380) ** 2))
+        const z = (0.62 + 0.55 * PD[m.p]) * K
+        const hr = (6 + 9 * sh + 6 * w) * z
+        ctx.globalCompositeOperation = 'lighter'
+        ctx.globalAlpha = Math.min(1, 0.22 + 0.55 * sh + 0.4 * w)
+        ctx.drawImage(sprite, PX[m.p] - hr, PY[m.p] - hr, 2 * hr, 2 * hr)
+        ctx.globalAlpha = 1
+        ctx.globalCompositeOperation = 'source-over'
+        ctx.fillStyle = `rgb(${m.col})`
         ctx.beginPath()
-        ctx.arc(sx[n], sy[n], g.size[n] * (0.4 + 1.15 * d * d) * lw, 0, 6.2832)
+        ctx.arc(PX[m.p], PY[m.p], (BR.r[m.p] * 1.2 + 2.4 * sh + 1.2 * w) * z, 0, 6.2832)
         ctx.fill()
       }
 
-      // the way
-      let c = -1
-      let wc = -1e9
-      let dc = -1e9
-      const Pw = wk?.P
-      if (wk && Pw) {
-        if (wk.fixed) c = Pw.W0 - 1
-        else {
-          c = now - wk.t0 - LEAD
-          if (c < 0) c = -1
-          wc = c > Pw.W0 ? Pw.arr[0] + (c - Pw.W0) * WAVE : -1e9
-          dc = c > Pw.D0 ? Pw.arr[0] + (c - Pw.D0) * FADE : -1e9
-          if (!wk.fin && c >= Pw.CL) {
-            wk.fin = true
-            if (ends.current.idle) rest.current = window.setTimeout(() => setLap((l) => l + 1), 650)
-            else ends.current.onDone()
-          }
-        }
-      }
-      let lit = 0
-      if (Pw && c >= 0) {
-        const pt = (a: number, b: number, f: number): [number, number] => [lerp(sx[a], sx[b], f), lerp(sy[a], sy[b], f)]
-        // connections on the way: drawn behind the agent, brighter and thicker as it passes, wiped by the fade
-        for (const e of Pw.segs) {
-          const Lg = Pw.legs[e.leg]
-          const p = clamp((legDone(Lg, c) - e.l0) / e.len, 0, 1)
-          const q = clamp((legDone(Lg, dc) - e.l0) / e.len, 0, 1)
-          if (p - q < 0.004) continue
-          lit++
-          const heat = c < e.t1 ? 1 : Math.exp(-(c - e.t1) / 700)
-          const w = Math.exp(-(((wc - e.tm) / 380) ** 2))
-          const d = (sd[e.a] + sd[e.b]) / 2
-          const cw = (1.5 + 1.8 * heat + 1.4 * w) * (0.7 + 0.4 * d) * lwW
-          const A = pt(e.a, e.b, q)
-          const B = pt(e.a, e.b, p)
-          ctx.strokeStyle = `rgba(${Lg.col}, ${((0.1 + 0.24 * heat + 0.3 * w) * (0.55 + 0.45 * d)).toFixed(3)})`
-          ctx.lineWidth = cw * 3.6
-          ctx.beginPath()
-          ctx.moveTo(A[0], A[1])
-          ctx.lineTo(B[0], B[1])
-          ctx.stroke()
-          ctx.strokeStyle = `rgba(${Lg.col}, ${((0.78 + 0.22 * Math.max(heat, w)) * (0.62 + 0.38 * d)).toFixed(3)})`
-          ctx.lineWidth = cw
-          ctx.beginPath()
-          ctx.moveTo(A[0], A[1])
-          ctx.lineTo(B[0], B[1])
-          ctx.stroke()
-        }
-        // points on the way flash as the agent passes and stay brighter than the rest
-        for (const m of Pw.mids) {
-          const k = c - m.t
-          if (k < 0 || dc >= m.t) continue
-          const s = k < 140 ? k / 140 : Math.exp(-(k - 140) / 420)
-          const w = Math.exp(-(((wc - m.t) / 380) ** 2))
-          const col = Pw.legs[m.leg].col
-          const d = sd[m.p]
-          const hr = (5 + 8 * s + 5 * w) * (0.7 + 0.4 * d) * lw
-          const gr = ctx.createRadialGradient(sx[m.p], sy[m.p], 0, sx[m.p], sy[m.p], hr)
-          gr.addColorStop(0, `rgba(255, 255, 255, ${(0.18 + 0.4 * s + 0.3 * w).toFixed(3)})`)
-          gr.addColorStop(0.4, `rgba(${col}, ${(0.12 + 0.3 * s + 0.25 * w).toFixed(3)})`)
-          gr.addColorStop(1, `rgba(${col}, 0)`)
-          ctx.fillStyle = gr
-          ctx.beginPath()
-          ctx.arc(sx[m.p], sy[m.p], hr, 0, 6.2832)
-          ctx.fill()
-          ctx.fillStyle = `rgba(${col}, 0.95)`
-          ctx.beginPath()
-          ctx.arc(sx[m.p], sy[m.p], (g.size[m.p] * 1.3 + 1.8 * s + 0.9 * w) * (0.7 + 0.45 * d) * lw, 0, 6.2832)
-          ctx.fill()
-        }
-      }
-      if (lit !== wayCount) {
-        wayCount = lit
-        box.dataset.way = String(lit)
-      }
-
-      // the tools: none at rest. A tool appears only when the agent reaches it on this way (a ripple, the
-      // icon, the name for a moment) and is gone again as the way fades out.
-      const R = R0()
-      const named: { i: number; x: number; y: number; r: number }[] = []
-      // the tools on screen now (their discs), and where they are — for the names
-      const discs: [number, number, number, number, number][] = []
-      NODES.forEach((_, i) => {
+      // the tools: none at rest. A tool appears only when the agent reaches it on this way (a ripple, the disc,
+      // the icon, the name for a moment) and is gone again as the way fades out. Far ones smaller, near ones larger.
+      const R0 = phone ? 11 : clamp(k * 12, 12, 17)
+      const order = NODES.map((_, i) => i).sort((a, b) => PD[NV[a]] - PD[NV[b]])
+      order.forEach((i, rank) => {
         const el = nodeEls.current[i]
+        const v = NV[i]
+        const isCore = i === 0
+        const t = c - P.arr[i]
+        const on = t >= 0
+        const z = on && dc > -1e8 ? clamp((dc - P.arr[i]) / (420 * FADE), 0, 1) ** 2 : 0
+        vis[i] = 0
+        want[i] = 0
         if (!el) return
-        const at = Pw ? Pw.at[i] : nodePoints(g)[i]
-        const x = sx[at]
-        const y = sy[at]
-        const col = i === 0 ? VIOLET : GREY
-        const k = Pw ? c - Pw.arr[i] : -1
-        const on = Pw && c >= 0 && k >= 0
-        const z = on && dc > -1e8 ? clamp((dc - Pw!.arr[i]) / (420 * FADE), 0, 1) ** 2 : 0
         if (!on || z >= 1) {
-          if (el.style.opacity !== '0') el.style.opacity = '0'
-          el.classList.remove('is-on', 'is-named')
+          put(i, el, 'opacity', '0')
+          el.classList.remove('is-on')
           return
         }
-        const w = Math.exp(-(((wc - Pw!.arr[i]) / 420) ** 2))
-        const dep = 0.86 + 0.2 * sd[at]
-        const s = (fixed ? 1 : backOut(clamp(k / 560, 0, 1))) * (1 + 0.16 * w) * (1 - z)
-        // ripple, halo, disc
-        const rp = fixed ? 1 : clamp(k / 950, 0, 1)
+        const deep = (0.74 + 0.42 * PD[v]) * PF[v]
+        const R = R0 * deep * (isCore ? 1.08 : 1)
+        const w = Math.exp(-(((wc - P.arr[i]) / 420) ** 2))
+        const sc = backOut(clamp(t / 560, 0, 1)) * (1 + 0.18 * w) * (1 - z)
+        const col = hue(BR.x[v])
+        const lc = hue(BR.x[v], true)
+        const x = PX[v]
+        const y = PY[v]
+        const dim = 0.72 + 0.28 * PD[v]
+        // the ripple, the halo, the disc
+        const rp = clamp(t / 950, 0, 1)
         if (rp < 1) {
-          ctx.strokeStyle = `rgba(${col}, ${(0.75 * (1 - rp)).toFixed(3)})`
-          ctx.lineWidth = 1.2
+          ctx.strokeStyle = `rgba(${col}, ${(0.9 * (1 - rp) * dim).toFixed(3)})`
+          ctx.lineWidth = 1.4
           ctx.beginPath()
-          ctx.arc(x, y, (R + 24 * out3(rp)) * dep, 0, 6.2832)
+          ctx.arc(x, y, R + 26 * deep * out3(rp), 0, 6.2832)
           ctx.stroke()
         }
-        const ha = (0.13 + 0.04 * Math.sin(now / 650 + i) + 0.26 * w) * (1 - z)
-        const hr = ((R + 7) * Math.min(1, s) + 4 * w) * dep
-        if (hr > 0.5) {
-          const gr = ctx.createRadialGradient(x, y, R * 0.6 * dep, x, y, hr + 6)
-          gr.addColorStop(0, `rgba(${col}, ${ha.toFixed(3)})`)
-          gr.addColorStop(1, `rgba(${col}, 0)`)
-          ctx.fillStyle = gr
+        ctx.fillStyle = `rgba(${col}, ${((0.16 + 0.05 * Math.sin(now / 650 + i) + 0.3 * w) * (1 - z) * dim).toFixed(3)})`
+        ctx.beginPath()
+        ctx.arc(x, y, Math.max(0, (R + 6 * deep) * Math.min(1, sc) + 4 * w), 0, 6.2832)
+        ctx.fill()
+        const rr = Math.max(0, R * sc)
+        if (rr > 0.5) {
+          ctx.globalAlpha = 1 - z * 0.6
+          ctx.fillStyle = '#130d1f'
           ctx.beginPath()
-          ctx.arc(x, y, hr + 6, 0, 6.2832)
+          ctx.arc(x, y, rr, 0, 6.2832)
           ctx.fill()
-        }
-        const dr = R * s * dep
-        discs.push([x - M, y - M, Math.max(dr, R * dep * 0.6), i, R * dep])
-        if (dr > 0.5) {
-          ctx.fillStyle = '#100d18'
-          ctx.strokeStyle = `rgba(${i === 0 ? VIOLET : GREY}, ${(0.95 - 0.5 * z).toFixed(3)})`
-          ctx.lineWidth = 1.5
-          ctx.beginPath()
-          ctx.arc(x, y, dr, 0, 6.2832)
-          ctx.fill()
+          ctx.strokeStyle = `rgba(${lc}, ${dim.toFixed(3)})`
+          ctx.lineWidth = 1.6
           ctx.stroke()
+          ctx.globalAlpha = 1
         }
-        // the icon and the name live in the page (sharp text), placed over the disc
-        const si = fixed ? 1 : backOut(clamp((k - 150) / 440, 0, 1))
-        const io = fixed ? 1 : clamp((k - 150) / 220, 0, 1) * (1 - z)
-        el.style.opacity = '1'
-        el.style.transform = `translate3d(${(x - M).toFixed(1)}px, ${(y - M).toFixed(1)}px, 0)`
-        el.style.setProperty('--is', Math.max(0.001, si * dep * (1 + 0.12 * w) * (1 - z)).toFixed(3))
-        el.style.setProperty('--io', io.toFixed(2))
-        el.style.setProperty('--r', `${(R * dep).toFixed(1)}px`)
-        el.classList.toggle('is-on', s > 0.5)
-        const isNamed = !fixed && k > 80 && k < (i === 0 ? 1800 : 2000)
-        if (isNamed) named.push({ i, x: x - M, y: y - M, r: R * dep })
-        else el.classList.remove('is-named')
+        // the icon and the name: elements over the canvas, at the tool's depth
+        const si = backOut(clamp((t - 150) / 440, 0, 1)) * (1 + 0.12 * w) * (1 - z)
+        put(i, el, 'opacity', '1')
+        put(i, el, 'transform', `translate3d(${(x - M).toFixed(1)}px, ${(y - M).toFixed(1)}px, 0)`)
+        put(i, el, 'zIndex', String(rank + 1))
+        put(i, el, '--r', `${R.toFixed(1)}px`)
+        put(i, el, '--is', Math.max(0.001, (si * R * 1.04) / 14).toFixed(3))
+        put(i, el, '--io', (clamp((t - 150) / 220, 0, 1) * (1 - z) * (0.6 + 0.4 * dim)).toFixed(3))
+        // the name keeps inside the block at its edges
+        const half = (labW[i] || 0) / 2
+        put(i, el, '--lx', `${(clamp(x - M, half + 2, W - half - 2) - (x - M)).toFixed(1)}px`)
+        el.classList.toggle('is-on', sc > 0.5)
+        nx[i] = x - M
+        ny[i] = y - M
+        nr[i] = R
+        vis[i] = 1
+        want[i] = !fixed && t > 80 && t < (isCore ? 1800 : 2000) ? 1 : 0
       })
-      NODES.forEach((_, i) => {
-        if (labOn[i] && !named.some((nm) => nm.i === i)) {
-          labOn[i] = false
-          labOff[i] = now
-        }
-      })
-      // names: under their tool, or above it if there they would cover another name or tool (the side is
-      // chosen once, when the name shows, and kept); at the edges they align inwards
-      const lh = phone ? 15 : 14
-      const boxOf = (i: number, x: number, y: number, r: number, up: boolean): [number, number, number, number, number] => {
-        const half = (labW[i] || 80) / 2
-        const shift = x - half < -M * 0.6 ? -M * 0.6 - (x - half) : x + half > W + M * 0.6 ? W + M * 0.6 - (x + half) : 0
-        const top = up ? y - r - 7 - lh : y + r + 7
-        return [x + shift - half - 4, top - 2, x + shift + half + 4, top + lh + 2, shift]
-      }
-      const boxes: [number, number, number, number][] = []
-      // names that are going still take their room for a moment
-      discs.forEach(([x, y, , i, r]) => {
-        if (!labOn[i] && now - labOff[i] < 900) {
-          const q = boxOf(i, x, y, r, labUp[i])
-          boxes.push([q[0], q[1], q[2], q[3]])
-        }
-      })
-      const cover = (q: number[], i: number) => {
-        let a = 0
-        for (const [l, t, r, b] of boxes) a += Math.max(0, Math.min(q[2], r) - Math.max(q[0], l)) * Math.max(0, Math.min(q[3], b) - Math.max(q[1], t))
-        for (const [x, y, r, j] of discs) {
-          if (j === i) continue
-          a += Math.max(0, Math.min(q[2], x + r) - Math.max(q[0], x - r)) * Math.max(0, Math.min(q[3], y + r) - Math.max(q[1], y - r))
-        }
-        return a
-      }
-      named
-        .sort((a, b) => (Pw ? Pw.arr[a.i] - Pw.arr[b.i] : 0))
-        .forEach((nm) => {
-          const el = nodeEls.current[nm.i]!
-          if (!labOn[nm.i]) {
-            const dn = cover(boxOf(nm.i, nm.x, nm.y, nm.r, false), nm.i)
-            labUp[nm.i] = dn > 0 && cover(boxOf(nm.i, nm.x, nm.y, nm.r, true), nm.i) < dn
-            labOn[nm.i] = true
+      for (let i = 0; i < NN; i++) {
+        const el = nodeEls.current[i]
+        if (!el) continue
+        if (want[i] && !named[i]) {
+          // away from the middle of the brain; if another tool or name is there — the other side, or beside it
+          const out = BR.y[NV[i]] < CY - 10 ? 1 : 0
+          let best = out
+          let bc = cost(i, out)
+          for (const at of [1 - out, 2, 3]) {
+            const c = cost(i, at) + (at >= 2 ? 30 : 0)
+            if (c + 1 < bc) {
+              bc = c
+              best = at
+            }
           }
-          const q = boxOf(nm.i, nm.x, nm.y, nm.r, labUp[nm.i])
-          boxes.push([q[0], q[1], q[2], q[3]])
-          el.style.setProperty('--lx', `${q[4].toFixed(1)}px`)
-          el.classList.toggle('is-up', labUp[nm.i])
-          el.classList.add('is-named')
-        })
+          if (best !== side[i]) {
+            if (SIDES[side[i]]) el.classList.remove(SIDES[side[i]])
+            if (SIDES[best]) el.classList.add(SIDES[best])
+            side[i] = best
+          }
+        }
+        named[i] = want[i]
+        el.classList.toggle('is-named', !!want[i])
+      }
 
       // the agent: one bright point on each way, and the spark of the wave
-      if (Pw && c >= 0) {
-        for (const Lg of Pw.legs) {
-          let tt = -1
-          let sc = 1
-          if (c >= Lg.st && c <= Lg.st + Lg.du) tt = c
-          else if (wc >= Lg.st && wc <= Lg.st + Lg.du) {
-            tt = wc
-            sc = 0.75
-          }
-          if (tt < 0) continue
-          const u = (tt - Lg.st) / Lg.du
-          let l = legDone(Lg, tt)
-          let hx = sx[Lg.pts[0]]
-          let hy = sy[Lg.pts[0]]
-          for (let k = 1; k < Lg.pts.length; k++) {
-            const a = Lg.pts[k - 1]
-            const b = Lg.pts[k]
-            const sl = dist3(g, a, b)
-            if (l <= sl || k === Lg.pts.length - 1) {
-              const f = clamp(l / sl, 0, 1)
-              hx = lerp(sx[a], sx[b], f)
-              hy = lerp(sy[a], sy[b], f)
-              break
-            }
-            l -= sl
-          }
-          const s = Math.min(1, Math.min(u, 1 - u) * 8)
-          const r = 11 * (0.6 + 0.4 * s) * sc * lw
-          const gr = ctx.createRadialGradient(hx, hy, 0, hx, hy, r)
-          gr.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * s).toFixed(3)})`)
-          gr.addColorStop(0.35, `rgba(${VIOLET}, ${(0.55 * s).toFixed(3)})`)
-          gr.addColorStop(1, `rgba(${VIOLET_DEEP}, 0)`)
-          ctx.fillStyle = gr
-          ctx.beginPath()
-          ctx.arc(hx, hy, r, 0, 6.2832)
-          ctx.fill()
-          ctx.fillStyle = `rgba(255, 255, 255, ${s.toFixed(3)})`
-          ctx.beginPath()
-          ctx.arc(hx, hy, 3 * sc * lw, 0, 6.2832)
-          ctx.fill()
-        }
+      for (const [lx, ly, lz, fade, wave] of lights) {
+        // project the agent's place the way the points are projected
+        const cyw = Math.cos(yaw)
+        const syw = Math.sin(yaw)
+        const x = lx - CX
+        const y = ly - CY
+        const x1 = x * cyw + lz * syw
+        const z1 = -x * syw + lz * cyw
+        const y2 = y * Math.cos(pitch) + z1 * Math.sin(pitch)
+        const z2 = -y * Math.sin(pitch) + z1 * Math.cos(pitch)
+        const f = CAM / (CAM - z2)
+        const hx = ox + x1 * f * k
+        const hy = oy + y2 * f * k
+        const dd = clamp((z2 / BR.zMax + 1) / 2, 0, 1)
+        const sz = (0.6 + 0.4 * fade) * (wave ? 0.75 : 1) * K * (0.7 + 0.45 * dd)
+        ctx.globalCompositeOperation = 'lighter'
+        ctx.globalAlpha = fade
+        ctx.drawImage(sprite, hx - 13 * sz, hy - 13 * sz, 26 * sz, 26 * sz)
+        ctx.globalAlpha = 1
+        ctx.globalCompositeOperation = 'source-over'
+        ctx.fillStyle = `rgba(255, 255, 255, ${fade.toFixed(3)})`
+        ctx.beginPath()
+        ctx.arc(hx, hy, 3.2 * sz, 0, 6.2832)
+        ctx.fill()
       }
     }
 
-    const loop = (now: number) => {
-      draw(now)
-      raf = requestAnimationFrame(loop)
-    }
-    const stop = () => {
-      cancelAnimationFrame(raf)
+    // the loop runs while the block is on screen; a still brain is drawn once (and again on a resize)
+    let raf = 0
+    let seen = true
+    const looping = () => seen && s.shown && s.mode !== 'still'
+    const frame = (now: number) => {
       raf = 0
+      draw(now)
+      if (looping()) raf = requestAnimationFrame(frame)
     }
-    redraw.current = () => {
-      if (!raf && shown) draw(performance.now())
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(frame)
     }
-
-    size()
+    s.kick = kick
     const ro = new ResizeObserver(() => {
       size()
-      redraw.current()
+      kick()
     })
-    ro.observe(box)
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return
-      const r = box.getBoundingClientRect()
-      lean.tx = clamp((e.clientX - (r.left + r.width / 2)) / (window.innerWidth * 0.5), -1, 1)
-      lean.ty = clamp((e.clientY - (r.top + r.height / 2)) / (window.innerHeight * 0.5), -1, 1)
-    }
-
-    if (!shown) {
-      ctx.setTransform(1, 0, 0, 1, 0, 0)
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      nodeEls.current.forEach((el) => el && (el.style.opacity = '0'))
-    } else if (still) {
-      born = 0
-      walk.current = { P, t0: 0, run: false, fixed: true, fin: true }
-      draw(performance.now())
-    } else {
-      born = performance.now()
-      if (active) {
-        window.addEventListener('pointermove', onMove, { passive: true })
-        raf = requestAnimationFrame(loop)
-      } else draw(born)
-    }
+    ro.observe(root)
+    const io = new IntersectionObserver(([en]) => {
+      seen = en.isIntersecting
+      kick()
+    })
+    io.observe(root)
+    size()
+    kick()
+    // the names are measured in their font: again once the fonts are in
+    let alive = true
+    document.fonts?.ready.then(() => {
+      if (!alive) return
+      size()
+      kick()
+    })
     return () => {
-      stop()
+      alive = false
+      cancelAnimationFrame(raf)
+      s.kick = () => {}
       ro.disconnect()
+      io.disconnect()
       window.removeEventListener('pointermove', onMove)
-      redraw.current = () => {}
     }
-    // the way itself is read from `walk` each frame; P is only the still picture's way
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, shown, still, ready])
+  }, [])
 
   return (
     <div
-      ref={wrap}
+      ref={box}
       className="cb"
       role="img"
       aria-label={L(
@@ -920,6 +914,7 @@ export function Brain({
                 nodeEls.current[i] = el
               }}
               className={`cb-n${i === 0 ? ' cb-n--core' : ''}`}
+              style={{ '--ic': `rgb(${hue(BR.x[NV[i]], true)})` } as CSSProperties}
             >
               <span className="cb-i">
                 <Icon strokeWidth={1.9} aria-hidden="true" />

@@ -35,7 +35,7 @@
     {
       "name": "Platform: while the visitor writes a task the brain keeps moving, and its way goes through the tool the task names (Slack)",
       "ok": true,
-      "detail": "{\"way\":20,\"on\":[\"AI Superagent\",\"Slack\",\"Docs\"]}"
+      "detail": "{\"way\":10,\"on\":[\"AI Superagent\",\"Slack\",\"Docs\"]}"
     },
     {
       "name": "Pricing: Own key $19; Pro 1 / 3 / 10 → $20 / $55 / $165; Team 30 / 100 → $450 / $1,330; no decimals",
@@ -65,7 +65,7 @@
     {
       "name": "Cases: describing a problem on the landing opens the search with it",
       "ok": true,
-      "detail": "http://127.0.0.1:4173/cases/?q=leads+go+cold"
+      "detail": "http://127.0.0.1:4173/cases/?q=leads%20go%20cold"
     },
     {
       "name": "Landing: no errors in the console",

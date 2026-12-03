@@ -1,6 +1,6 @@
 # Browser report
 
-26 / 26 checks passed — 2026-11-30, production build, headless Chromium.
+26 / 26 checks passed — 2026-12-03, production build, headless Chromium.
 
 - ✅ Menu: Platform · AI Employees · Cases · Pricing · Contacts, then EN | RU, Open source and Open AI OS; no FAQ, no Management
 - ✅ The landing names its Russian twin (hreflang en, ru, x-default)

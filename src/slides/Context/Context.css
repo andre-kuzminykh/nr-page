@@ -37,7 +37,7 @@
   margin-inline: auto;
 }
 
-/* ---------- the brain: a canvas (the volume and the way), the tools' icons and names over it ---------- */
+/* ---------- the brain: a canvas (the volume, the way, the tools' discs), the tools' icons and names over it ---------- */
 .cb {
   position: relative;
   width: 100%;
@@ -67,15 +67,16 @@
   will-change: transform;
 }
 
+/* the icon sits on its disc (drawn on the canvas), at the tool's depth: near ones larger */
 .cb-i {
   position: absolute;
   left: 0;
   top: 0;
   display: grid;
   place-items: center;
-  width: calc(var(--r, 14px) * 1.02);
-  height: calc(var(--r, 14px) * 1.02);
-  color: #dfe3ec;
+  width: 14px;
+  height: 14px;
+  color: var(--ic, #dfe3ec);
   opacity: var(--io, 0);
   transform: translate(-50%, -50%) scale(var(--is, 0));
 }
@@ -84,10 +85,6 @@
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.cb-n--core .cb-i {
-  color: var(--lavender);
 }
 
 /* the name of a tool shows when the agent arrives and slowly goes dark; the icon stays */
@@ -120,12 +117,32 @@
   transform: translate(-50%, 4px);
 }
 
+.cb-n.is-right .cb-lab,
+.cb-n.is-left .cb-lab {
+  top: -7px;
+  transform: translate(0, 0);
+}
+
+.cb-n.is-right .cb-lab {
+  left: calc(var(--r, 14px) + 8px);
+}
+
+.cb-n.is-left .cb-lab {
+  left: auto;
+  right: calc(var(--r, 14px) + 8px);
+}
+
 .cb-n.is-named .cb-lab {
   opacity: 1;
   transform: translate(-50%, 0);
   transition:
     opacity 0.4s ease,
     transform 0.5s var(--ease-out);
+}
+
+.cb-n.is-named.is-right .cb-lab,
+.cb-n.is-named.is-left .cb-lab {
+  transform: none;
 }
 
 .cb-n--core .cb-lab {
@@ -155,5 +172,9 @@
   .cb-lab {
     font-size: 11.5px;
     line-height: 15px;
+  }
+  .cb-n.is-right .cb-lab,
+  .cb-n.is-left .cb-lab {
+    top: -7.5px;
   }
 }
