@@ -7,7 +7,26 @@
 }
 
 .faq__title {
-  font-size: clamp(30px, min(4.2vw, 6.6vh), 66px);
+  font-size: clamp(34px, min(4.4vw, 7.4vh), 72px);
+}
+
+.faq__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, 3vh, 30px);
+}
+
+.faq__help {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.faq__help p {
+  font-size: clamp(15px, 1.2vw, 17px);
+  color: var(--muted);
 }
 
 .faq__list {
@@ -141,7 +160,21 @@
     gap: 16px;
   }
   .faq__title {
-    font-size: clamp(27px, 7vw, 44px);
+    font-size: clamp(30px, 8vw, 44px);
+  }
+  /* on a phone the way to the team comes after the questions */
+  .faq__side {
+    display: contents;
+  }
+  .faq__help {
+    order: 3;
+    flex-flow: row wrap;
+    align-items: center;
+    column-gap: 12px;
+    margin-top: 4px;
+  }
+  .faq__help p {
+    font-size: 14.5px;
   }
   .faq__q {
     gap: 12px;

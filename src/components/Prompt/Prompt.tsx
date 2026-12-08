@@ -109,7 +109,10 @@ export function Prompt({
       />
       {demo && (
         <span className="prompt__q" aria-hidden="true">
-          <Type text={text} play={live} speed={30} delay={delay} onDone={onSent} />
+          {/* like a real input, a long line keeps its newest words in view: the start gives way */}
+          <span className="prompt__line">
+            <Type text={text} play={live} speed={30} delay={delay} onDone={onSent} />
+          </span>
         </span>
       )}
       {inviting && (

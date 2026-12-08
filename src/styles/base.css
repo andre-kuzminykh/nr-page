@@ -191,6 +191,21 @@ svg {
   zoom: var(--fit);
 }
 
+/* Too tall even at the smallest size (a phone held sideways): the block scrolls inside, starting from
+   its top, and the deck turns it once its end is reached (see useFitToHeight). */
+.slide__frame[data-overflow] {
+  justify-content: flex-start !important;
+  align-content: start !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.slide__frame[data-overflow]::-webkit-scrollbar {
+  display: none;
+}
+
 /* ---------- a quiet link: no background, a line draws under it and the arrow moves on hover ---------- */
 .more {
   display: inline-flex;

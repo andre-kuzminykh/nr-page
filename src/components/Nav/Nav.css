@@ -277,11 +277,19 @@
   gap: 18px;
   padding: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 12px) var(--gutter)
     calc(28px + env(safe-area-inset-bottom, 0px));
-  background: rgb(11 10 15 / 0.94);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  /* opaque: nothing of the block underneath shows through, only a low glow of the brand light */
+  background:
+    radial-gradient(120% 60% at 100% 100%, rgb(160 113 255 / 0.16), transparent 60%),
+    radial-gradient(90% 50% at 0% 100%, rgb(255 138 51 / 0.1), transparent 60%),
+    rgb(11 10 15);
   overflow-y: auto;
   animation: nav-sheet 420ms var(--ease-out);
+}
+
+/* while the sheet is open the top bar is the logo and the close button: the sheet holds the rest */
+.nav--sheet .nav__oss,
+.nav--sheet .nav__cta {
+  visibility: hidden;
 }
 
 @keyframes nav-sheet {
@@ -348,8 +356,41 @@
   border-color: color-mix(in oklab, var(--fam) 60%, transparent);
 }
 
-.nav__sheet-cta {
+.nav__sheet-end {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   margin-top: auto;
+  animation: k-in 520ms var(--ease-out) 360ms backwards;
+}
+
+.nav__sheet-cta {
+  height: 54px;
+  font-size: 16px;
+}
+
+.nav__sheet-links {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.nav__sheet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: rgb(var(--fg-rgb) / 0.72);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.nav__sheet-link:hover,
+.nav__sheet-link:focus-visible {
+  color: var(--fg);
 }
 
 @media (max-width: 1180px) {

@@ -137,6 +137,8 @@
 
 .fin__legal {
   justify-self: end;
+  /* clear of the “Write to us” button in the corner (18px from the edge, 46px wide), whatever the margin */
+  margin-right: max(0px, calc(84px - var(--gutter)));
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -161,6 +163,9 @@
   .fin__brand,
   .fin__legal {
     justify-self: center;
+  }
+  .fin__legal {
+    margin-right: 0;
   }
   .fin__legal {
     justify-content: center;

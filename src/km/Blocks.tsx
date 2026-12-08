@@ -99,7 +99,7 @@ export function KmEnd(_: SlideProps) {
           with AI Knowledge Management
         </p>
         <div className="fin__bar rv" style={d(480)}>
-          <Prompt label="Ask Knowledge Management" placeholder="Why is a goal at risk? How much do we owe?" href={kmHref} live={false} goEmpty />
+          <Prompt label="Ask Knowledge Management" placeholder="Why is a goal at risk?" href={kmHref} live={false} goEmpty />
         </div>
       </div>
 

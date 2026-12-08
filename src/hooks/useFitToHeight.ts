@@ -1,13 +1,18 @@
 import { useLayoutEffect, type RefObject } from 'react'
 
-const MIN_FIT = 0.55
+/** Below this the words get too small to read: the block stops shrinking and scrolls instead. */
+const MIN_FIT = 0.78
 
 /**
- * Keeps a block's content inside the window: blocks never scroll inside. When the content of the
- * section's `.slide__frame` is taller than the frame, the frame is drawn smaller (`--fit`, used as
- * CSS zoom) until it fits. While the block is on screen it only ever shrinks (an FAQ answer that
- * opens makes it smaller once, closing it does not make it jump back); it is measured afresh when
- * the window changes size and whenever the block is reached.
+ * Keeps a block's content inside the window. When the content of the section's `.slide__frame` is
+ * taller than the frame, the frame is drawn smaller (`--fit`, used as CSS zoom) until it fits. While
+ * the block is on screen it only ever shrinks (an FAQ answer that opens makes it smaller once,
+ * closing it does not make it jump back); it is measured afresh when the window changes size and
+ * whenever the block is reached.
+ *
+ * It never shrinks below MIN_FIT: in a window too short even for that (a phone held sideways, a very
+ * low browser window) the block keeps a readable size and scrolls inside (`data-overflow`). The deck
+ * lets a swipe or a wheel scroll it first and turns the block once its end is reached.
  */
 export function useFitToHeight(section: RefObject<HTMLElement | null>, active: boolean) {
   useLayoutEffect(() => {
@@ -22,9 +27,12 @@ export function useFitToHeight(section: RefObject<HTMLElement | null>, active: b
     const measure = () => {
       let top = Infinity
       let bottom = -Infinity
-      for (const c of frame.children) {
-        const k = c as HTMLElement
-        if (!k.offsetHeight || getComputedStyle(k).position === 'absolute' || getComputedStyle(k).position === 'fixed') continue
+      // a wrapper drawn as `display: contents` has no box: its children are the frame's pieces
+      const pieces = (parent: Element): HTMLElement[] =>
+        [...parent.children].flatMap((c) => (getComputedStyle(c).display === 'contents' ? pieces(c) : [c as HTMLElement]))
+      for (const k of pieces(frame)) {
+        const pos = getComputedStyle(k).position
+        if (!k.offsetHeight || pos === 'absolute' || pos === 'fixed') continue
         top = Math.min(top, k.offsetTop)
         bottom = Math.max(bottom, k.offsetTop + k.offsetHeight)
       }
@@ -51,6 +59,16 @@ export function useFitToHeight(section: RefObject<HTMLElement | null>, active: b
         z = next
         apply(z)
       }
+      // still too tall at the smallest size: the block scrolls inside, from its top
+      const m = measure()
+      const over = !!m && z <= MIN_FIT + 0.001 && m.need > m.have + 1
+      if (over) {
+        if (frame.dataset.overflow !== 'true') frame.scrollTop = 0
+        frame.dataset.overflow = 'true'
+      } else {
+        delete frame.dataset.overflow
+      }
+      if (fresh) frame.scrollTop = 0
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
         busy = false
