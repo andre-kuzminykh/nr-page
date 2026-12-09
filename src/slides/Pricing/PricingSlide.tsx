@@ -1,9 +1,10 @@
 import { Check, MessageCircle, Sparkles, X } from 'lucide-react'
-import { useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import type { SlideProps } from '../../components/SlideController/DeckContext'
 import { SALES_URL, trialHref } from '../../config/links'
 import { PLANS, TIERS, WORKFORCE_HOUR, includesAt, tiersOf, type Plan, type Tier } from '../../data/pricing'
 import { openContact } from '../../lib/events'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 import './Pricing.css'
 
 const d = (ms: number) => ({ '--d': ms }) as CSSProperties
@@ -130,8 +131,37 @@ function PlanCard({ p, k }: { p: Plan; k: number }) {
   )
 }
 
-/** Own model; Solo and Team, each at the model level chosen inside the card; and Scale, priced with you. */
+/**
+ * Own model; Solo and Team, each at the model level chosen inside the card; and Scale, priced with you.
+ * Wide screens show the four side by side. On phones the cards keep their full size and lie in a row
+ * that is swiped sideways (the next card peeks in); the marks under it show where you are and lead to
+ * any plan.
+ */
 export function PricingSlide(_: SlideProps) {
+  const row = useRef<HTMLDivElement>(null)
+  const [at, setAt] = useState(0)
+  const reduced = useReducedMotion()
+
+  const cards = () => [...(row.current?.querySelectorAll<HTMLElement>(':scope > .pr-plan') ?? [])]
+  const onScroll = () => {
+    const el = row.current
+    if (!el) return
+    const mid = el.scrollLeft + el.clientWidth / 2
+    let best = 0
+    cards().forEach((c, k) => {
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid)
+      const b = cards()[best]
+      if (d < Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid)) best = k
+    })
+    if (best !== at) setAt(best)
+  }
+  const show = (k: number) => {
+    const el = row.current
+    const c = cards()[k]
+    if (!el || !c) return
+    el.scrollTo({ left: c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' })
+  }
+
   return (
     <div className="slide__frame pr">
       <h2 className="h2 pr__title">
@@ -140,9 +170,24 @@ export function PricingSlide(_: SlideProps) {
         </span>
       </h2>
 
-      <div className="pr__plans">
+      <div className="pr__plans" ref={row} onScroll={onScroll}>
         {PLANS.map((p, k) => (
           <PlanCard key={p.id} p={p} k={k} />
+        ))}
+      </div>
+
+      <div className="pr__dots rv" style={d(560)} role="group" aria-label="Plans">
+        {PLANS.map((p, k) => (
+          <button
+            key={p.id}
+            type="button"
+            className={`pr__dot ${k === at ? 'is-on' : ''}`}
+            aria-label={p.name}
+            aria-current={k === at ? 'true' : undefined}
+            onClick={() => show(k)}
+          >
+            <i aria-hidden="true" />
+          </button>
         ))}
       </div>
     </div>

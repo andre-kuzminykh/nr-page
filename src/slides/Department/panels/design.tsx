@@ -46,7 +46,7 @@ export const design: DepartmentStage = {
                 <span className="k-tag is-warn">High</span>
                 <span className="k-grow k-muted">Export is hard to find</span>
               </div>
-              <p className="k-mono k-muted ds-fix">Move to the report header</p>
+              <p className="k-muted ds-fix">Fix: move Export to the report header</p>
             </Hot>
           </div>
         </div>

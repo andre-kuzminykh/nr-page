@@ -5,9 +5,9 @@ Full-screen blocks, one gesture per block, over one continuous WebGL light field
 100 ready AI employees are shown as elements of a periodic table; Neuronium is element 0 (**Nr**).
 
 The site opens step by step. **Open now:** the hero, Platform (the AI Superagent in your business context),
-Management with its first AI employee (**1 · Km**, Knowledge Management), Cases, Pricing, FAQ and the final
-block, which “Contacts” in the menu leads to. The FAQ answers for what is ready today. The other 11 blocks are built and stay hidden
-until they are opened — see [Staged release](#staged-release).
+the periodic table of all 100 AI employees, the ten departments with every one of their elements, Cases, Pricing, FAQ
+and the final block, which “Contacts” in the menu leads to. Only Use cases (building your own AI employee) is built and
+stays hidden until it is opened — see [Staged release](#staged-release).
 
 **One input bar, on every block that does something.** The hero, the AI Superagent, Knowledge Management and the
 last block share the same bar (`src/components/Prompt`). On a block it first shows what it does — example tasks,
@@ -145,40 +145,33 @@ What is open is set in one file, [`src/data/release.ts`](src/data/release.ts):
 
 | Setting | Opens | Now |
 |---|---|---|
-| `OPEN_EMPLOYEES` | AI employees by number (1–100). A department block opens as soon as one of its AI employees is open and shows only its open elements. | `[1]` — Management with 1 · Km |
-| `OPEN_BLOCKS.employees` | The periodic table of 100 AI employees | `false` |
+| `OPEN_EMPLOYEES` | AI employees by number (1–100). A department block opens as soon as one of its AI employees is open and shows only its open elements. | all 100 — the ten departments |
+| `OPEN_BLOCKS.employees` | The periodic table of 100 AI employees | `true` |
 | `OPEN_BLOCKS.custom` | Use cases | `false` |
+| `OPEN_BLOCKS.cases` | Cases | `true` |
 | `OPEN_BLOCKS.pricing` | Pricing | `true` |
 | `OPEN_BLOCKS.faq` | FAQ | `true` |
 
-Until all 100 AI employees are open, the **FAQ** gives the answers for today, for example “Ready today:
-Knowledge Management. More arrive one by one.” It leaves out questions about closed blocks,
-such as creating your own AI employees, and follows `release.ts` on its own; the full answers
-(`src/data/faq.ts`) come back once all 100 are open.
+With all 100 AI employees open, the **FAQ** gives its full answers (`src/data/faq.ts`). It still leaves out
+questions about closed blocks — now only creating your own AI employees, which belongs to Use cases — and follows
+`release.ts` on its own. While fewer than 100 are open, it gives the answers for today instead, for example “Ready
+today: Knowledge Management. More arrive one by one.”
 
-A department with only one open AI employee is led by it. Now that is Management with 1 · Km:
-- On the left: the title “AI Knowledge Management”, then “Get answers with the full business context—powered by your
-  Corporate World Model.”, then “About Knowledge Management →” (its page on this site), then its element. The line
-  under the element fills up until the next answer.
-- On the right, no window — just a search bar at the bottom. A question is typed into it and sent, and above it the
-  answer comes in word by word with the three things it was found in, each just an icon and a name
-  (`src/slides/Department/panels/knowledge.tsx`). The questions are the ones the Knowledge Management page answers:
-  pilot pricing (from Drive, Meet and Docs), why a goal is at risk, and what is owed to an executor; then “Try it
-  yourself”.
-- Once a second AI employee of the department opens, the department's headline, its elements and its turning
-  interface come back.
+A department with only one open AI employee is led by it (as Management was with 1 · Km): its title, one line,
+a link to the AI employee's page and its element on the left, and on the right the AI employee at work. Once a second
+AI employee of the department opens, the department's headline, its elements and its turning interface come back —
+which is how all ten departments are shown now.
 
 The hero, Platform and the final block are always open. A closed block is not rendered at all:
 it is not in the menu, scrolling skips it, and a link to it (`#sales`) does nothing. Links that would
-lead to a closed block are hidden too — “Explore AI Employees” on the final block, “Open Sales” in the
-table. With one department open, the menu links to it directly; with more, they share the Departments
+lead to a closed block are hidden too (such as “Explore AI Employees” on the final block or “Open Sales” in
+the table, while those blocks are closed). With one department open, the menu links to it directly; with more, they share the Departments
 dropdown.
 
-To open Note Taking (2) next, and then the table:
+To open Use cases as well:
 
 ```ts
-export const OPEN_EMPLOYEES: readonly number[] = [1, 2]
-export const OPEN_BLOCKS = { employees: true, custom: false, pricing: false, faq: false }
+export const OPEN_BLOCKS = { employees: true, custom: true, cases: true, pricing: true, faq: true }
 ```
 
 The checks read the same file: they test what is open and check that everything else is absent.
@@ -199,18 +192,18 @@ Latest results for the staged release (production build, headless Chromium with 
 
 - **Data**: 10 departments × 10 = 100 AI employees (elements 1–100), with exact names, order and unique element symbols.
 - **Contact function**: `validate:api` passes — method, missing key, bad input, the bot trap, Reply-To and failures of the email provider.
-- **Browser**: **58 / 58 checks passed**, on both pages, at 1920×1080, 1440×900, 1440×760, 1366×657, 1280×800, 1024×768, 768×1024, 390×844, 375×667 and 360×640.
-  - No block scrolls inside or is cut (a block too tall for a window is drawn smaller); no horizontal overflow, cut headline lines or truncated panel titles, nothing under the “Write to us” button, no JavaScript errors — on the landing and on the AI Knowledge Management page.
+- **Browser**: **68 / 68 checks passed**, on both pages, at 1920×1080, 1440×900, 1440×760, 1366×657, 1280×800, 1024×768, 768×1024, 390×844, 375×667 and 360×640.
+  - No block is cut (a block too tall for a window is drawn smaller, down to 78 %; below that, in a phone held sideways, it keeps a readable size and scrolls inside before the next block turns); no horizontal overflow, cut headline lines or truncated panel titles, nothing under the “Write to us” button, no JavaScript errors — on the landing and on the AI Knowledge Management page.
   - The AI Knowledge Management page: How it works step by step (typed into the bar; words recognised; the graph walked and the records counted, no labels or legend; the count; the report composed over the bar — ring, figures, statuses, limitations, sources), its seven use cases and All cases filtered by Knowledge Management, the shared pricing, its FAQ and its end.
-  - Only the open blocks are on the page; the menu shows Platform · Management · Cases · Pricing · FAQ · Contacts, then Open source and Open AI OS; links to closed blocks do nothing.
+  - Only the open blocks are on the page; the menu shows Platform · AI Employees · Departments · Cases · Pricing · FAQ · Contacts, then Open source and Open AI OS; links to closed blocks do nothing.
   - The input bar: the hero types its examples, then “Try it yourself”; clicking into the Superagent bar stops its demo and waits for the visitor's task.
   - Cases: two rows flow by, one each way; pointing holds a row; each case is reached once by Tab and says “Soon” until it has a link; All cases opens every case with a search.
   - Write to us: it asks for what is missing, holds the block still, sends to the endpoint, says where the reply goes, offers a plain email when sending fails, and closes on Escape.
   - Knowledge Management answers one question after another, each with its sources and the documents it was found in.
-  - Pricing shows Own model, Solo and Team with their model levels (the price, the model, its AI Workforce hours and the trial link follow the level picked) and Scale (Contact us), every button white; the FAQ names what is ready today.
+  - Pricing shows Own model, Solo and Team with their model levels (the price, the model, its AI Workforce hours and the trial link follow the level picked) and Scale (Contact us), every button white; the FAQ opens its answers in place, one at a time.
   - Every way out leads where [the table above](#where-the-buttons-lead) says; the last block's task reaches the platform as `?task=`; the foot has the AIT logo, the six socials, support, Terms and Privacy. The platform and Knowledge Management are stand-in pages during the checks, so nothing leaves the machine. [Report](docs/validation/browser-report.md)
-- **Simulated users**: **47 / 47 steps** behaved as expected for a desktop trackpad visitor, a phone visitor with swipes and a keyboard-only visitor. One trackpad flick always turns exactly one block, even while the page is busy. The desktop visitor writes a task into the hero's bar, clicks through to the platform and Knowledge Management and comes back, opens Cases (holds a row, searches All cases), and writes to the team from “Contact sales”. [Walkthrough with screenshots](docs/validation/user-walkthrough.md)
-- With everything opened in `release.ts`, the same scripts run the full tour of all blocks (last full run: 66 / 66 walkthrough steps).
+- **Simulated users**: **83 / 83 steps** behaved as expected for a desktop trackpad visitor, a phone visitor with swipes and a keyboard-only visitor. One trackpad flick always turns exactly one block, even while the page is busy. The desktop visitor writes a task into the hero's bar, clicks through to the platform and Knowledge Management and comes back, opens Cases (holds a row, searches All cases), and writes to the team from “Contact sales”. [Walkthrough with screenshots](docs/validation/user-walkthrough.md)
+- With Use cases opened in `release.ts` as well, the same scripts run the full tour of all blocks (last full run: 66 / 66 walkthrough steps).
 
 Screenshots: [desktop](docs/screenshots/desktop-1440x900), [phone](docs/screenshots/phone-390x844), [the AI Knowledge Management page](docs/screenshots/knowledge-management),
 contact sheets for all seven viewports in [docs/screenshots/sheets](docs/screenshots/sheets), and
@@ -218,7 +211,7 @@ contact sheets for all seven viewports in [docs/screenshots/sheets](docs/screens
 
 ## The 18 blocks
 
-Built and in the code; open now: 01, 02, 04 (1 · Km on its own), 15, 16, 17 (for what is ready) and 18.
+Built and in the code; open now: every block but 14 (Use cases).
 
 | # | Block | What it shows |
 |---|---|---|
@@ -229,7 +222,7 @@ Built and in the code; open now: 01, 02, 04 (1 · Km on its own), 15, 16, 17 (fo
 | 14 | Use cases | Your own AI employee as a node graph, the way a workflow editor shows it: grey nodes are the system, orange nodes are people, violet nodes are the LLM; data streams violet to orange along the connections, and a person can send work back for changes. It joins the table as element 101 and beyond. Three worked examples. |
 | 15 | Cases | Built for hundreds of cases. Two rows of cases flow by, one each way — a picture and a title each. Pointing at a row holds it; the case lifts, the others step back. A case with an `href` opens it; until then it says “Soon”. **All cases** opens every case on one page, with a search and its topics to filter by (All · Knowledge Management · AI Superagent). The cases are listed in `src/data/cases.ts`, each with its `topics`: with 12 or more, the two rows share them out; fewer than 3 stand still in one row; `report`, `graph` and `ring` are drawn pictures too; a real `image` replaces a drawn picture. |
 | 16 | Pricing | **Own model** first — $19 / month, bring your own Provider Key: AI Superagent, AI Management, your AI costs; “Shared workspace” is shown crossed out (as on Solo). **Solo**, for a solo builder, and **Team**, up to 10 people in a shared workspace — each at the model level chosen inside the card — a switch of a three-bar meter (one, two or three bars lit) right by the word Low, Medium or High: Solo Low $59 · Medium $99 · High $190 with 300 · 500 · 1 000 AI Workforce hours; Team Low $290 · Medium $490 · High $990 with 3 000 · 5 000 · 10 000. The price rolls to the new one, the list ends with its hours (it does not name the model), and “Start Free Trial” tells the platform the plan and level. One AI Workforce hour is about one hour of work by one person: the FAQ says so, and so does the hours line when pointed at. **Scale**, Contact us, more than 10 people — shared workspace, custom AI Workforce; “Contact sales”. Every button is white. |
-| 17 | FAQ | Titled just “FAQ”. Questions that open in place — one at a time; none is open at first. Until all 100 are open: the answers for today, without questions about closed blocks. |
+| 17 | FAQ | Titled just “FAQ”, with “Didn’t find your answer? Write to us” under the title (after the questions on phones), which opens the widget. Questions that open in place — one at a time; none is open at first. Until all 100 are open: the answers for today, without questions about closed blocks. |
 | 18 | Run Your AI Business | “Run Your AI Business” on one line, “with Neuronium” smaller below, then just the input bar (“Describe your business task”): sending it opens the platform with the task. At the foot: the orange AIT logo with “Neuronium® 2026” (the current year) beside it, LinkedIn · X · Instagram · TikTok · YouTube · GitHub, Terms of Use, Privacy Policy. “Contacts”, last in the menu, leads here. |
 
 | Department | Headline | Interface pieces |
@@ -316,5 +309,9 @@ scripts/                          validate-data, validate-api, validate-browser,
 - **Navigation**: a trackpad flick with inertia counts as one gesture; while a menu is open the deck stays put.
   Arrow keys inside the periodic table, the department elements and the FAQ stay inside them; PageUp/PageDown
   always move blocks. On phones only the focused piece of interface is shown and the table opens cards on tap.
+  On phones the pricing cards keep their full size in one row that is swiped sideways (the next card peeks in;
+  the marks under it lead to any plan), and the Cases rows run from one edge of the screen to the other.
+- **Phone menu**: an opaque sheet with the sections, “Open AI OS”, Open source and Write to us; while it is open
+  the corner button steps aside.
 - **Accessibility**: inactive blocks are `inert`, block changes are announced, all controls are keyboard
   reachable with visible focus, `prefers-reduced-motion` removes motion but keeps a still light overlap.

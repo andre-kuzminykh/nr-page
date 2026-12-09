@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Mail, Menu, X } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { GITHUB_URL, PLATFORM_URL } from '../../config/links'
 import { BrandIcon } from '../Brand/BrandIcon'
@@ -6,6 +6,7 @@ import { DEPARTMENTS } from '../../data/departments'
 import { SLIDES, isSlideOpen, type SlideMeta } from '../../data/slides'
 import { FAMILY } from '../Element/Element'
 import { useDeck } from '../SlideController/DeckContext'
+import { openContact } from '../../lib/events'
 import { DEPARTMENT_ICON } from '../ui/icons'
 import './Nav.css'
 
@@ -128,7 +129,7 @@ export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI
   const deptLabel = current.department ? DEPARTMENTS.find((d) => d.id === current.department)?.name : null
 
   return (
-    <header className="nav">
+    <header className={`nav ${sheetOpen ? 'nav--sheet' : ''}`}>
       <a
         className="nav__brand"
         href={home ?? '#hero'}
@@ -239,29 +240,52 @@ export function TopNav({ slides = SLIDES, items = ITEMS, cta = { label: 'Open AI
               </button>
             ))}
           </nav>
-          {DROPDOWN && <p className="nav__sheet-label">Departments</p>}
-          <div className="nav__sheet-depts" hidden={!DROPDOWN}>
-            {OPEN_DEPTS.map((d) => {
-              const Icon = DEPARTMENT_ICON[d.id]
-              const k = DEPARTMENTS.indexOf(d)
-              return (
-                <button
-                  key={d.id}
-                  type="button"
-                  className={`nav__sheet-dept ${current.department === d.id ? 'is-current' : ''}`}
-                  style={{ '--fam': FAMILY[k], '--i': k + 5 } as CSSProperties}
-                  onClick={() => jump(d.id)}
-                >
-                  <Icon size={15} strokeWidth={1.6} aria-hidden="true" />
-                  {d.name}
-                </button>
-              )
-            })}
+          {DROPDOWN && (
+            <>
+              <p className="nav__sheet-label">Departments</p>
+              <div className="nav__sheet-depts">
+                {OPEN_DEPTS.map((d) => {
+                  const Icon = DEPARTMENT_ICON[d.id]
+                  const k = DEPARTMENTS.indexOf(d)
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      className={`nav__sheet-dept ${current.department === d.id ? 'is-current' : ''}`}
+                      style={{ '--fam': FAMILY[k], '--i': k + 5 } as CSSProperties}
+                      onClick={() => jump(d.id)}
+                    >
+                      <Icon size={15} strokeWidth={1.6} aria-hidden="true" />
+                      {d.name}
+                    </button>
+                  )
+                })}
+              </div>
+            </>
+          )}
+          <div className="nav__sheet-end">
+            <a className="btn btn--primary nav__sheet-cta" href={cta.href}>
+              {cta.label}
+              <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
+            </a>
+            <div className="nav__sheet-links">
+              <a className="nav__sheet-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
+                <BrandIcon brand="github" size={15} />
+                Open source
+              </a>
+              <button
+                type="button"
+                className="nav__sheet-link"
+                onClick={() => {
+                  setSheetOpen(false)
+                  openContact()
+                }}
+              >
+                <Mail size={15} strokeWidth={1.7} aria-hidden="true" />
+                Write to us
+              </button>
+            </div>
           </div>
-          <a className="btn btn--primary nav__sheet-cta" href={cta.href}>
-            {cta.label}
-            <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-          </a>
         </div>
       )}
     </header>

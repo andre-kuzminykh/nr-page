@@ -351,7 +351,8 @@ const waitFor = async (fn, ms = 4500) => {
         const s = document.querySelector('.slide[data-state="active"]')
         return {
           cap: s.querySelector('.dept__cap-name')?.textContent,
-          no: s.querySelector('.dept__cap-n')?.textContent,
+          // a panel carries the element in its head; Management's scene shows it in the part that is lit
+          tags: [...s.querySelectorAll('.dept__slot.is-focus .pn__tag, .dept__slot.is-focus .is-hot .sym')].map((x) => x.textContent.trim()),
           hot: !!s.querySelector('.dept__slot.is-focus .is-hot'),
           title: [...s.querySelectorAll('.dept__title .mask')].map((x) => x.textContent.trim()).join(' '),
           picked: s.querySelector('.dept__el[aria-selected="true"]')?.dataset.name,
@@ -371,7 +372,7 @@ const waitFor = async (fn, ms = 4500) => {
           await out.back()
         }
       } else
-        await step(page, 'desktop', `Clicks element ${first.n} (${first.symbol})`, `“${first.n} · ${first.symbol}” above ${first.name}; its part of the interface is lit`, sel.cap === first.name && sel.no === `${first.n} · ${first.symbol}` && sel.hot, JSON.stringify(sel))
+        await step(page, 'desktop', `Clicks element ${first.n} (${first.symbol})`, `${first.name} is named under the strip; its part of the interface is lit and carries its element ${first.symbol}`, sel.cap === first.name && sel.tags.includes(first.symbol) && sel.hot, JSON.stringify(sel))
     }
   }
 
@@ -416,7 +417,7 @@ const waitFor = async (fn, ms = 4500) => {
   }
 
   if (has('cases')) {
-    await page.locator('.nav__item', { hasText: 'Cases' }).click()
+    await page.locator('.nav__item', { hasText: /^\s*Cases\s*$/ }).click()
     await sleep(1600)
     const titles = await page.$$eval('.slide[data-state="active"] .cs-item:not([aria-hidden="true"]) .cs-title', (t) => t.map((e) => e.textContent.trim()))
     await step(page, 'desktop', 'Opens Cases from the menu', 'Two rows of pictures with titles flow by, one each way', (await idx(page)) === at('cases') && titles.length >= 3 && (await page.locator('.slide[data-state="active"] .cs-row').count()) === 2, titles.join(' | '))

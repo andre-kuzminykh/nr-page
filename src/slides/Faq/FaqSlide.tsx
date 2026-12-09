@@ -1,6 +1,8 @@
+import { ArrowRight } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import type { SlideProps } from '../../components/SlideController/DeckContext'
 import { QUESTIONS } from '../../data/faq'
+import { openContact } from '../../lib/events'
 import './Faq.css'
 
 const d = (ms: number) => ({ '--d': ms }) as CSSProperties
@@ -31,11 +33,21 @@ export function FaqSlide({ shown, questions: FAQ = QUESTIONS }: SlideProps & { q
 
   return (
     <div className="slide__frame faq">
-      <h2 className="h2 faq__title">
-        <span className="mask" style={d(40)}>
-          <span>FAQ</span>
-        </span>
-      </h2>
+      <div className="faq__side">
+        <h2 className="h2 faq__title">
+          <span className="mask" style={d(40)}>
+            <span>FAQ</span>
+          </span>
+        </h2>
+        {/* a question that is not here goes straight to the team */}
+        <div className="faq__help rv" style={d(420)}>
+          <p>Didn’t find your answer?</p>
+          <button type="button" className="more faq__write" onClick={() => openContact()}>
+            Write to us
+            <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
 
       <div className="faq__list rv" style={d(260)} onKeyDown={onKey} data-own-keys>
         {FAQ.map((f, i) => {
@@ -54,7 +66,6 @@ export function FaqSlide({ shown, questions: FAQ = QUESTIONS }: SlideProps & { q
                   aria-controls={`faq-a-${i}`}
                   onClick={() => setOpen(isOpen ? -1 : i)}
                 >
-                  <span className="faq__q-n mono">{String(i + 1).padStart(2, '0')}</span>
                   <span className="faq__q-text">{f.q}</span>
                   <span className="faq__sign" aria-hidden="true" />
                 </button>

@@ -25,10 +25,10 @@
 }
 
 .cs-all__n {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: rgb(255 255 255 / 0.5);
+  font-size: 13px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.55);
 }
 
 /* ---------- the rows ---------- */
@@ -41,9 +41,11 @@
 
 .cs-row {
   overflow: hidden;
-  /* the cards come out of the dark and go back into it */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  /* the rows run from one edge of the window to the other: the cards come out of the dark at the
+     window's edge and go back into it there, never cut off at the column's edge */
+  margin-inline: calc(50% - 50vw);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 clamp(40px, 8vw, 160px), #000 calc(100% - clamp(40px, 8vw, 160px)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 clamp(40px, 8vw, 160px), #000 calc(100% - clamp(40px, 8vw, 160px)), transparent);
 }
 
 .cs-track {
@@ -70,6 +72,7 @@
 
 /* a few cases stand still, side by side, nothing fading at the edges */
 .cs.is-still .cs-row {
+  margin-inline: 0;
   -webkit-mask-image: none;
   mask-image: none;
 }
@@ -213,11 +216,9 @@
   place-items: center;
   height: 22px;
   margin-top: 1px;
-  color: rgb(255 255 255 / 0.55);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.6);
+  font-size: 12px;
+  font-weight: 500;
   opacity: 0;
   transform: translateX(-4px);
   transition:
@@ -289,9 +290,10 @@
 
 .cx__count {
   margin-left: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.4em;
-  letter-spacing: 0.08em;
+  font-size: max(13px, 0.42em);
+  font-weight: 560;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
   color: rgb(255 255 255 / 0.5);
   vertical-align: 0.6em;
 }
@@ -385,9 +387,9 @@
 }
 
 .cx__topic span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: rgb(255 255 255 / 0.45);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.5);
 }
 
 .cx__topic:hover {
@@ -489,8 +491,13 @@
     animation: none !important;
     transition: none !important;
   }
-  /* still rows: each can be scrolled through by hand */
+  /* still rows: each can be scrolled through by hand, starting in line with the title */
   .cs-row {
     overflow-x: auto;
+    padding-inline: calc(50vw - 50%);
+    scroll-padding-inline: calc(50vw - 50%);
+  }
+  .cs.is-still .cs-row {
+    padding-inline: 0;
   }
 }

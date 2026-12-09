@@ -123,7 +123,7 @@ export const hr: DepartmentStage = {
           </Hot>
           <Hot on={[16]} sel={sel}>
             <div className="k-row">
-              <span className="k-grow k-muted">“How do I book a vacation?” — answered</span>
+              <span className="k-grow k-muted">Answered: “How do I book a vacation?”</span>
             </div>
           </Hot>
           <Hot on={[17]} sel={sel}>
@@ -137,7 +137,7 @@ export const hr: DepartmentStage = {
           <Hot on={[18]} sel={sel}>
             <div className="k-row">
               <span className="k-tag is-warn">118%</span>
-              <span className="k-grow k-muted">Frontend overloaded — suggest rebalancing</span>
+              <span className="k-grow k-muted">Frontend overloaded: suggest rebalancing</span>
             </div>
           </Hot>
         </div>

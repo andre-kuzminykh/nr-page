@@ -61,7 +61,7 @@ export const SCENARIOS: Scenario[] = [
     query: 'Why is the Cyprus AI market review at risk?',
     intent: 'cause',
     walked: 46,
-    title: 'Root-cause report — Cyprus AI market review',
+    title: 'Root-cause report: Cyprus AI market review',
     prepared: 'Prepared for Operator, workspace owner · Nov 7, 2026',
     summary: 'Cyprus AI market review is at risk: 33% done against 60% expected by elapsed time (−27 pp).',
     figures: [
@@ -89,7 +89,7 @@ export const SCENARIOS: Scenario[] = [
     query: 'Company overview report',
     intent: 'overview',
     walked: 58,
-    title: 'Company report — Neuronium',
+    title: 'Company report: Neuronium',
     prepared: 'Prepared for Operator, workspace owner · Nov 7, 2026',
     summary: '3 goals at 19% on average, 2 off plan; 11 open tasks; 4 people.',
     figures: [
@@ -151,7 +151,7 @@ export const SCENARIOS: Scenario[] = [
     query: 'How much do we owe Lena Stone?',
     intent: 'sum',
     walked: 12,
-    title: 'Calculation report — Lena Stone',
+    title: 'Calculation report: Lena Stone',
     prepared: 'Prepared for Operator, workspace owner · Nov 7, 2026',
     summary: 'Sum of 1 accrual record linked to Lena Stone: 300.00 EUR to pay, nothing paid yet.',
     figures: [

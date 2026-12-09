@@ -48,6 +48,7 @@
   letter-spacing: inherit;
   color: var(--fg);
   caret-color: var(--c2);
+  text-overflow: ellipsis;
 }
 
 .prompt__input::placeholder {
@@ -74,9 +75,27 @@
   color: var(--fg);
 }
 
-.prompt__q > .type {
+/* The demo line behaves like a real input: while it fits it reads from the left; once it is longer
+   than the bar its newest words stay in view and the start gives way to “…”. (A right-to-left box
+   overflows and puts its ellipsis on the left; the words inside it stay left-to-right.) */
+.prompt__line {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
+  white-space: nowrap;
   text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+}
+
+.prompt__line > .type {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* the rest of the line is not reserved here: the line grows letter by letter */
+.prompt__line .type__ghost {
+  display: none;
 }
 
 /* the demo is over: “Try it yourself”, with a caret waiting */

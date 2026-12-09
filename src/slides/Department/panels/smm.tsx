@@ -3,6 +3,8 @@ import { Bars, Hot, Type } from '../../../components/Kit/Kit'
 import type { DepartmentStage } from '../types'
 
 const CH = { blog: 'Blog', tg: 'Telegram', li: 'LinkedIn', ig: 'Instagram' } as const
+/** A day of the week is narrow: a post is named the way the bars name its channel. */
+const SHORT = { blog: 'Blog', tg: 'TG', li: 'LI', ig: 'IG' } as const
 type Ch = keyof typeof CH
 const WEEK: [string, Ch[]][] = [
   ['Mon', ['li', 'tg']],
@@ -31,8 +33,8 @@ export const smm: DepartmentStage = {
                 <div key={day} className="sm-day">
                   <span className="k-label">{day}</span>
                   {posts.map((p, k) => (
-                    <span key={k} className={`sm-post sm-post--${p}`}>
-                      {CH[p]}
+                    <span key={k} className={`sm-post sm-post--${p}`} title={CH[p]} aria-label={CH[p]}>
+                      {SHORT[p]}
                     </span>
                   ))}
                 </div>
@@ -45,7 +47,7 @@ export const smm: DepartmentStage = {
               <Bars values={[42, 68, 35, 80]} labels={['Blog', 'TG', 'LI', 'IG']} />
             </Hot>
             <Hot on={[33]} sel={sel}>
-              <div className="k-row">
+              <div className="k-row sm-blog">
                 <span className="k-tag">Blog</span>
                 <span className="k-grow">How agencies win back a day a week</span>
               </div>
@@ -116,11 +118,11 @@ export const smm: DepartmentStage = {
           <Hot on={[39]} sel={sel}>
             <p className="sm-comment">
               <span className="k-muted">“Does it work with Google Sheets?”</span>
-              <span className="sm-reply">Yes — connect a sheet and the report updates itself.</span>
+              <span className="sm-reply">Yes. Connect a sheet and the report updates itself.</span>
             </p>
           </Hot>
           <Hot on={[40]} sel={sel}>
-            <div className="k-row">
+            <div className="k-row sm-insight">
               <span className="k-tag">Insight</span>
               <span className="k-grow k-muted">Carousels get the most saves this week</span>
             </div>

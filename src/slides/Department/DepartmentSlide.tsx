@@ -55,6 +55,7 @@ export function DepartmentSlide({ department, active, shown }: SlideProps & { de
   // the visitor is using the solo show (typing into its bar): its rounds wait
   const [held, setHeld] = useState(false)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const stripRef = useRef<HTMLDivElement>(null)
   const stageRef = useParallax<HTMLDivElement>(active && !reducedMotion)
 
   useEffect(() => {
@@ -105,11 +106,46 @@ export function DepartmentSlide({ department, active, shown }: SlideProps & { de
     tabs.current[next]?.focus()
   }
 
+  // on a phone the elements are one row that scrolls sideways: the selected one is kept in view
+  useEffect(() => {
+    const row = stripRef.current
+    const tab = tabs.current[members.findIndex((m) => m.n === sel)]
+    if (!row || !tab || row.scrollWidth <= row.clientWidth + 1) return
+    const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2
+    row.scrollTo({ left: Math.max(0, left), behavior: active && !reducedMotion ? 'smooth' : 'auto' })
+  }, [sel, members, active, reducedMotion])
+
+  // the lit part of a piece of interface that runs past its window (a phone, a low window) scrolls into view
+  useEffect(() => {
+    const root = stageRef.current
+    if (!root) return
+    const t = window.setTimeout(() => {
+      for (const body of root.querySelectorAll<HTMLElement>('.dept__slot .pn__body')) {
+        const hot = body.closest('.dept__slot.is-focus') ? body.querySelector<HTMLElement>('.hot.is-hot') : null
+        let to = 0
+        if (hot && body.scrollHeight > body.clientHeight + 1) {
+          const b = body.getBoundingClientRect()
+          const z = b.height / body.clientHeight || 1
+          const h = hot.getBoundingClientRect()
+          const top = (h.top - b.top) / z + body.scrollTop
+          const bottom = (h.bottom - b.top) / z + body.scrollTop
+          const room = body.clientHeight - 26
+          to = bottom - top > room || top < 16 ? Math.max(0, top - 16) : Math.max(0, Math.min(top - 16, bottom - room))
+          if (bottom <= room) to = 0
+        }
+        body.dataset.scrolled = to > 0 ? 'true' : ''
+        if (Math.abs(body.scrollTop - to) > 1) body.scrollTo({ top: to, behavior: active && !reducedMotion ? 'smooth' : 'auto' })
+      }
+    }, 60)
+    return () => window.clearTimeout(t)
+  }, [sel, active, reducedMotion, stageRef])
+
   const focusIdx = Math.max(0, stage.panels.findIndex((p) => p.members.includes(sel)))
   const current = employeeByN(sel)
 
   const strip = (
     <div
+      ref={stripRef}
       className={`dept__strip ${auto && live && !solo ? 'is-auto' : ''} ${show && live && !held ? 'is-live' : ''}`}
       role="tablist"
       aria-label={`${dept.name} AI employees`}
@@ -173,9 +209,6 @@ export function DepartmentSlide({ department, active, shown }: SlideProps & { de
 
         {!solo && (
           <div className="dept__caption rv" style={d(520)} aria-live="polite">
-            <p key={`s${sel}`} className="dept__cap-n mono">
-              {current.n} · {current.symbol}
-            </p>
             <p key={`n${sel}`} className="dept__cap-name">
               {current.name}
             </p>
@@ -208,7 +241,13 @@ export function DepartmentSlide({ department, active, shown }: SlideProps & { de
               inert={i !== focusIdx}
             >
               <div className="dept__scale">
-                <Panel title={p.title} icon={p.icon} meta={p.meta} focus={i === focusIdx}>
+                <Panel
+                  title={p.title}
+                  icon={p.icon}
+                  meta={p.meta}
+                  focus={i === focusIdx}
+                  tag={i === focusIdx && p.members.includes(sel) ? sel : undefined}
+                >
                   {p.render({ sel, live: live && i === focusIdx })}
                 </Panel>
               </div>

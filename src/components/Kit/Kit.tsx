@@ -14,6 +14,8 @@ interface PanelProps {
   icon: LucideIcon
   meta?: string
   focus?: boolean
+  /** The AI employee whose work is lit in the panel: its element shows in the panel's head. */
+  tag?: number
   dim?: boolean
   className?: string
   style?: CSSProperties
@@ -21,7 +23,7 @@ interface PanelProps {
   children: ReactNode
 }
 
-export function Panel({ title, icon: Icon, meta, focus, dim, className = '', style, onClick, children }: PanelProps) {
+export function Panel({ title, icon: Icon, meta, focus, tag, dim, className = '', style, onClick, children }: PanelProps) {
   return (
     <div
       className={`pn ${focus ? 'is-focus' : ''} ${dim ? 'is-dim' : ''} ${className}`}
@@ -32,21 +34,19 @@ export function Panel({ title, icon: Icon, meta, focus, dim, className = '', sty
         <Icon size={14} strokeWidth={1.7} aria-hidden="true" />
         <span className="pn__title">{title}</span>
         {meta && <span className="pn__meta">{meta}</span>}
+        {tag !== undefined && <Sym key={tag} n={tag} className="pn__tag" />}
       </div>
       <div className="pn__body">{children}</div>
     </div>
   )
 }
 
-/** A section of a panel that lights up while the AI employee doing that work is selected. */
+/**
+ * A section of a panel that lights up while the AI employee doing that work is selected.
+ * The AI employee's element shows in the panel's head (Panel's `tag`), never over the section's text.
+ */
 export function Hot({ on, sel, children, className = '' }: { on: number[]; sel: number; children: ReactNode; className?: string }) {
-  const hot = on.includes(sel)
-  return (
-    <div className={`hot ${hot ? 'is-hot' : ''} ${className}`}>
-      {children}
-      {hot && <Sym n={sel} className="hot__tag" />}
-    </div>
-  )
+  return <div className={`hot ${on.includes(sel) ? 'is-hot' : ''} ${className}`}>{children}</div>
 }
 
 /** Mini element tile for an AI employee. */

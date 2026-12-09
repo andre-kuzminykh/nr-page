@@ -18,6 +18,7 @@ import {
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Avatar, Sym, Type } from '../../../components/Kit/Kit'
 import { KM_ABOUT_URL } from '../../../config/links'
+import { useMedia } from '../../../hooks/useMedia'
 import type { DepartmentStage, PanelRenderProps } from '../types'
 import { ANSWERS, ANSWER_MS, KnowledgeSearch } from './knowledge'
 import './management.css'
@@ -76,8 +77,32 @@ const TASKS: Task[] = [
   { t: 'App prototype', p: 0, who: 78, g: [1.1, 1.7], cal: [1, 1, 3], k: [1, 2, 2] },
   { t: 'Sheets import', p: 0, who: 86, g: [2.5, 2.2], cal: [2, 0, 3], k: [0, 1, 1] },
   { t: 'Landing page', p: 1, who: 74, g: [0.5, 2], cal: [0, 3, 2], k: [1, 1, 2] },
-  { t: 'Pricing page', p: 1, who: 82, g: [2.8, 1.3], cal: [3, 2, 2], k: [0, 0, 1] },
-  { t: 'Pilot onboarding', p: 2, who: 49, g: [4.3, 1.6], cal: [4, 1, 2], k: [0, 0, 0] },
+  { t: 'Pricing page', p: 1, who: 82, g: [2.6, 1.6], cal: [3, 2, 2], k: [0, 0, 1] },
+  { t: 'Pilot onboarding', p: 2, who: 49, g: [4, 1.9], cal: [4, 1, 2], k: [0, 0, 0] },
+]
+
+/**
+ * A phone's window is narrow: the projects span four weeks and the calendar three days there,
+ * so every bar and every block is wide enough for its task's whole name.
+ */
+const NARROW = '(max-width: 860px)'
+/** The smallest phones: the window is short too, so a board card takes more of its height for a two-line name. */
+const SHORT = '(max-width: 480px) and (max-height: 600px)'
+const GANTT_4: [number, number][] = [
+  [0, 1.2],
+  [0.8, 1.6],
+  [1.6, 1.8],
+  [0.3, 1.5],
+  [2, 1.3],
+  [2.4, 1.6],
+]
+const CAL_3: [number, number, number][] = [
+  [0, 0, 2],
+  [1, 1, 3],
+  [2, 0, 3],
+  [0, 3, 2],
+  [1, 4, 2],
+  [2, 4, 2],
 ]
 
 const pct = (v: number) => `${v.toFixed(2)}%`
@@ -86,23 +111,32 @@ const pct = (v: number) => `${v.toFixed(2)}%`
 const QA_MS = 6500
 
 /** Where each task sits in each view (percent of the window body). */
-function place(view: View, i: number, step: number): { x: number; y: number; w: number; h: number; on: boolean } {
+function place(view: View, i: number, step: number, narrow: boolean, short: boolean): { x: number; y: number; w: number; h: number; on: boolean } {
   const task = TASKS[i]
   switch (view) {
     case 'tasks':
       return { x: 0, y: 14 + i * 14, w: 100, h: 11.5, on: true }
     case 'gantt': {
-      const [s, l] = task.g
-      return { x: 2 + (s / 6) * 96, y: 14 + i * 14, w: (l / 6) * 96, h: 9.5, on: true }
+      const weeks = narrow ? 4 : 6
+      const [s, l] = narrow ? GANTT_4[i] : task.g
+      return narrow
+        ? { x: 2 + (s / weeks) * 96, y: 12 + i * 12.6, w: (l / weeks) * 96, h: 10.2, on: true }
+        : { x: 2 + (s / weeks) * 96, y: 14 + i * 14, w: (l / weeks) * 96, h: 9.5, on: true }
     }
     case 'calendar': {
-      const [d, s, n] = task.cal
-      return { x: d * 20.2, y: 13 + s * 14.2, w: 19, h: n * 14.2 - 1.6, on: true }
+      const [d, s, n] = narrow ? CAL_3[i] : task.cal
+      return narrow
+        ? { x: d * 33.67, y: 13 + s * 14.2, w: 32.67, h: n * 14.2 - 1.6, on: true }
+        : { x: d * 20.2, y: 13 + s * 14.2, w: 19, h: n * 14.2 - 1.6, on: true }
     }
     case 'board': {
       const col = task.k[step]
       const row = TASKS.slice(0, i).filter((o) => o.k[step] === col).length
-      return { x: col * 33.8, y: 14 + row * 15.5, w: 32.4, h: 13, on: true }
+      // on a phone a card has two lines for its name
+      if (short) return { x: col * 33.8, y: 13 + row * 24.5, w: 32.4, h: 22, on: true }
+      return narrow
+        ? { x: col * 33.8, y: 14 + row * 20, w: 32.4, h: 17.5, on: true }
+        : { x: col * 33.8, y: 14 + row * 15.5, w: 32.4, h: 13, on: true }
     }
     case 'product':
       return { x: (i % 2) * 51, y: 54 + Math.floor(i / 2) * 15, w: 49, h: 12, on: true }
@@ -118,6 +152,8 @@ const COLS = ['To do', 'In progress', 'Done']
 
 function ManagementScene({ sel, live }: PanelRenderProps) {
   const view = VIEW_OF[sel] ?? 'knowledge'
+  const narrow = useMedia(NARROW)
+  const short = useMedia(SHORT)
   const head = HEAD[view]
   const Icon = head.icon
 
@@ -279,7 +315,7 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
           {/* ---------- 6 Gantt ---------- */}
           <section className={hot('gantt')} data-on={on('gantt')} aria-hidden={view !== 'gantt'}>
             <div className="mgx-weeks">
-              {WEEKS.map((w) => (
+              {(narrow ? WEEKS.slice(0, 4) : WEEKS).map((w) => (
                 <span key={w}>{w}</span>
               ))}
             </div>
@@ -297,7 +333,7 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
           {/* ---------- 8 Calendar ---------- */}
           <section className={hot('calendar')} data-on={on('calendar')} aria-hidden={view !== 'calendar'}>
             <div className="mgx-days">
-              {DAYS.map((d) => (
+              {(narrow ? DAYS.slice(0, 3) : DAYS).map((d) => (
                 <span key={d}>{d}</span>
               ))}
             </div>
@@ -379,7 +415,7 @@ function ManagementScene({ sel, live }: PanelRenderProps) {
           {/* ---------- the same six tasks, moving between views ---------- */}
           <div className="mgx-tasks" aria-hidden={!['tasks', 'board', 'gantt', 'product', 'calendar'].includes(view)}>
             {TASKS.map((task, k) => {
-              const r = place(view, k, step)
+              const r = place(view, k, step, narrow, short)
               const done = view === 'board' ? task.k[step] === 2 : task.k[0] === 2
               return (
                 <div

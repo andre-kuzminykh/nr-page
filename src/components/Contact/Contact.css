@@ -20,6 +20,13 @@
   pointer-events: auto;
 }
 
+/* the phone menu holds its own “Write to us”: the corner button steps aside while it is open */
+:root[data-nav-open] .cw {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 0s 200ms;
+}
+
 /* ---------- the button ---------- */
 .cw__launch {
   position: relative;
@@ -163,11 +170,9 @@
 }
 
 .cw__field > span {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgb(255 255 255 / 0.55);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.62);
 }
 
 .cw__field em {
@@ -310,11 +315,9 @@
 }
 
 .cw__again {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgb(255 255 255 / 0.6);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.66);
   border-bottom: 1px solid rgb(255 255 255 / 0.25);
 }
 
