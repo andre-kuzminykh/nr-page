@@ -11,13 +11,13 @@
  * (No imports here: the validation scripts read this file directly.)
  */
 
-/** AI employees whose elements are open (1–100). */
-export const OPEN_EMPLOYEES: readonly number[] = [1]
+/** AI employees whose elements are open (1–100): all of them. */
+export const OPEN_EMPLOYEES: readonly number[] = Array.from({ length: 100 }, (_, i) => i + 1)
 
 /** Blocks besides the departments. The hero, the platform and the final block are always open. */
 export const OPEN_BLOCKS = {
   /** the periodic table of 100 AI employees */
-  employees: false,
+  employees: true,
   /** custom use cases */
   custom: false,
   /** case articles (the block lists them; each opens once it is written) */
