@@ -351,7 +351,8 @@ const waitFor = async (fn, ms = 4500) => {
         const s = document.querySelector('.slide[data-state="active"]')
         return {
           cap: s.querySelector('.dept__cap-name')?.textContent,
-          tag: s.querySelector('.dept__slot.is-focus .pn__tag')?.textContent,
+          // a panel carries the element in its head; Management's scene shows it in the part that is lit
+          tags: [...s.querySelectorAll('.dept__slot.is-focus .pn__tag, .dept__slot.is-focus .is-hot .sym')].map((x) => x.textContent.trim()),
           hot: !!s.querySelector('.dept__slot.is-focus .is-hot'),
           title: [...s.querySelectorAll('.dept__title .mask')].map((x) => x.textContent.trim()).join(' '),
           picked: s.querySelector('.dept__el[aria-selected="true"]')?.dataset.name,
@@ -371,7 +372,7 @@ const waitFor = async (fn, ms = 4500) => {
           await out.back()
         }
       } else
-        await step(page, 'desktop', `Clicks element ${first.n} (${first.symbol})`, `${first.name} is named under the strip; its part of the interface is lit and carries its element ${first.symbol}`, sel.cap === first.name && sel.tag === first.symbol && sel.hot, JSON.stringify(sel))
+        await step(page, 'desktop', `Clicks element ${first.n} (${first.symbol})`, `${first.name} is named under the strip; its part of the interface is lit and carries its element ${first.symbol}`, sel.cap === first.name && sel.tags.includes(first.symbol) && sel.hot, JSON.stringify(sel))
     }
   }
 
