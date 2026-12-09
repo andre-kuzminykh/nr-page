@@ -102,11 +102,9 @@
 
 /* the name of a tool shows when the agent arrives and slowly goes dark; the icon stays */
 .cb-lab {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
   fill: #fff;
   paint-order: stroke;
   stroke: #0b0910;
@@ -157,6 +155,6 @@
     stroke-opacity: 0.55;
   }
   .cb-lab {
-    font-size: 15px;
+    font-size: 19px;
   }
 }

@@ -91,7 +91,7 @@ export const support: DepartmentStage = {
     {
       title: 'Into the product',
       icon: Bug,
-      meta: 'Tasks for Management',
+      meta: 'Bugs and ideas',
       members: [57, 58, 60],
       area: 'c',
       render: ({ sel }) => (

@@ -24,7 +24,7 @@ export const development: DepartmentStage = {
                   <b>+</b> <i className="kw">const</i> stream = <i className="fn">renderStream</i>(report)
                 </span>
                 <span className="dv-l is-add">
-                  <b>+</b> <i className="kw">await</i> <i className="fn">pipeline</i>(stream, <i className="fn">upload</i>(id), {'{'} timeout: <i className="num">60_000</i> {'}'})
+                  <b>+</b> <i className="kw">await</i> <i className="fn">pipeline</i>(stream, <i className="fn">upload</i>(id))
                 </span>
                 <span className="dv-l">
                   <b> </b> <i className="kw">return</i> {'{'} id, status: <i className="str">'ready'</i> {'}'}
@@ -33,10 +33,10 @@ export const development: DepartmentStage = {
             </pre>
             {sel === 90 && (
               <p className="dv-review">
-                <Sym n={90} /> Add a retry for upload errors — the rest looks good.
+                <Sym n={90} /> Add a retry for upload errors. The rest looks good.
               </p>
             )}
-            {sel === 89 && <p className="dv-review">Extracted renderStream() — behaviour unchanged.</p>}
+            {sel === 89 && <p className="dv-review">Extracted renderStream(), behaviour unchanged.</p>}
           </Hot>
           <div className="dv-checks">
             <Hot on={[87]} sel={sel}>

@@ -200,6 +200,18 @@ svg {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
+  /* what scrolls up under the menu fades out there instead of running under the logo */
+  --under-menu: calc((var(--topbar-h) + env(safe-area-inset-top, 0px)) / var(--fit));
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--under-menu) - 14px / var(--fit)), #000 calc(var(--under-menu) + 2px / var(--fit)));
+  mask-image: linear-gradient(to bottom, transparent calc(var(--under-menu) - 14px / var(--fit)), #000 calc(var(--under-menu) + 2px / var(--fit)));
+}
+
+/* A phone held sideways is too low for a block to fit at a readable size: every block keeps its size
+   and scrolls inside instead of shrinking. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .slide__frame {
+    --min-fit: 1;
+  }
 }
 
 .slide__frame[data-overflow]::-webkit-scrollbar {
@@ -459,11 +471,9 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 540;
+  letter-spacing: -0.005em;
   color: var(--fg);
   text-decoration: none;
   padding: 6px 0;

@@ -66,12 +66,12 @@ function across(into: number, loop: [number, number]): Geo {
 
 function down(into: number, loop: [number, number]): Geo {
   const x = 56
-  const ys = [30, 92, 154, 216, 278, 340]
+  const ys = [28, 84, 140, 196, 252, 308]
   const [a, b] = loop
   const sx = 286
   return {
     w: 340,
-    h: 376,
+    h: 340,
     node: (i) => [x, ys[i]],
     side: [sx, ys[into]],
     edge: (i) => `M${x} ${ys[i] + S}L${x} ${ys[i + 1] - S}`,

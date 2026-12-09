@@ -201,7 +201,7 @@ export function EmployeesSlide({ active, shown }: SlideProps) {
               <DeptIcon size={12} strokeWidth={1.7} aria-hidden="true" />
               {dept.name}
             </button>
-            <p className="emp__card-no mono">
+            <p className="emp__card-no">
               {current.n} · {current.symbol}
             </p>
             <h3 className="emp__card-name">{highlight(current.name, q)}</h3>
@@ -265,8 +265,8 @@ export function EmployeesSlide({ active, shown }: SlideProps) {
           </span>
         </h2>
         <p className="emp__copy rv" style={d(260)}>
-          Ten departments, ten AI employees in each — every one of them an element. Neuronium is element
-          zero: the system they all run on.
+          Ten departments with ten AI employees in each, and every one of them is an element. Neuronium is
+          element zero: the system they all run on.
         </p>
         <div className="emp__search rv" style={d(360)}>
           <Search size={15} strokeWidth={1.7} aria-hidden="true" />
@@ -285,7 +285,7 @@ export function EmployeesSlide({ active, shown }: SlideProps) {
             aria-describedby="emp-status"
           />
           {matches && (
-            <span className={`emp__count mono ${matches.size ? '' : 'is-none'}`} aria-hidden="true">
+            <span className={`emp__count ${matches.size ? '' : 'is-none'}`} aria-hidden="true">
               {matches.size}
             </span>
           )}
@@ -331,7 +331,7 @@ export function EmployeesSlide({ active, shown }: SlideProps) {
                 >
                   <Icon size={14} strokeWidth={1.6} aria-hidden="true" />
                   <span className="pt__label-name">{dp.name}</span>
-                  {rowMatches !== null && rowMatches > 0 && <span className="pt__label-count mono">{rowMatches}</span>}
+                  {rowMatches !== null && rowMatches > 0 && <span className="pt__label-count">{rowMatches}</span>}
                 </button>
                 {dp.members.map((m, c) => {
                   const isSel = m.n === sel

@@ -66,7 +66,6 @@ export function FaqSlide({ shown, questions: FAQ = QUESTIONS }: SlideProps & { q
                   aria-controls={`faq-a-${i}`}
                   onClick={() => setOpen(isOpen ? -1 : i)}
                 >
-                  <span className="faq__q-n mono">{String(i + 1).padStart(2, '0')}</span>
                   <span className="faq__q-text">{f.q}</span>
                   <span className="faq__sign" aria-hidden="true" />
                 </button>

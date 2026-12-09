@@ -141,7 +141,7 @@ export function CustomSlide({ active, shown }: SlideProps) {
           </span>
         </h2>
         <p className="cu__copy rv" style={d(260)}>
-          Combine AI Agents, AI Workflows and AI Skills on top of your business context — with AI Governance
+          Combine AI Agents, AI Workflows and AI Skills on top of your business context, with AI Governance
           on every step. Your AI employees join the table as element 101 and beyond.
         </p>
         <ul className="cu__units rv" style={d(340)}>
@@ -194,7 +194,7 @@ export function CustomSlide({ active, shown }: SlideProps) {
           <div className="cu__graph" key={`${uc.n}-${shown ? 'on' : 'off'}`}>
             <FlowGraph flow={uc.flow} vertical={vertical} still={reducedMotion} />
           </div>
-          <p className="cu__legend mono" aria-hidden="true">
+          <p className="cu__legend" aria-hidden="true">
             <span className="is-system">System</span>
             <span className="is-human">Human</span>
             <span className="is-llm">LLM</span>

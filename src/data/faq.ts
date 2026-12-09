@@ -36,7 +36,7 @@ export const FAQ: Question[] = [
   },
   {
     q: 'What is an AI employee?',
-    a: 'A ready AI specialist for one job — for example Lead Qualification or Code Review. Each one works with AI Agents, AI Workflows and AI Skills, inside your business context.',
+    a: 'A ready AI specialist for one job, for example Lead Qualification or Code Review. Each one works with AI Agents, AI Workflows and AI Skills, inside your business context.',
     now: 'An AI specialist for one job. The first is Knowledge Management: ask a question and get the answer from your Drive files, your Meet calls and your company’s records, even live in a call, with its sources.',
   },
   {
@@ -51,7 +51,7 @@ export const FAQ: Question[] = [
   },
   {
     q: 'Which tools does it connect to?',
-    a: 'Sources connect through MCP and integrations — for example Google Workspace, email and messengers, Apollo and code repositories. Availability varies by release and integration.',
+    a: 'Sources connect through MCP and integrations, for example Google Workspace, email and messengers, Apollo and code repositories. Availability varies by release and integration.',
     now: 'Knowledge Management reads your Google Drive files, your Google Meet calls and the goals, tasks, people and money kept in Management. The other tools on the Platform block connect as their AI employees are released.',
   },
   {

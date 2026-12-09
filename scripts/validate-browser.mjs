@@ -1210,7 +1210,7 @@ async function kmPagePass(browser) {
       understand?.marks === 'Why|Cyprus AI market review|at risk' && understand.chips === 0 && understand.lit === 'Understand' &&
       search?.lit === 'Cyprus AI market review|Draft the article|Proofread & publish|Collect market sources' && search.spark === 3 && search.labels === 0 && search.step === 'Search' &&
       count?.line === '33% − 60% =' && count.result === '−27 pp' && count.step === 'Count' &&
-      report?.title === 'Root-cause report — Cyprus AI market review' && report.ring === '33 33%' && report.figs === '−27pp 4 7' && report.parts === 'Findings|Limitations|Sources' && report.badges === 'Calculated|Confirmed' && report.above && report.step === 'Report' &&
+      report?.title === 'Root-cause report: Cyprus AI market review' && report.ring === '33 33%' && report.figs === '−27pp 4 7' && report.parts === 'Findings|Limitations|Sources' && report.badges === 'Calculated|Confirmed' && report.above && report.step === 'Report' &&
       report.steps === 'Ask|Understand|Search|Count|Report' && !KM_SLIDES.some((x) => ['report', 'access', 'graph', 'rules'].includes(x.id)),
     JSON.stringify({ typing, askLit, understand, search, count, report }),
   )

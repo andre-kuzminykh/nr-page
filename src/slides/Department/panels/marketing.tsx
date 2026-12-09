@@ -6,7 +6,7 @@ import type { DepartmentStage } from '../types'
 const DOTS: [string, number, number][] = [
   ['A', 22, 30],
   ['B', 70, 24],
-  ['C', 58, 66],
+  ['C', 45, 60],
   ['D', 30, 74],
 ]
 

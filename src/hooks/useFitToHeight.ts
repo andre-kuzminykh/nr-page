@@ -1,6 +1,9 @@
 import { useLayoutEffect, type RefObject } from 'react'
 
-/** Below this the words get too small to read: the block stops shrinking and scrolls instead. */
+/**
+ * Below this the words get too small to read: the block stops shrinking and scrolls instead.
+ * A block can set its own floor in CSS (`--min-fit`), e.g. 1 for a list that should rather scroll.
+ */
 const MIN_FIT = 0.78
 
 /**
@@ -49,19 +52,20 @@ export function useFitToHeight(section: RefObject<HTMLElement | null>, active: b
 
     const run = (fresh: boolean) => {
       busy = true
+      const floor = Math.min(1, parseFloat(getComputedStyle(frame).getPropertyValue('--min-fit')) || MIN_FIT)
       let z = fresh ? 1 : fit
       apply(z)
       for (let i = 0; i < 5; i++) {
         const m = measure()
         if (!m) break
-        const next = Math.max(MIN_FIT, Math.min(fresh ? 1 : fit, (z * m.have) / m.need) * (m.need > m.have + 0.5 ? 0.997 : 1))
+        const next = Math.max(floor, Math.min(fresh ? 1 : fit, (z * m.have) / m.need) * (m.need > m.have + 0.5 ? 0.997 : 1))
         if (Math.abs(next - z) < 0.002) break
         z = next
         apply(z)
       }
       // still too tall at the smallest size: the block scrolls inside, from its top
       const m = measure()
-      const over = !!m && z <= MIN_FIT + 0.001 && m.need > m.have + 1
+      const over = !!m && z <= floor + 0.001 && m.need > m.have + 1
       if (over) {
         if (frame.dataset.overflow !== 'true') frame.scrollTop = 0
         frame.dataset.overflow = 'true'

@@ -47,7 +47,7 @@
 }
 
 .hr-dot--1 {
-  background: linear-gradient(90deg, var(--fam) 50%, transparent 50%);
+  background: linear-gradient(90deg, var(--fam) 50%, transparent 50%) border-box;
   border-color: color-mix(in oklab, var(--fam) 70%, transparent);
 }
 
@@ -130,7 +130,7 @@
 
 .mk-map__ax {
   position: absolute;
-  font-size: 8.5px;
+  font-size: 11px;
 }
 
 .mk-map__ax--x {
@@ -145,7 +145,7 @@
 
 .mk-map__gap {
   position: absolute;
-  right: 10%;
+  right: 6%;
   bottom: 18%;
   width: 34%;
   height: 34%;
@@ -153,10 +153,8 @@
   place-items: center;
   border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in oklab, var(--fam) 45%, transparent), transparent);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
   color: #fff;
 }
 
@@ -175,14 +173,14 @@
   position: absolute;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
-  margin: -10px 0 0 -10px;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
   border-radius: 50%;
   background: rgb(255 255 255 / 0.1);
   border: 1px solid rgb(255 255 255 / 0.25);
-  font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 [data-shown] .mk-map__dot {
@@ -217,12 +215,12 @@
 }
 
 .mk-step.is-friction::after {
-  content: 'friction';
+  content: 'Friction';
   position: absolute;
   right: 6px;
   top: 7px;
-  font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
+  font-weight: 600;
   color: #ffc58f;
 }
 
@@ -299,36 +297,43 @@
   flex-direction: column;
   gap: 4px;
   min-height: 74px;
-  padding: 5px;
+  padding: 5px 4px;
   border-radius: 7px;
   background: rgb(255 255 255 / 0.03);
+  text-align: center;
 }
 
+/* a post: its channel's colour on top, its short name under it */
 .sm-post {
-  padding: 3px 4px;
+  padding: 3px 0 2px;
   border-radius: 4px;
-  font-size: 9.5px;
+  border-top: 2px solid var(--fam);
+  font-size: 11px;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
   background: rgb(255 255 255 / 0.06);
-  border-left: 2px solid var(--fam);
 }
 
 .sm-post--blog {
-  border-left-color: #8b55f6;
+  border-top-color: #8b55f6;
 }
 
 .sm-post--tg {
-  border-left-color: #4aa8ff;
+  border-top-color: #4aa8ff;
 }
 
 .sm-post--li {
-  border-left-color: #c9b5ff;
+  border-top-color: #c9b5ff;
 }
 
 .sm-post--ig {
-  border-left-color: #f2449a;
+  border-top-color: #f2449a;
+}
+
+.sm-blog > .k-grow,
+.sm-insight > .k-grow {
+  white-space: normal;
 }
 
 .sm-art {
@@ -543,7 +548,7 @@
   border: 1px solid rgb(62 207 142 / 0.45);
   color: #8ff0c0;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .sl-slot.is-booked {
@@ -563,11 +568,11 @@
   grid-template-columns: 62px 1fr 26px;
   align-items: center;
   gap: 8px;
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 
 .sl-funnel__row .k-mono {
-  font-size: 9.5px;
+  font-size: 11px;
   text-align: right;
 }
 
@@ -602,7 +607,7 @@
 .sp-state {
   position: relative;
   padding-top: 10px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--muted);
 }
 
@@ -639,7 +644,7 @@
 
 .sp-steps {
   margin-top: 4px;
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .sp-handoff {
@@ -674,9 +679,20 @@
   background: var(--fam);
 }
 
+/* a finding's source, numbered as in a report */
 .an-findings sup {
-  font-family: var(--font-mono);
-  font-size: 8.5px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  margin-left: 2px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--fam) 20%, transparent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: 1px;
   color: color-mix(in oklab, var(--fam) 70%, #fff);
 }
 
@@ -779,8 +795,8 @@
 .an-tab {
   padding: 3px 10px;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--muted);
   transition: background-color 300ms, color 300ms;
 }
@@ -856,7 +872,7 @@
   padding: 7px 8px;
   border-radius: 8px;
   background: #fff;
-  font-size: 9.5px;
+  font-size: 11px;
   box-shadow: 0 2px 6px rgb(22 19 42 / 0.08);
 }
 
@@ -870,7 +886,7 @@
   border-radius: 8px;
   background: #7c5cff;
   color: #fff;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
   text-align: center;
 }
@@ -900,7 +916,8 @@
 
 .ds-fix {
   margin-top: 4px;
-  font-size: 9.5px;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .ds-dirs {
@@ -915,8 +932,8 @@
   height: 40px;
   padding: 5px 7px;
   border-radius: 8px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
+  font-weight: 600;
   color: #fff;
 }
 
@@ -976,7 +993,7 @@
   padding: 5px 10px;
   border-radius: 999px;
   background: #7c5cff;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -987,7 +1004,7 @@
   padding: 5px 9px;
   border-radius: 7px;
   border: 1px solid rgb(255 255 255 / 0.16);
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1009,7 +1026,7 @@
   padding: 6px 4px;
   border-radius: 8px;
   border: 1px solid rgb(255 255 255 / 0.14);
-  font-size: 10.5px;
+  font-size: 11.5px;
   white-space: nowrap;
   margin-left: 18px;
 }
@@ -1093,7 +1110,7 @@
 
 .dv-file {
   margin-bottom: 6px;
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .dv-diff {
@@ -1102,7 +1119,7 @@
   border-radius: 8px;
   background: rgb(0 0 0 / 0.35);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.75;
   overflow: hidden;
 }
@@ -1196,7 +1213,7 @@
   border-radius: 8px;
   border: 1px solid rgb(255 255 255 / 0.12);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   text-align: center;
 }
 
@@ -1209,7 +1226,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1334,7 +1351,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 
 .en-acl {
@@ -1401,11 +1418,74 @@
 .en-tl {
   padding-top: 8px;
   border-top: 2px solid var(--fam);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
 }
 
 [data-shown] .en-tl {
   animation: k-in 500ms var(--ease-out) backwards;
   animation-delay: calc(0.8s + var(--i) * 150ms);
+}
+
+/* ---------- phones: what sits side by side on a wide panel stacks, nothing is cut ---------- */
+@media (max-width: 560px) {
+  /* SMM: the week takes the whole width, the chart and the post go under it */
+  .sm-plan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sm-week {
+    gap: 3px;
+  }
+
+  .sm-day {
+    min-height: 0;
+    padding: 5px 3px;
+    gap: 3px;
+  }
+
+  /* Development: the change over its checks */
+  .dv-pr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .dv-checks {
+    gap: 12px;
+  }
+
+  /* Design: a narrower phone, so the simulated users and the finding read in full */
+  .ds-proto {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .ds-phone {
+    padding: 17px 7px 9px;
+    border-radius: 18px;
+  }
+
+  .ds-phone__card,
+  .ds-phone__btn {
+    font-size: 11px;
+  }
+
+  .ds-phone__card {
+    padding: 6px 7px;
+    line-height: 1.25;
+  }
+
+  .ds-proto__side .k-row .k-grow {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 380px) {
+  .dv-l {
+    padding-left: 24px;
+    text-indent: -14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }

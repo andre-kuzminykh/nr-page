@@ -75,7 +75,8 @@
   border-radius: 999px;
   background: color-mix(in oklab, #c43cf2 30%, transparent);
   color: #fff;
-  font-size: 10px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .emp__count.is-none {
@@ -101,7 +102,7 @@
 .pt {
   --cell: min(6.4vh, 4.15vw, 62px);
   --gap: max(3px, calc(var(--cell) * 0.07));
-  --label: clamp(116px, 8.9vw, 134px);
+  --label: clamp(126px, 9.5vw, 142px);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -127,10 +128,7 @@
 .pt__zero-text {
   grid-column: 3;
   padding-left: 10px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 12.5px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -191,7 +189,7 @@
 }
 
 .pt__n {
-  font-size: max(8px, calc(var(--cell) * 0.17));
+  font-size: max(12px, calc(var(--cell) * 0.2));
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: color-mix(in oklab, var(--fam, #c43cf2) 55%, #fff);
@@ -309,7 +307,8 @@
   border-radius: 999px;
   background: var(--fam);
   color: #fff;
-  font-size: 9.5px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .pt__label:hover,
@@ -410,7 +409,7 @@
 }
 
 .emp__card--side .emp__card-dept {
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .emp__card--side .emp__dept-name {
@@ -424,7 +423,7 @@
 }
 
 .emp__card--side .emp__card-no {
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .emp__card--side .emp__card-name {
@@ -481,12 +480,18 @@ button.emp__card-dept:focus-visible {
 .emp__card-dept {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 540;
   color: color-mix(in oklab, var(--fam) 60%, #fff);
+}
+
+.emp__card-no {
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
 }
 
 .emp__card-name {
@@ -529,10 +534,7 @@ button.emp__card-dept:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -635,12 +637,25 @@ mark {
   .pt__cell::before {
     display: none;
   }
+  /* a cell this small has no room for a readable number: its symbol stands alone */
+  .pt__n {
+    display: none;
+  }
+  .pt__cell,
+  .pt__zero {
+    grid-template-rows: 1fr;
+    place-items: center;
+    padding: 0;
+  }
+  .pt__sym {
+    font-size: max(12px, calc(var(--cell) * 0.46));
+  }
   .pt__label {
     padding: 0;
     justify-content: center;
   }
   .pt__zero-text {
-    font-size: 8.5px;
+    font-size: 12px;
     padding-left: 6px;
   }
   .emp__card {
@@ -681,5 +696,28 @@ mark {
 @media (max-width: 700px) and (max-height: 720px) {
   .emp__copy {
     display: none;
+  }
+}
+
+/* a phone held sideways: the table is as wide as the window allows, each symbol readable on its own,
+   and the block scrolls */
+@media (max-height: 500px) and (orientation: landscape) {
+  .pt {
+    --label: 150px;
+    --gap: 3px;
+    --cell: min(calc((100vw - 2 * var(--gutter) - var(--label) - 30px) / 10), 38px);
+  }
+  .pt__n,
+  .pt__cell::before {
+    display: none;
+  }
+  .pt__cell,
+  .pt__zero {
+    grid-template-rows: 1fr;
+    place-items: center;
+    padding: 0;
+  }
+  .pt__sym {
+    font-size: max(12px, calc(var(--cell) * 0.42));
   }
 }

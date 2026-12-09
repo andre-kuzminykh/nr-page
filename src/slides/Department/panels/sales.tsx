@@ -103,7 +103,7 @@ export const sales: DepartmentStage = {
           <Hot on={[48]} sel={sel}>
             <p className="k-label">LinkedIn · you send it</p>
             <p className="sl-li">
-              <Type text="Thanks for the reply — happy to show how agencies cut reporting to minutes. Free on Thursday?" play={live && sel === 48} speed={18} />
+              <Type text="Thanks for the reply. Happy to show how agencies cut reporting to minutes. Free on Thursday?" play={live && sel === 48} speed={18} />
             </p>
           </Hot>
         </>
